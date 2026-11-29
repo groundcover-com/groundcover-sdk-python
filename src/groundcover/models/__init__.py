@@ -747,6 +747,9 @@ from .finding_represents_a_single_preflight_validation_finding_labels_used impor
     FindingRepresentsASinglePreflightValidationFindingLabelsUsed,
 )
 from .finding_retraction import FindingRetraction
+from .first_span_request_names_one_goal_version_from_the_goal_list import (
+    FirstSpanRequestNamesOneGoalVersionFromTheGoalList,
+)
 from .flame_node_contains_inclusive_and_self_weight_in_the_selected_sample_unit import (
     FlameNodeContainsInclusiveAndSelfWeightInTheSelectedSampleUnit,
 )
@@ -858,12 +861,17 @@ from .goal_drilldown import GoalDrilldown
 from .goal_eval_result import GoalEvalResult
 from .goal_eval_result_state import GoalEvalResultState
 from .goal_eval_value import GoalEvalValue
+from .goal_facet_value_is_one_value_of_a_field_and_the_number_of_matching_goals_with_it import (
+    GoalFacetValueIsOneValueOfAFieldAndTheNumberOfMatchingGoalsWithIt,
+)
+from .goal_facets import GoalFacets
 from .goal_list_page_is_one_page_and_the_cursor_for_the_page_after_it import (
     GoalListPageIsOnePageAndTheCursorForThePageAfterIt,
 )
 from .goal_row_is_one_published_goal_on_the_list import GoalRowIsOnePublishedGoalOnTheList
 from .goal_row_is_one_published_goal_on_the_list_evals import GoalRowIsOnePublishedGoalOnTheListEvals
 from .goal_row_is_one_published_goal_on_the_list_goal_state import GoalRowIsOnePublishedGoalOnTheListGoalState
+from .goal_span_is_the_first_span_the_goal_was_found_in import GoalSpanIsTheFirstSpanTheGoalWasFoundIn
 from .goal_suggestion import GoalSuggestion
 from .goal_suggestions_has_the_shape_of_the_search_values_response import (
     GoalSuggestionsHasTheShapeOfTheSearchValuesResponse,
@@ -878,6 +886,7 @@ from .goals_error_body_is_the_gin_internal_error_response_the_goals_routes_write
 from .goals_error_body_is_the_gin_internal_error_response_the_goals_routes_write_with_type_narrowed_to_goal_error_type_type import (
     GoalsErrorBodyIsTheGinInternalErrorResponseTheGoalsRoutesWriteWithTypeNarrowedToGoalErrorTypeType,
 )
+from .goals_filters_request import GoalsFiltersRequest
 from .goals_search_request_is_one_page_of_the_goals_tab import GoalsSearchRequestIsOnePageOfTheGoalsTab
 from .goals_search_request_is_one_page_of_the_goals_tab_sort import GoalsSearchRequestIsOnePageOfTheGoalsTabSort
 from .group import Group
@@ -2440,6 +2449,7 @@ __all__ = (
     "FindingRepresentsASinglePreflightValidationFindingEvidence",
     "FindingRepresentsASinglePreflightValidationFindingLabelsUsed",
     "FindingRetraction",
+    "FirstSpanRequestNamesOneGoalVersionFromTheGoalList",
     "FlameNodeContainsInclusiveAndSelfWeightInTheSelectedSampleUnit",
     "FunnelAssetEntry",
     "FunnelByAsset",
@@ -2535,6 +2545,8 @@ __all__ = (
     "GoalEvalResult",
     "GoalEvalResultState",
     "GoalEvalValue",
+    "GoalFacets",
+    "GoalFacetValueIsOneValueOfAFieldAndTheNumberOfMatchingGoalsWithIt",
     "GoalListPageIsOnePageAndTheCursorForThePageAfterIt",
     "GoalRowIsOnePublishedGoalOnTheList",
     "GoalRowIsOnePublishedGoalOnTheListEvals",
@@ -2543,6 +2555,8 @@ __all__ = (
     "GoalsErrorBodyIsTheGinInternalErrorResponseTheGoalsRoutesWriteWithTypeNarrowedToGoalErrorType",
     "GoalsErrorBodyIsTheGinInternalErrorResponseTheGoalsRoutesWriteWithTypeNarrowedToGoalErrorTypeCode",
     "GoalsErrorBodyIsTheGinInternalErrorResponseTheGoalsRoutesWriteWithTypeNarrowedToGoalErrorTypeType",
+    "GoalsFiltersRequest",
+    "GoalSpanIsTheFirstSpanTheGoalWasFoundIn",
     "GoalsSearchRequestIsOnePageOfTheGoalsTab",
     "GoalsSearchRequestIsOnePageOfTheGoalsTabSort",
     "GoalSuggestion",
