@@ -51,6 +51,15 @@ def _parse_response(
 
         return response_400
 
+    if response.status_code == 409:
+        response_409 = (
+            ErrorResponseIsTheCanonicalErrorBodyReturnedByHTTPHandlers.from_dict(response.json())
+            if response.content
+            else None
+        )
+
+        return response_409
+
     if response.status_code == 500:
         response_500 = (
             ErrorResponseIsTheCanonicalErrorBodyReturnedByHTTPHandlers.from_dict(response.json())

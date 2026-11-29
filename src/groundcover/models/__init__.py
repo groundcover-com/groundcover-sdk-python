@@ -1324,6 +1324,13 @@ from .permissions_contains_explicit_overrides_only_a_missing_feature_uses_role_a
 )
 from .pin import Pin
 from .pinned_resource import PinnedResource
+from .pipeline_config import PipelineConfig
+from .pipeline_config_revision_is_one_saved_version_of_a_pipeline_an_empty_value_is_a_delete import (
+    PipelineConfigRevisionIsOneSavedVersionOfAPipelineAnEmptyValueIsADelete,
+)
+from .pipeline_config_revisions_is_a_page_of_a_pipelines_saved_versions_newest_first import (
+    PipelineConfigRevisionsIsAPageOfAPipelinesSavedVersionsNewestFirst,
+)
 from .policy_defines_an_access_control_policy import PolicyDefinesAnAccessControlPolicy
 from .policy_with_entity_count_includes_the_policy_details_along_with_the_count_of_entities_its_applied_to import (
     PolicyWithEntityCountIncludesThePolicyDetailsAlongWithTheCountOfEntitiesItsAppliedTo,
@@ -2858,6 +2865,9 @@ __all__ = (
     "PermissionsContainsExplicitOverridesOnlyAMissingFeatureUsesRoleAuthorizationAdditionalProperty",
     "Pin",
     "PinnedResource",
+    "PipelineConfig",
+    "PipelineConfigRevisionIsOneSavedVersionOfAPipelineAnEmptyValueIsADelete",
+    "PipelineConfigRevisionsIsAPageOfAPipelinesSavedVersionsNewestFirst",
     "PolicyDefinesAnAccessControlPolicy",
     "PolicyWithEntityCountIncludesThePolicyDetailsAlongWithTheCountOfEntitiesItsAppliedTo",
     "PositiveNoDataBucket",

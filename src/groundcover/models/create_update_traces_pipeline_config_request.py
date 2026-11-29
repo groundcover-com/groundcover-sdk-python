@@ -17,18 +17,25 @@ class CreateUpdateTracesPipelineConfigRequest:
     configuration
 
         Attributes:
+            base_uuid (str | Unset): The uuid of the version this save was made from. When set, the save is refused with 409
+                PIPELINE_CONFIG_CONFLICT if the pipeline has been saved since.
             value (str | Unset):
     """
 
+    base_uuid: str | Unset = UNSET
     value: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        base_uuid = self.base_uuid
+
         value = self.value
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
+        if base_uuid is not UNSET:
+            field_dict["base_uuid"] = base_uuid
         if value is not UNSET:
             field_dict["value"] = value
 
@@ -44,9 +51,12 @@ class CreateUpdateTracesPipelineConfigRequest:
 
                 src_dict = json.loads(src_dict)
         d = dict(src_dict)
+        base_uuid = d.pop("base_uuid", UNSET)
+
         value = d.pop("value", UNSET)
 
         create_update_traces_pipeline_config_request = cls(
+            base_uuid=base_uuid,
             value=value,
         )
 

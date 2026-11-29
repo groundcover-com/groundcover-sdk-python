@@ -43,6 +43,9 @@ class GoalsErrorBodyIsTheGinInternalErrorResponseTheGoalsRoutesWriteWithTypeNarr
             a  currentRevision that has since been superseded, so nothing was written.  The message names the revision that
             won and who wrote it. Clients branch  on this to offer reload/overwrite/save-as-new. Distinct from HTTP 404 on
             the same endpoint, which means the view is gone. HTTP 409.
+            PIPELINE_CONFIG_CONFLICT ErrCodePipelineConfigConflict  ErrCodePipelineConfigConflict: a pipeline save carried a
+            base_uuid that is  no longer the pipeline's latest version, so nothing was written. Clients  offer
+            reload/overwrite. HTTP 409.
             CONNECTED_APP_ORPHANED_SECRET ErrCodeConnectedAppOrphanedSecret  ErrCodeConnectedAppOrphanedSecret: a connected
             app's usage could not be  checked because its backing secret no longer exists (deleted out-of-band),  so a
             provider-disable/delete guard fails closed on the corruption. Distinct  from CONNECTED_APP_IN_USE (also HTTP
