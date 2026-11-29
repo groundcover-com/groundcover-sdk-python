@@ -51,6 +51,7 @@ from .agent_llm_provider_config_request import AgentLLMProviderConfigRequest
 from .agent_llm_provider_entry import AgentLLMProviderEntry
 from .agent_llm_provider_entry_request import AgentLLMProviderEntryRequest
 from .agent_model_capabilities import AgentModelCapabilities
+from .agent_model_price_override import AgentModelPriceOverride
 from .agent_model_validation import AgentModelValidation
 from .agent_skill_request_is_forwarded_to_agent_service_for_skill_creation_and_updates import (
     AgentSkillRequestIsForwardedToAgentServiceForSkillCreationAndUpdates,
@@ -2020,6 +2021,7 @@ __all__ = (
     "AgentLLMProviderEntry",
     "AgentLLMProviderEntryRequest",
     "AgentModelCapabilities",
+    "AgentModelPriceOverride",
     "AgentModelValidation",
     "AgentSkillRequestIsForwardedToAgentServiceForSkillCreationAndUpdates",
     "AgentSkillSummaryIsTheCompactSkillRepresentationReturnedByListAPIs",

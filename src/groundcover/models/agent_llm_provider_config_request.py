@@ -10,6 +10,7 @@ from .._generated_types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.agent_llm_provider_entry_request import AgentLLMProviderEntryRequest
+    from ..models.agent_model_price_override import AgentModelPriceOverride
 
 
 T = TypeVar("T", bound="AgentLLMProviderConfigRequest")
@@ -24,6 +25,7 @@ class AgentLLMProviderConfigRequest:
             base_url (str | Unset): Provider-compatible endpoint base URL. Conditionally required when provider is
                 anthropic_compatible_endpoint; enforced by agent-service validation.
             model_id (str | Unset):
+            price_overrides (list[AgentModelPriceOverride] | Unset):
             primary_provider_id (str | Unset):
             provider (str | Unset): Legacy single-provider selection. Use providers and primaryProviderId for multiple
                 configurations.
@@ -34,6 +36,7 @@ class AgentLLMProviderConfigRequest:
 
     base_url: str | Unset = UNSET
     model_id: str | Unset = UNSET
+    price_overrides: list[AgentModelPriceOverride] | Unset = UNSET
     primary_provider_id: str | Unset = UNSET
     provider: str | Unset = UNSET
     providers: list[AgentLLMProviderEntryRequest] | Unset = UNSET
@@ -44,6 +47,13 @@ class AgentLLMProviderConfigRequest:
         base_url = self.base_url
 
         model_id = self.model_id
+
+        price_overrides: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.price_overrides, Unset):
+            price_overrides = []
+            for price_overrides_item_data in self.price_overrides:
+                price_overrides_item = price_overrides_item_data.to_dict()
+                price_overrides.append(price_overrides_item)
 
         primary_provider_id = self.primary_provider_id
 
@@ -65,6 +75,8 @@ class AgentLLMProviderConfigRequest:
             field_dict["baseUrl"] = base_url
         if model_id is not UNSET:
             field_dict["modelId"] = model_id
+        if price_overrides is not UNSET:
+            field_dict["priceOverrides"] = price_overrides
         if primary_provider_id is not UNSET:
             field_dict["primaryProviderId"] = primary_provider_id
         if provider is not UNSET:
@@ -79,11 +91,21 @@ class AgentLLMProviderConfigRequest:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.agent_llm_provider_entry_request import AgentLLMProviderEntryRequest
+        from ..models.agent_model_price_override import AgentModelPriceOverride
 
         d = dict(src_dict)
         base_url = d.pop("baseUrl", UNSET)
 
         model_id = d.pop("modelId", UNSET)
+
+        _price_overrides = d.pop("priceOverrides", UNSET)
+        price_overrides: list[AgentModelPriceOverride] | Unset = UNSET
+        if _price_overrides is not UNSET:
+            price_overrides = []
+            for price_overrides_item_data in _price_overrides:
+                price_overrides_item = AgentModelPriceOverride.from_dict(price_overrides_item_data)
+
+                price_overrides.append(price_overrides_item)
 
         primary_provider_id = d.pop("primaryProviderId", UNSET)
 
@@ -103,6 +125,7 @@ class AgentLLMProviderConfigRequest:
         agent_llm_provider_config_request = cls(
             base_url=base_url,
             model_id=model_id,
+            price_overrides=price_overrides,
             primary_provider_id=primary_provider_id,
             provider=provider,
             providers=providers,
