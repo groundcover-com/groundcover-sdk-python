@@ -16,9 +16,9 @@ class QuerySourceIsAQueryTheCallerWritesItNeedNotHaveRun:
     """
     Attributes:
         text (str): One SQL statement, without EXPLAIN.
-        params (list[str] | Unset): Text values bound to $1, $2…, in that order; null is NULL. Without params, a query
-            with placeholders gets
-            a generic plan.
+        params (list[str] | Unset): PostgreSQL only. Text values bound to $1, $2…, in that order; null is NULL. Without
+            params, a query with
+            placeholders gets a generic plan.
     """
 
     text: str

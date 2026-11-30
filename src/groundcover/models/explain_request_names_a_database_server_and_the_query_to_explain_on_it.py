@@ -23,12 +23,13 @@ class ExplainRequestNamesADatabaseServerAndTheQueryToExplainOnIt:
     Attributes:
         cluster (str): The cluster the query came from. Of several integrations on the server, one that runs there is
             preferred.
-        server_address (str): The server's host, as its PostgreSQL integration names it.
+        server_address (str): The server's host, as its integration names it.
         source (ExplainSourceIsWhereTheQueryComesFromExactlyOneOfASpanOrAQuery):
         db_name (str | Unset): The database to explain in. Defaults to the span's, when the source is one, then the
             integration's.
         env (str | Unset): The env the query came from. It picks between integrations the cluster does not tell apart.
-        server_port (int | Unset): Defaults to 5432.
+        server_port (int | Unset): PostgreSQL: defaults to 5432. ClickHouse: optional, and only picks between two
+            integrations on the server.
     """
 
     cluster: str
