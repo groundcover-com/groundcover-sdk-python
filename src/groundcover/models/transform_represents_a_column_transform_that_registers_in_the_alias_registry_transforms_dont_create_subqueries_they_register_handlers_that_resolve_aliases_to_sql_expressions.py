@@ -30,6 +30,8 @@ class TransformRepresentsAColumnTransformThatRegistersInTheAliasRegistryTransfor
                 json_unpack TransformTypeJsonUnpack  TransformTypeJsonUnpack unpacks JSON fields with prefix matching
                 datetime_extract TransformTypeDatetimeExtract  TransformTypeDatetimeExtract extracts date/time parts from
                 timestamps
+                datetime_format TransformTypeDatetimeFormat  TransformTypeDatetimeFormat formats timestamps with a
+                formatDateTime pattern
             args (list[str] | Unset): Args contains transform-specific arguments.
     """
 

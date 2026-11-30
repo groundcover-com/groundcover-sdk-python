@@ -7,6 +7,7 @@ class TransformRepresentsAColumnTransformThatRegistersInTheAliasRegistryTransfor
     str, Enum
 ):
     DATETIME_EXTRACT = "datetime_extract"
+    DATETIME_FORMAT = "datetime_format"
     JSON_UNPACK = "json_unpack"
 
     def __str__(self) -> str:
