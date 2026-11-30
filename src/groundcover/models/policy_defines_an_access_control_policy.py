@@ -15,8 +15,8 @@ if TYPE_CHECKING:
     from ..models.data_scope_contains_either_simple_or_advanced_scope_definitions import (
         DataScopeContainsEitherSimpleOrAdvancedScopeDefinitions,
     )
-    from ..models.permissions_contains_explicit_overrides_only_a_missing_feature_uses_role_authorization import (
-        PermissionsContainsExplicitOverridesOnlyAMissingFeatureUsesRoleAuthorization,
+    from ..models.permissions_on_a_policy_contains_explicit_overrides_only_a_missing_feature_uses_the_role_default import (
+        PermissionsOnAPolicyContainsExplicitOverridesOnlyAMissingFeatureUsesTheRoleDefault,
     )
     from ..models.role_map_defines_the_mapping_of_roles_to_permissions import (
         RoleMapDefinesTheMappingOfRolesToPermissions,
@@ -36,7 +36,8 @@ class PolicyDefinesAnAccessControlPolicy:
         created_timestamp (datetime.datetime | Unset): Timestamp when the policy was created.
         data_scope (DataScopeContainsEitherSimpleOrAdvancedScopeDefinitions | Unset):
         description (str | Unset): Optional description of the policy.
-        feature_permissions (PermissionsContainsExplicitOverridesOnlyAMissingFeatureUsesRoleAuthorization | Unset):
+        feature_permissions (PermissionsOnAPolicyContainsExplicitOverridesOnlyAMissingFeatureUsesTheRoleDefault |
+            Unset):
         read_only (bool | Unset): Indicates if the policy is read-only (system managed).
         revision_number (int | Unset): Revision number for optimistic locking.
         role (RoleMapDefinesTheMappingOfRolesToPermissions | Unset): It is used within a Policy.
@@ -53,7 +54,9 @@ class PolicyDefinesAnAccessControlPolicy:
     created_timestamp: datetime.datetime | Unset = UNSET
     data_scope: DataScopeContainsEitherSimpleOrAdvancedScopeDefinitions | Unset = UNSET
     description: str | Unset = UNSET
-    feature_permissions: PermissionsContainsExplicitOverridesOnlyAMissingFeatureUsesRoleAuthorization | Unset = UNSET
+    feature_permissions: PermissionsOnAPolicyContainsExplicitOverridesOnlyAMissingFeatureUsesTheRoleDefault | Unset = (
+        UNSET
+    )
     read_only: bool | Unset = UNSET
     revision_number: int | Unset = UNSET
     role: RoleMapDefinesTheMappingOfRolesToPermissions | Unset = UNSET
@@ -148,8 +151,8 @@ class PolicyDefinesAnAccessControlPolicy:
         from ..models.data_scope_contains_either_simple_or_advanced_scope_definitions import (
             DataScopeContainsEitherSimpleOrAdvancedScopeDefinitions,
         )
-        from ..models.permissions_contains_explicit_overrides_only_a_missing_feature_uses_role_authorization import (
-            PermissionsContainsExplicitOverridesOnlyAMissingFeatureUsesRoleAuthorization,
+        from ..models.permissions_on_a_policy_contains_explicit_overrides_only_a_missing_feature_uses_the_role_default import (
+            PermissionsOnAPolicyContainsExplicitOverridesOnlyAMissingFeatureUsesTheRoleDefault,
         )
         from ..models.role_map_defines_the_mapping_of_roles_to_permissions import (
             RoleMapDefinesTheMappingOfRolesToPermissions,
@@ -179,12 +182,12 @@ class PolicyDefinesAnAccessControlPolicy:
         description = d.pop("description", UNSET)
 
         _feature_permissions = d.pop("featurePermissions", UNSET)
-        feature_permissions: PermissionsContainsExplicitOverridesOnlyAMissingFeatureUsesRoleAuthorization | Unset
+        feature_permissions: PermissionsOnAPolicyContainsExplicitOverridesOnlyAMissingFeatureUsesTheRoleDefault | Unset
         if isinstance(_feature_permissions, Unset) or _feature_permissions is None:
             feature_permissions = UNSET
         else:
             feature_permissions = (
-                PermissionsContainsExplicitOverridesOnlyAMissingFeatureUsesRoleAuthorization.from_dict(
+                PermissionsOnAPolicyContainsExplicitOverridesOnlyAMissingFeatureUsesTheRoleDefault.from_dict(
                     _feature_permissions
                 )
             )

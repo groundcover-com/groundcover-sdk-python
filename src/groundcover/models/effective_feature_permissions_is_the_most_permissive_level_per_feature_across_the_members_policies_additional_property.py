@@ -3,7 +3,7 @@ from __future__ import annotations
 from enum import Enum
 
 
-class EffectiveFeaturePermissionsContainsRoleDefaultsWithConsolidatedPolicyOverridesAppliedAdditionalProperty(
+class EffectiveFeaturePermissionsIsTheMostPermissiveLevelPerFeatureAcrossTheMembersPoliciesAdditionalProperty(
     str, Enum
 ):
     EDIT = "edit"

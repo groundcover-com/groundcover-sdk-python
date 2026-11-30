@@ -6,20 +6,19 @@ from typing import Any, TypeVar
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.role_defaults_are_form_presets_backend_configuration_and_legacy_checks_still_determine_inherited_access_additional_property import (
-    RoleDefaultsAreFormPresetsBackendConfigurationAndLegacyChecksStillDetermineInheritedAccessAdditionalProperty,
+from ..models.role_defaults_is_the_access_a_policys_role_grants_when_the_policy_has_no_override_for_the_feature_additional_property import (
+    RoleDefaultsIsTheAccessAPolicysRoleGrantsWhenThePolicyHasNoOverrideForTheFeatureAdditionalProperty,
 )
 
-T = TypeVar("T", bound="RoleDefaultsAreFormPresetsBackendConfigurationAndLegacyChecksStillDetermineInheritedAccess")
+T = TypeVar("T", bound="RoleDefaultsIsTheAccessAPolicysRoleGrantsWhenThePolicyHasNoOverrideForTheFeature")
 
 
 @_attrs_define
-class RoleDefaultsAreFormPresetsBackendConfigurationAndLegacyChecksStillDetermineInheritedAccess:
+class RoleDefaultsIsTheAccessAPolicysRoleGrantsWhenThePolicyHasNoOverrideForTheFeature:
     """ """
 
     additional_properties: dict[
-        str,
-        RoleDefaultsAreFormPresetsBackendConfigurationAndLegacyChecksStillDetermineInheritedAccessAdditionalProperty,
+        str, RoleDefaultsIsTheAccessAPolicysRoleGrantsWhenThePolicyHasNoOverrideForTheFeatureAdditionalProperty
     ] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -40,18 +39,20 @@ class RoleDefaultsAreFormPresetsBackendConfigurationAndLegacyChecksStillDetermin
 
                 src_dict = json.loads(src_dict)
         d = dict(src_dict)
-        role_defaults_are_form_presets_backend_configuration_and_legacy_checks_still_determine_inherited_access = cls()
+        role_defaults_is_the_access_a_policys_role_grants_when_the_policy_has_no_override_for_the_feature = cls()
 
         additional_properties = {}
         for prop_name, prop_dict in d.items():
-            additional_property = RoleDefaultsAreFormPresetsBackendConfigurationAndLegacyChecksStillDetermineInheritedAccessAdditionalProperty(
-                prop_dict
+            additional_property = (
+                RoleDefaultsIsTheAccessAPolicysRoleGrantsWhenThePolicyHasNoOverrideForTheFeatureAdditionalProperty(
+                    prop_dict
+                )
             )
 
             additional_properties[prop_name] = additional_property
 
-        role_defaults_are_form_presets_backend_configuration_and_legacy_checks_still_determine_inherited_access.additional_properties = additional_properties
-        return role_defaults_are_form_presets_backend_configuration_and_legacy_checks_still_determine_inherited_access
+        role_defaults_is_the_access_a_policys_role_grants_when_the_policy_has_no_override_for_the_feature.additional_properties = additional_properties
+        return role_defaults_is_the_access_a_policys_role_grants_when_the_policy_has_no_override_for_the_feature
 
     @property
     def additional_keys(self) -> list[str]:
@@ -59,13 +60,13 @@ class RoleDefaultsAreFormPresetsBackendConfigurationAndLegacyChecksStillDetermin
 
     def __getitem__(
         self, key: str
-    ) -> RoleDefaultsAreFormPresetsBackendConfigurationAndLegacyChecksStillDetermineInheritedAccessAdditionalProperty:
+    ) -> RoleDefaultsIsTheAccessAPolicysRoleGrantsWhenThePolicyHasNoOverrideForTheFeatureAdditionalProperty:
         return self.additional_properties[key]
 
     def __setitem__(
         self,
         key: str,
-        value: RoleDefaultsAreFormPresetsBackendConfigurationAndLegacyChecksStillDetermineInheritedAccessAdditionalProperty,
+        value: RoleDefaultsIsTheAccessAPolicysRoleGrantsWhenThePolicyHasNoOverrideForTheFeatureAdditionalProperty,
     ) -> None:
         self.additional_properties[key] = value
 

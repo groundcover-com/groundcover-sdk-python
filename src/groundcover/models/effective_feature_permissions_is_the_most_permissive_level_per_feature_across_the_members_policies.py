@@ -6,19 +6,19 @@ from typing import Any, TypeVar
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.effective_feature_permissions_contains_role_defaults_with_consolidated_policy_overrides_applied_additional_property import (
-    EffectiveFeaturePermissionsContainsRoleDefaultsWithConsolidatedPolicyOverridesAppliedAdditionalProperty,
+from ..models.effective_feature_permissions_is_the_most_permissive_level_per_feature_across_the_members_policies_additional_property import (
+    EffectiveFeaturePermissionsIsTheMostPermissiveLevelPerFeatureAcrossTheMembersPoliciesAdditionalProperty,
 )
 
-T = TypeVar("T", bound="EffectiveFeaturePermissionsContainsRoleDefaultsWithConsolidatedPolicyOverridesApplied")
+T = TypeVar("T", bound="EffectiveFeaturePermissionsIsTheMostPermissiveLevelPerFeatureAcrossTheMembersPolicies")
 
 
 @_attrs_define
-class EffectiveFeaturePermissionsContainsRoleDefaultsWithConsolidatedPolicyOverridesApplied:
+class EffectiveFeaturePermissionsIsTheMostPermissiveLevelPerFeatureAcrossTheMembersPolicies:
     """ """
 
     additional_properties: dict[
-        str, EffectiveFeaturePermissionsContainsRoleDefaultsWithConsolidatedPolicyOverridesAppliedAdditionalProperty
+        str, EffectiveFeaturePermissionsIsTheMostPermissiveLevelPerFeatureAcrossTheMembersPoliciesAdditionalProperty
     ] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -39,20 +39,20 @@ class EffectiveFeaturePermissionsContainsRoleDefaultsWithConsolidatedPolicyOverr
 
                 src_dict = json.loads(src_dict)
         d = dict(src_dict)
-        effective_feature_permissions_contains_role_defaults_with_consolidated_policy_overrides_applied = cls()
+        effective_feature_permissions_is_the_most_permissive_level_per_feature_across_the_members_policies = cls()
 
         additional_properties = {}
         for prop_name, prop_dict in d.items():
             additional_property = (
-                EffectiveFeaturePermissionsContainsRoleDefaultsWithConsolidatedPolicyOverridesAppliedAdditionalProperty(
+                EffectiveFeaturePermissionsIsTheMostPermissiveLevelPerFeatureAcrossTheMembersPoliciesAdditionalProperty(
                     prop_dict
                 )
             )
 
             additional_properties[prop_name] = additional_property
 
-        effective_feature_permissions_contains_role_defaults_with_consolidated_policy_overrides_applied.additional_properties = additional_properties
-        return effective_feature_permissions_contains_role_defaults_with_consolidated_policy_overrides_applied
+        effective_feature_permissions_is_the_most_permissive_level_per_feature_across_the_members_policies.additional_properties = additional_properties
+        return effective_feature_permissions_is_the_most_permissive_level_per_feature_across_the_members_policies
 
     @property
     def additional_keys(self) -> list[str]:
@@ -60,13 +60,13 @@ class EffectiveFeaturePermissionsContainsRoleDefaultsWithConsolidatedPolicyOverr
 
     def __getitem__(
         self, key: str
-    ) -> EffectiveFeaturePermissionsContainsRoleDefaultsWithConsolidatedPolicyOverridesAppliedAdditionalProperty:
+    ) -> EffectiveFeaturePermissionsIsTheMostPermissiveLevelPerFeatureAcrossTheMembersPoliciesAdditionalProperty:
         return self.additional_properties[key]
 
     def __setitem__(
         self,
         key: str,
-        value: EffectiveFeaturePermissionsContainsRoleDefaultsWithConsolidatedPolicyOverridesAppliedAdditionalProperty,
+        value: EffectiveFeaturePermissionsIsTheMostPermissiveLevelPerFeatureAcrossTheMembersPoliciesAdditionalProperty,
     ) -> None:
         self.additional_properties[key] = value
 

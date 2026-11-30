@@ -12,8 +12,8 @@ from attrs import field as _attrs_field
 from .._generated_types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.effective_feature_permissions_contains_role_defaults_with_consolidated_policy_overrides_applied import (
-        EffectiveFeaturePermissionsContainsRoleDefaultsWithConsolidatedPolicyOverridesApplied,
+    from ..models.effective_feature_permissions_is_the_most_permissive_level_per_feature_across_the_members_policies import (
+        EffectiveFeaturePermissionsIsTheMostPermissiveLevelPerFeatureAcrossTheMembersPolicies,
     )
 
 
@@ -26,7 +26,7 @@ class MemberWithRoleResponse:
     Attributes:
         created (datetime.datetime | Unset):
         email (str | Unset):
-        feature_permissions (EffectiveFeaturePermissionsContainsRoleDefaultsWithConsolidatedPolicyOverridesApplied |
+        feature_permissions (EffectiveFeaturePermissionsIsTheMostPermissiveLevelPerFeatureAcrossTheMembersPolicies |
             Unset):
         first_login (datetime.datetime | Unset):
         last_seen (datetime.datetime | Unset):
@@ -37,7 +37,7 @@ class MemberWithRoleResponse:
     created: datetime.datetime | Unset = UNSET
     email: str | Unset = UNSET
     feature_permissions: (
-        EffectiveFeaturePermissionsContainsRoleDefaultsWithConsolidatedPolicyOverridesApplied | Unset
+        EffectiveFeaturePermissionsIsTheMostPermissiveLevelPerFeatureAcrossTheMembersPolicies | Unset
     ) = UNSET
     first_login: datetime.datetime | Unset = UNSET
     last_seen: datetime.datetime | Unset = UNSET
@@ -90,8 +90,8 @@ class MemberWithRoleResponse:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.effective_feature_permissions_contains_role_defaults_with_consolidated_policy_overrides_applied import (
-            EffectiveFeaturePermissionsContainsRoleDefaultsWithConsolidatedPolicyOverridesApplied,
+        from ..models.effective_feature_permissions_is_the_most_permissive_level_per_feature_across_the_members_policies import (
+            EffectiveFeaturePermissionsIsTheMostPermissiveLevelPerFeatureAcrossTheMembersPolicies,
         )
 
         d = dict(src_dict)
@@ -106,13 +106,13 @@ class MemberWithRoleResponse:
 
         _feature_permissions = d.pop("FeaturePermissions", UNSET)
         feature_permissions: (
-            EffectiveFeaturePermissionsContainsRoleDefaultsWithConsolidatedPolicyOverridesApplied | Unset
+            EffectiveFeaturePermissionsIsTheMostPermissiveLevelPerFeatureAcrossTheMembersPolicies | Unset
         )
         if isinstance(_feature_permissions, Unset) or _feature_permissions is None:
             feature_permissions = UNSET
         else:
             feature_permissions = (
-                EffectiveFeaturePermissionsContainsRoleDefaultsWithConsolidatedPolicyOverridesApplied.from_dict(
+                EffectiveFeaturePermissionsIsTheMostPermissiveLevelPerFeatureAcrossTheMembersPolicies.from_dict(
                     _feature_permissions
                 )
             )

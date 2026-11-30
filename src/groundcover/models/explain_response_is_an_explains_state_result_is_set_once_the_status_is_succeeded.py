@@ -24,7 +24,7 @@ class ExplainResponseIsAnExplainsStateResultIsSetOnceTheStatusIsSucceeded:
     Attributes:
         id (str):
         status (ExplainResponseIsAnExplainsStateResultIsSetOnceTheStatusIsSucceededStatus):
-        error (str | Unset): Why the command failed, when the agent could not ask the database.
+        error (str | Unset): Why the command failed, such as the agent not reaching the database.
         result (ExplainResult | Unset): ExplainResult is the database's answer as it gave it: a plan, or the error it
             returned instead. Every engine's
             explain answers with it.

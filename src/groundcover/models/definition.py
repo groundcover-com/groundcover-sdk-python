@@ -10,8 +10,8 @@ from ..models.definition_permissions_item import DefinitionPermissionsItem
 from .._generated_types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.role_defaults_are_form_presets_backend_configuration_and_legacy_checks_still_determine_inherited_access import (
-        RoleDefaultsAreFormPresetsBackendConfigurationAndLegacyChecksStillDetermineInheritedAccess,
+    from ..models.role_defaults_is_the_access_a_policys_role_grants_when_the_policy_has_no_override_for_the_feature import (
+        RoleDefaultsIsTheAccessAPolicysRoleGrantsWhenThePolicyHasNoOverrideForTheFeature,
     )
 
 
@@ -22,11 +22,11 @@ T = TypeVar("T", bound="Definition")
 class Definition:
     """
     Attributes:
-        defaults (RoleDefaultsAreFormPresetsBackendConfigurationAndLegacyChecksStillDetermineInheritedAccess | Unset):
+        defaults (RoleDefaultsIsTheAccessAPolicysRoleGrantsWhenThePolicyHasNoOverrideForTheFeature | Unset):
         permissions (list[DefinitionPermissionsItem] | Unset):
     """
 
-    defaults: RoleDefaultsAreFormPresetsBackendConfigurationAndLegacyChecksStillDetermineInheritedAccess | Unset = UNSET
+    defaults: RoleDefaultsIsTheAccessAPolicysRoleGrantsWhenThePolicyHasNoOverrideForTheFeature | Unset = UNSET
     permissions: list[DefinitionPermissionsItem] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -54,20 +54,18 @@ class Definition:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.role_defaults_are_form_presets_backend_configuration_and_legacy_checks_still_determine_inherited_access import (
-            RoleDefaultsAreFormPresetsBackendConfigurationAndLegacyChecksStillDetermineInheritedAccess,
+        from ..models.role_defaults_is_the_access_a_policys_role_grants_when_the_policy_has_no_override_for_the_feature import (
+            RoleDefaultsIsTheAccessAPolicysRoleGrantsWhenThePolicyHasNoOverrideForTheFeature,
         )
 
         d = dict(src_dict)
         _defaults = d.pop("defaults", UNSET)
-        defaults: RoleDefaultsAreFormPresetsBackendConfigurationAndLegacyChecksStillDetermineInheritedAccess | Unset
+        defaults: RoleDefaultsIsTheAccessAPolicysRoleGrantsWhenThePolicyHasNoOverrideForTheFeature | Unset
         if isinstance(_defaults, Unset) or _defaults is None:
             defaults = UNSET
         else:
-            defaults = (
-                RoleDefaultsAreFormPresetsBackendConfigurationAndLegacyChecksStillDetermineInheritedAccess.from_dict(
-                    _defaults
-                )
+            defaults = RoleDefaultsIsTheAccessAPolicysRoleGrantsWhenThePolicyHasNoOverrideForTheFeature.from_dict(
+                _defaults
             )
 
         _permissions = d.pop("permissions", UNSET)

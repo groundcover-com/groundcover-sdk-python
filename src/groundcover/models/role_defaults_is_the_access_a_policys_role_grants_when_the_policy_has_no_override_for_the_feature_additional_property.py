@@ -3,9 +3,7 @@ from __future__ import annotations
 from enum import Enum
 
 
-class RoleDefaultsAreFormPresetsBackendConfigurationAndLegacyChecksStillDetermineInheritedAccessAdditionalProperty(
-    str, Enum
-):
+class RoleDefaultsIsTheAccessAPolicysRoleGrantsWhenThePolicyHasNoOverrideForTheFeatureAdditionalProperty(str, Enum):
     EDIT = "edit"
     NO_ACCESS = "no_access"
     VIEW = "view"

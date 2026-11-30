@@ -6,19 +6,19 @@ from typing import Any, TypeVar
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.permissions_contains_explicit_overrides_only_a_missing_feature_uses_role_authorization_additional_property import (
-    PermissionsContainsExplicitOverridesOnlyAMissingFeatureUsesRoleAuthorizationAdditionalProperty,
+from ..models.permissions_on_a_policy_contains_explicit_overrides_only_a_missing_feature_uses_the_role_default_additional_property import (
+    PermissionsOnAPolicyContainsExplicitOverridesOnlyAMissingFeatureUsesTheRoleDefaultAdditionalProperty,
 )
 
-T = TypeVar("T", bound="PermissionsContainsExplicitOverridesOnlyAMissingFeatureUsesRoleAuthorization")
+T = TypeVar("T", bound="PermissionsOnAPolicyContainsExplicitOverridesOnlyAMissingFeatureUsesTheRoleDefault")
 
 
 @_attrs_define
-class PermissionsContainsExplicitOverridesOnlyAMissingFeatureUsesRoleAuthorization:
+class PermissionsOnAPolicyContainsExplicitOverridesOnlyAMissingFeatureUsesTheRoleDefault:
     """ """
 
     additional_properties: dict[
-        str, PermissionsContainsExplicitOverridesOnlyAMissingFeatureUsesRoleAuthorizationAdditionalProperty
+        str, PermissionsOnAPolicyContainsExplicitOverridesOnlyAMissingFeatureUsesTheRoleDefaultAdditionalProperty
     ] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -39,22 +39,20 @@ class PermissionsContainsExplicitOverridesOnlyAMissingFeatureUsesRoleAuthorizati
 
                 src_dict = json.loads(src_dict)
         d = dict(src_dict)
-        permissions_contains_explicit_overrides_only_a_missing_feature_uses_role_authorization = cls()
+        permissions_on_a_policy_contains_explicit_overrides_only_a_missing_feature_uses_the_role_default = cls()
 
         additional_properties = {}
         for prop_name, prop_dict in d.items():
             additional_property = (
-                PermissionsContainsExplicitOverridesOnlyAMissingFeatureUsesRoleAuthorizationAdditionalProperty(
+                PermissionsOnAPolicyContainsExplicitOverridesOnlyAMissingFeatureUsesTheRoleDefaultAdditionalProperty(
                     prop_dict
                 )
             )
 
             additional_properties[prop_name] = additional_property
 
-        permissions_contains_explicit_overrides_only_a_missing_feature_uses_role_authorization.additional_properties = (
-            additional_properties
-        )
-        return permissions_contains_explicit_overrides_only_a_missing_feature_uses_role_authorization
+        permissions_on_a_policy_contains_explicit_overrides_only_a_missing_feature_uses_the_role_default.additional_properties = additional_properties
+        return permissions_on_a_policy_contains_explicit_overrides_only_a_missing_feature_uses_the_role_default
 
     @property
     def additional_keys(self) -> list[str]:
@@ -62,13 +60,13 @@ class PermissionsContainsExplicitOverridesOnlyAMissingFeatureUsesRoleAuthorizati
 
     def __getitem__(
         self, key: str
-    ) -> PermissionsContainsExplicitOverridesOnlyAMissingFeatureUsesRoleAuthorizationAdditionalProperty:
+    ) -> PermissionsOnAPolicyContainsExplicitOverridesOnlyAMissingFeatureUsesTheRoleDefaultAdditionalProperty:
         return self.additional_properties[key]
 
     def __setitem__(
         self,
         key: str,
-        value: PermissionsContainsExplicitOverridesOnlyAMissingFeatureUsesRoleAuthorizationAdditionalProperty,
+        value: PermissionsOnAPolicyContainsExplicitOverridesOnlyAMissingFeatureUsesTheRoleDefaultAdditionalProperty,
     ) -> None:
         self.additional_properties[key] = value
 

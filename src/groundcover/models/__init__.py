@@ -3,6 +3,15 @@
 from __future__ import annotations
 
 from .activation import Activation
+from .activity_request_names_the_database_server_whose_live_activity_to_collect import (
+    ActivityRequestNamesTheDatabaseServerWhoseLiveActivityToCollect,
+)
+from .activity_response_is_an_activity_commands_state_result_is_set_once_the_status_is_succeeded import (
+    ActivityResponseIsAnActivityCommandsStateResultIsSetOnceTheStatusIsSucceeded,
+)
+from .activity_response_is_an_activity_commands_state_result_is_set_once_the_status_is_succeeded_status import (
+    ActivityResponseIsAnActivityCommandsStateResultIsSetOnceTheStatusIsSucceededStatus,
+)
 from .add_label_config import AddLabelConfig
 from .add_label_config_add_label import AddLabelConfigAddLabel
 from .advanced_data_scope_defines_fine_grained_data_scoping_rules import (
@@ -243,6 +252,12 @@ from .clusters_list_response_500 import ClustersListResponse500
 from .clusters_list_result import ClustersListResult
 from .clusters_list_result_pods import ClustersListResultPods
 from .column_defines_a_searchable_column_and_its_properties import ColumnDefinesASearchableColumnAndItsProperties
+from .command_state_is_a_commands_place_in_fleet_managers_lifecycle import (
+    CommandStateIsACommandsPlaceInFleetManagersLifecycle,
+)
+from .command_state_is_a_commands_place_in_fleet_managers_lifecycle_status import (
+    CommandStateIsACommandsPlaceInFleetManagersLifecycleStatus,
+)
 from .condition_specifies_a_search_condition_based_on_a_column_and_filters import (
     ConditionSpecifiesASearchConditionBasedOnAColumnAndFilters,
 )
@@ -538,6 +553,9 @@ from .data_scope_contains_either_simple_or_advanced_scope_definitions import (
 from .data_set_available_bucket_is_converted_units_whose_underlying_dataset_exists_in_gc import (
     DataSetAvailableBucketIsConvertedUnitsWhoseUnderlyingDatasetExistsInGC,
 )
+from .database_server_names_a_monitored_database_server_the_way_the_caller_sees_it_by_address_from_a_cluster_and_env import (
+    DatabaseServerNamesAMonitoredDatabaseServerTheWayTheCallerSeesItByAddressFromAClusterAndEnv,
+)
 from .datasource_key_gap_aggregates_missing_field_keys_for_one_search_datasource import (
     DatasourceKeyGapAggregatesMissingFieldKeysForOneSearchDatasource,
 )
@@ -612,11 +630,11 @@ from .distribution_split_value import DistributionSplitValue
 from .distribution_value import DistributionValue
 from .dns_request_defines_model_for_dns_request import DnsRequestDefinesModelForDnsRequest
 from .drop_config import DropConfig
-from .effective_feature_permissions_contains_role_defaults_with_consolidated_policy_overrides_applied import (
-    EffectiveFeaturePermissionsContainsRoleDefaultsWithConsolidatedPolicyOverridesApplied,
+from .effective_feature_permissions_is_the_most_permissive_level_per_feature_across_the_members_policies import (
+    EffectiveFeaturePermissionsIsTheMostPermissiveLevelPerFeatureAcrossTheMembersPolicies,
 )
-from .effective_feature_permissions_contains_role_defaults_with_consolidated_policy_overrides_applied_additional_property import (
-    EffectiveFeaturePermissionsContainsRoleDefaultsWithConsolidatedPolicyOverridesAppliedAdditionalProperty,
+from .effective_feature_permissions_is_the_most_permissive_level_per_feature_across_the_members_policies_additional_property import (
+    EffectiveFeaturePermissionsIsTheMostPermissiveLevelPerFeatureAcrossTheMembersPoliciesAdditionalProperty,
 )
 from .end_time_bounds import EndTimeBounds
 from .endpoint import Endpoint
@@ -1317,11 +1335,11 @@ from .pager_duty_data_severity_mapping import PagerDutyDataSeverityMapping
 from .pattern_data import PatternData
 from .pattern_data_additional_columns import PatternDataAdditionalColumns
 from .pattern_param_distribution_value import PatternParamDistributionValue
-from .permissions_contains_explicit_overrides_only_a_missing_feature_uses_role_authorization import (
-    PermissionsContainsExplicitOverridesOnlyAMissingFeatureUsesRoleAuthorization,
+from .permissions_on_a_policy_contains_explicit_overrides_only_a_missing_feature_uses_the_role_default import (
+    PermissionsOnAPolicyContainsExplicitOverridesOnlyAMissingFeatureUsesTheRoleDefault,
 )
-from .permissions_contains_explicit_overrides_only_a_missing_feature_uses_role_authorization_additional_property import (
-    PermissionsContainsExplicitOverridesOnlyAMissingFeatureUsesRoleAuthorizationAdditionalProperty,
+from .permissions_on_a_policy_contains_explicit_overrides_only_a_missing_feature_uses_the_role_default_additional_property import (
+    PermissionsOnAPolicyContainsExplicitOverridesOnlyAMissingFeatureUsesTheRoleDefaultAdditionalProperty,
 )
 from .pin import Pin
 from .pinned_resource import PinnedResource
@@ -1337,6 +1355,13 @@ from .policy_with_entity_count_includes_the_policy_details_along_with_the_count_
     PolicyWithEntityCountIncludesThePolicyDetailsAlongWithTheCountOfEntitiesItsAppliedTo,
 )
 from .positive_no_data_bucket import PositiveNoDataBucket
+from .postgres_activity_session_is_one_backend_of_pg_stat_activity_null_fields_are_null_in_pg_stat_activity import (
+    PostgresActivitySessionIsOneBackendOfPgStatActivityNullFieldsAreNullInPgStatActivity,
+)
+from .postgres_activity_session_is_one_backend_of_pg_stat_activity_null_fields_are_null_in_pg_stat_activity_query_text_kind import (
+    PostgresActivitySessionIsOneBackendOfPgStatActivityNullFieldsAreNullInPgStatActivityQueryTextKind,
+)
+from .postgres_activity_snapshot import PostgresActivitySnapshot
 from .preflight_report_response_is_the_preflight_report_plus_backend_only_counters import (
     PreflightReportResponseIsThePreflightReportPlusBackendOnlyCounters,
 )
@@ -1440,11 +1465,11 @@ from .restore_dashboard_response_404 import RestoreDashboardResponse404
 from .restore_dashboard_response_500 import RestoreDashboardResponse500
 from .retract_finding_request import RetractFindingRequest
 from .revision_entry import RevisionEntry
-from .role_defaults_are_form_presets_backend_configuration_and_legacy_checks_still_determine_inherited_access import (
-    RoleDefaultsAreFormPresetsBackendConfigurationAndLegacyChecksStillDetermineInheritedAccess,
+from .role_defaults_is_the_access_a_policys_role_grants_when_the_policy_has_no_override_for_the_feature import (
+    RoleDefaultsIsTheAccessAPolicysRoleGrantsWhenThePolicyHasNoOverrideForTheFeature,
 )
-from .role_defaults_are_form_presets_backend_configuration_and_legacy_checks_still_determine_inherited_access_additional_property import (
-    RoleDefaultsAreFormPresetsBackendConfigurationAndLegacyChecksStillDetermineInheritedAccessAdditionalProperty,
+from .role_defaults_is_the_access_a_policys_role_grants_when_the_policy_has_no_override_for_the_feature_additional_property import (
+    RoleDefaultsIsTheAccessAPolicysRoleGrantsWhenThePolicyHasNoOverrideForTheFeatureAdditionalProperty,
 )
 from .role_map_defines_the_mapping_of_roles_to_permissions import RoleMapDefinesTheMappingOfRolesToPermissions
 from .rollup import Rollup
@@ -1975,6 +2000,9 @@ from .write_trigger_request_is_a_triggers_full_content_on_create_and_update impo
 
 __all__ = (
     "Activation",
+    "ActivityRequestNamesTheDatabaseServerWhoseLiveActivityToCollect",
+    "ActivityResponseIsAnActivityCommandsStateResultIsSetOnceTheStatusIsSucceeded",
+    "ActivityResponseIsAnActivityCommandsStateResultIsSetOnceTheStatusIsSucceededStatus",
     "AddLabelConfig",
     "AddLabelConfigAddLabel",
     "AdvancedDataScopeDefinesFineGrainedDataScopingRules",
@@ -2147,6 +2175,8 @@ __all__ = (
     "ClustersListResult",
     "ClustersListResultPods",
     "ColumnDefinesASearchableColumnAndItsProperties",
+    "CommandStateIsACommandsPlaceInFleetManagersLifecycle",
+    "CommandStateIsACommandsPlaceInFleetManagersLifecycleStatus",
     "ConditionSpecifiesASearchConditionBasedOnAColumnAndFilters",
     "ConfigBase",
     "ConfigurationDescribesTheSetOfPrometheusStyleRelabelingRulesappliedByARelabelerToIncomingTimeSeries",
@@ -2314,6 +2344,7 @@ __all__ = (
     "DashboardListRequest",
     "DashboardListResponse",
     "DashboardSummary",
+    "DatabaseServerNamesAMonitoredDatabaseServerTheWayTheCallerSeesItByAddressFromAClusterAndEnv",
     "DataIntegrationConfig",
     "DataIntegrationConfigTags",
     "DataIntegrationSummary",
@@ -2386,8 +2417,8 @@ __all__ = (
     "DistributionValue",
     "DnsRequestDefinesModelForDnsRequest",
     "DropConfig",
-    "EffectiveFeaturePermissionsContainsRoleDefaultsWithConsolidatedPolicyOverridesApplied",
-    "EffectiveFeaturePermissionsContainsRoleDefaultsWithConsolidatedPolicyOverridesAppliedAdditionalProperty",
+    "EffectiveFeaturePermissionsIsTheMostPermissiveLevelPerFeatureAcrossTheMembersPolicies",
+    "EffectiveFeaturePermissionsIsTheMostPermissiveLevelPerFeatureAcrossTheMembersPoliciesAdditionalProperty",
     "Endpoint",
     "EndTimeBounds",
     "EntitiesSearchRequest",
@@ -2863,8 +2894,8 @@ __all__ = (
     "PatternData",
     "PatternDataAdditionalColumns",
     "PatternParamDistributionValue",
-    "PermissionsContainsExplicitOverridesOnlyAMissingFeatureUsesRoleAuthorization",
-    "PermissionsContainsExplicitOverridesOnlyAMissingFeatureUsesRoleAuthorizationAdditionalProperty",
+    "PermissionsOnAPolicyContainsExplicitOverridesOnlyAMissingFeatureUsesTheRoleDefault",
+    "PermissionsOnAPolicyContainsExplicitOverridesOnlyAMissingFeatureUsesTheRoleDefaultAdditionalProperty",
     "Pin",
     "PinnedResource",
     "PipelineConfig",
@@ -2873,6 +2904,9 @@ __all__ = (
     "PolicyDefinesAnAccessControlPolicy",
     "PolicyWithEntityCountIncludesThePolicyDetailsAlongWithTheCountOfEntitiesItsAppliedTo",
     "PositiveNoDataBucket",
+    "PostgresActivitySessionIsOneBackendOfPgStatActivityNullFieldsAreNullInPgStatActivity",
+    "PostgresActivitySessionIsOneBackendOfPgStatActivityNullFieldsAreNullInPgStatActivityQueryTextKind",
+    "PostgresActivitySnapshot",
     "PreflightReportResponseIsThePreflightReportPlusBackendOnlyCounters",
     "PreflightRequestDefinesTheRequestBodyForRunningPreflightValidation",
     "Processor",
@@ -2928,8 +2962,8 @@ __all__ = (
     "RestoreDashboardResponse500",
     "RetractFindingRequest",
     "RevisionEntry",
-    "RoleDefaultsAreFormPresetsBackendConfigurationAndLegacyChecksStillDetermineInheritedAccess",
-    "RoleDefaultsAreFormPresetsBackendConfigurationAndLegacyChecksStillDetermineInheritedAccessAdditionalProperty",
+    "RoleDefaultsIsTheAccessAPolicysRoleGrantsWhenThePolicyHasNoOverrideForTheFeature",
+    "RoleDefaultsIsTheAccessAPolicysRoleGrantsWhenThePolicyHasNoOverrideForTheFeatureAdditionalProperty",
     "RoleMapDefinesTheMappingOfRolesToPermissions",
     "Rollup",
     "RootlyData",
