@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -13,6 +13,10 @@ from ..models.goals_error_body_is_the_gin_internal_error_response_the_goals_rout
     GoalsErrorBodyIsTheGinInternalErrorResponseTheGoalsRoutesWriteWithTypeNarrowedToGoalErrorTypeType,
 )
 from .._generated_types import UNSET, Unset
+
+if TYPE_CHECKING:
+    from ..models.goal_error_details import GoalErrorDetails
+
 
 T = TypeVar("T", bound="GoalsErrorBodyIsTheGinInternalErrorResponseTheGoalsRoutesWriteWithTypeNarrowedToGoalErrorType")
 
@@ -83,6 +87,7 @@ class GoalsErrorBodyIsTheGinInternalErrorResponseTheGoalsRoutesWriteWithTypeNarr
             targets a question;  only hypotheses are refuted. HTTP 400.
             HYPOTHESIS_REQUIRED ErrCodeHypothesisRequired  ErrCodeHypothesisRequired: a resolve proposal on a root question
             has no  settled (supported or refuted) hypothesis child; a person deciding  directly is exempt. HTTP 409.
+        details (GoalErrorDetails | Unset):
         message (str | Unset): Human-readable error message.
         trace_id (str | Unset): Trace ID of the request.
         type_ (GoalsErrorBodyIsTheGinInternalErrorResponseTheGoalsRoutesWriteWithTypeNarrowedToGoalErrorTypeType |
@@ -92,6 +97,7 @@ class GoalsErrorBodyIsTheGinInternalErrorResponseTheGoalsRoutesWriteWithTypeNarr
     code: GoalsErrorBodyIsTheGinInternalErrorResponseTheGoalsRoutesWriteWithTypeNarrowedToGoalErrorTypeCode | Unset = (
         UNSET
     )
+    details: GoalErrorDetails | Unset = UNSET
     message: str | Unset = UNSET
     trace_id: str | Unset = UNSET
     type_: GoalsErrorBodyIsTheGinInternalErrorResponseTheGoalsRoutesWriteWithTypeNarrowedToGoalErrorTypeType | Unset = (
@@ -103,6 +109,10 @@ class GoalsErrorBodyIsTheGinInternalErrorResponseTheGoalsRoutesWriteWithTypeNarr
         code: str | Unset = UNSET
         if not isinstance(self.code, Unset):
             code = self.code.value
+
+        details: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.details, Unset):
+            details = self.details.to_dict()
 
         message = self.message
 
@@ -117,6 +127,8 @@ class GoalsErrorBodyIsTheGinInternalErrorResponseTheGoalsRoutesWriteWithTypeNarr
         field_dict.update({})
         if code is not UNSET:
             field_dict["code"] = code
+        if details is not UNSET:
+            field_dict["details"] = details
         if message is not UNSET:
             field_dict["message"] = message
         if trace_id is not UNSET:
@@ -128,13 +140,8 @@ class GoalsErrorBodyIsTheGinInternalErrorResponseTheGoalsRoutesWriteWithTypeNarr
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        if isinstance(src_dict, str):
-            if not src_dict.strip():
-                src_dict = {}
-            else:
-                import json
+        from ..models.goal_error_details import GoalErrorDetails
 
-                src_dict = json.loads(src_dict)
         d = dict(src_dict)
         _code = d.pop("code", UNSET)
         code: GoalsErrorBodyIsTheGinInternalErrorResponseTheGoalsRoutesWriteWithTypeNarrowedToGoalErrorTypeCode | Unset
@@ -144,6 +151,13 @@ class GoalsErrorBodyIsTheGinInternalErrorResponseTheGoalsRoutesWriteWithTypeNarr
             code = GoalsErrorBodyIsTheGinInternalErrorResponseTheGoalsRoutesWriteWithTypeNarrowedToGoalErrorTypeCode(
                 _code
             )
+
+        _details = d.pop("details", UNSET)
+        details: GoalErrorDetails | Unset
+        if isinstance(_details, Unset) or _details is None:
+            details = UNSET
+        else:
+            details = GoalErrorDetails.from_dict(_details)
 
         message = d.pop("message", UNSET)
 
@@ -160,6 +174,7 @@ class GoalsErrorBodyIsTheGinInternalErrorResponseTheGoalsRoutesWriteWithTypeNarr
 
         goals_error_body_is_the_gin_internal_error_response_the_goals_routes_write_with_type_narrowed_to_goal_error_type = cls(
             code=code,
+            details=details,
             message=message,
             trace_id=trace_id,
             type_=type_,

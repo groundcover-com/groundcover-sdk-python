@@ -9,6 +9,8 @@ from typing import Any, TypeVar
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
+from .._generated_types import UNSET, Unset
+
 T = TypeVar("T", bound="GoalSpanIsTheFirstSpanTheGoalWasFoundIn")
 
 
@@ -19,11 +21,13 @@ class GoalSpanIsTheFirstSpanTheGoalWasFoundIn:
         span_id (str):
         span_timestamp (datetime.datetime):
         trace_id (str):
+        conversation_id (str | Unset): The verified conversation ID, when available.
     """
 
     span_id: str
     span_timestamp: datetime.datetime
     trace_id: str
+    conversation_id: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -32,6 +36,8 @@ class GoalSpanIsTheFirstSpanTheGoalWasFoundIn:
         span_timestamp = self.span_timestamp.isoformat()
 
         trace_id = self.trace_id
+
+        conversation_id = self.conversation_id
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -42,6 +48,8 @@ class GoalSpanIsTheFirstSpanTheGoalWasFoundIn:
                 "traceId": trace_id,
             }
         )
+        if conversation_id is not UNSET:
+            field_dict["conversationId"] = conversation_id
 
         return field_dict
 
@@ -61,10 +69,13 @@ class GoalSpanIsTheFirstSpanTheGoalWasFoundIn:
 
         trace_id = d.pop("traceId")
 
+        conversation_id = d.pop("conversationId", UNSET)
+
         goal_span_is_the_first_span_the_goal_was_found_in = cls(
             span_id=span_id,
             span_timestamp=span_timestamp,
             trace_id=trace_id,
+            conversation_id=conversation_id,
         )
 
         goal_span_is_the_first_span_the_goal_was_found_in.additional_properties = d

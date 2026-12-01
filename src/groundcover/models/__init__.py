@@ -877,6 +877,7 @@ from .get_values_response_400 import GetValuesResponse400
 from .get_values_response_500 import GetValuesResponse500
 from .goal_agent_is_one_participant_attributed_to_the_goal import GoalAgentIsOneParticipantAttributedToTheGoal
 from .goal_drilldown import GoalDrilldown
+from .goal_error_details import GoalErrorDetails
 from .goal_eval_result import GoalEvalResult
 from .goal_eval_result_state import GoalEvalResultState
 from .goal_eval_value import GoalEvalValue
@@ -2582,6 +2583,7 @@ __all__ = (
     "GetValuesResponse500",
     "GoalAgentIsOneParticipantAttributedToTheGoal",
     "GoalDrilldown",
+    "GoalErrorDetails",
     "GoalEvalResult",
     "GoalEvalResultState",
     "GoalEvalValue",
