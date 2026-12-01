@@ -55,6 +55,7 @@ class UpdateMonitorRequest:
         routing (list[str] | Unset): Routing information.
         severity (str | Unset): Severity level (free-form; used as a notification/display label, not validated).
         team (str | Unset): Team associated with the monitor.
+        is_provisioned (bool | Unset): Whether the monitor is provisioned by IaC. Omitted keeps the stored value.
     """
 
     title: str
@@ -75,6 +76,7 @@ class UpdateMonitorRequest:
     routing: list[str] | Unset = UNSET
     severity: str | Unset = UNSET
     team: str | Unset = UNSET
+    is_provisioned: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -140,6 +142,8 @@ class UpdateMonitorRequest:
 
         team = self.team
 
+        is_provisioned = self.is_provisioned
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -181,6 +185,8 @@ class UpdateMonitorRequest:
             field_dict["severity"] = severity
         if team is not UNSET:
             field_dict["team"] = team
+        if is_provisioned is not UNSET:
+            field_dict["isProvisioned"] = is_provisioned
 
         return field_dict
 
@@ -300,6 +306,8 @@ class UpdateMonitorRequest:
 
         team = d.pop("team", UNSET)
 
+        is_provisioned = d.pop("isProvisioned", UNSET)
+
         update_monitor_request = cls(
             title=title,
             annotations=annotations,
@@ -319,6 +327,7 @@ class UpdateMonitorRequest:
             routing=routing,
             severity=severity,
             team=team,
+            is_provisioned=is_provisioned,
         )
 
         update_monitor_request.additional_properties = d
