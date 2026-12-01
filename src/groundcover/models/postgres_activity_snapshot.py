@@ -12,8 +12,8 @@ from attrs import field as _attrs_field
 from .._generated_types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.explain_db_error_is_the_error_the_database_returned_instead_of_a_plan import (
-        ExplainDBErrorIsTheErrorTheDatabaseReturnedInsteadOfAPlan,
+    from ..models.db_error_is_the_error_the_database_returned_instead_of_a_result import (
+        DBErrorIsTheErrorTheDatabaseReturnedInsteadOfAResult,
     )
     from ..models.postgres_activity_session_is_one_backend_of_pg_stat_activity_null_fields_are_null_in_pg_stat_activity import (
         PostgresActivitySessionIsOneBackendOfPgStatActivityNullFieldsAreNullInPgStatActivity,
@@ -31,7 +31,7 @@ class PostgresActivitySnapshot:
         Attributes:
             collected_at (datetime.datetime | Unset): When the database read the activity, by its own clock. Set unless
                 db_error is.
-            db_error (ExplainDBErrorIsTheErrorTheDatabaseReturnedInsteadOfAPlan | Unset):
+            db_error (DBErrorIsTheErrorTheDatabaseReturnedInsteadOfAResult | Unset):
             sessions (list[PostgresActivitySessionIsOneBackendOfPgStatActivityNullFieldsAreNullInPgStatActivity] | Unset):
                 The sessions active, idle in a transaction or blocking one, blockers and lock waiters first. A list, empty
                 when there are none, unless db_error is set.
@@ -39,7 +39,7 @@ class PostgresActivitySnapshot:
     """
 
     collected_at: datetime.datetime | Unset = UNSET
-    db_error: ExplainDBErrorIsTheErrorTheDatabaseReturnedInsteadOfAPlan | Unset = UNSET
+    db_error: DBErrorIsTheErrorTheDatabaseReturnedInsteadOfAResult | Unset = UNSET
     sessions: list[PostgresActivitySessionIsOneBackendOfPgStatActivityNullFieldsAreNullInPgStatActivity] | Unset = UNSET
     truncated: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -78,8 +78,8 @@ class PostgresActivitySnapshot:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.explain_db_error_is_the_error_the_database_returned_instead_of_a_plan import (
-            ExplainDBErrorIsTheErrorTheDatabaseReturnedInsteadOfAPlan,
+        from ..models.db_error_is_the_error_the_database_returned_instead_of_a_result import (
+            DBErrorIsTheErrorTheDatabaseReturnedInsteadOfAResult,
         )
         from ..models.postgres_activity_session_is_one_backend_of_pg_stat_activity_null_fields_are_null_in_pg_stat_activity import (
             PostgresActivitySessionIsOneBackendOfPgStatActivityNullFieldsAreNullInPgStatActivity,
@@ -94,11 +94,11 @@ class PostgresActivitySnapshot:
             collected_at = parse_datetime(_collected_at)
 
         _db_error = d.pop("db_error", UNSET)
-        db_error: ExplainDBErrorIsTheErrorTheDatabaseReturnedInsteadOfAPlan | Unset
+        db_error: DBErrorIsTheErrorTheDatabaseReturnedInsteadOfAResult | Unset
         if isinstance(_db_error, Unset) or _db_error is None:
             db_error = UNSET
         else:
-            db_error = ExplainDBErrorIsTheErrorTheDatabaseReturnedInsteadOfAPlan.from_dict(_db_error)
+            db_error = DBErrorIsTheErrorTheDatabaseReturnedInsteadOfAResult.from_dict(_db_error)
 
         _sessions = d.pop("sessions", UNSET)
         sessions: list[PostgresActivitySessionIsOneBackendOfPgStatActivityNullFieldsAreNullInPgStatActivity] | Unset = (

@@ -8,11 +8,11 @@ from attrs import field as _attrs_field
 
 from .._generated_types import UNSET, Unset
 
-T = TypeVar("T", bound="ExplainDBErrorIsTheErrorTheDatabaseReturnedInsteadOfAPlan")
+T = TypeVar("T", bound="DBErrorIsTheErrorTheDatabaseReturnedInsteadOfAResult")
 
 
 @_attrs_define
-class ExplainDBErrorIsTheErrorTheDatabaseReturnedInsteadOfAPlan:
+class DBErrorIsTheErrorTheDatabaseReturnedInsteadOfAResult:
     """
     Attributes:
         code (str): The engine's own code: for PostgreSQL the SQLSTATE, such as 42501 for a missing privilege.
@@ -69,15 +69,15 @@ class ExplainDBErrorIsTheErrorTheDatabaseReturnedInsteadOfAPlan:
 
         hint = d.pop("hint", UNSET)
 
-        explain_db_error_is_the_error_the_database_returned_instead_of_a_plan = cls(
+        db_error_is_the_error_the_database_returned_instead_of_a_result = cls(
             code=code,
             message=message,
             detail=detail,
             hint=hint,
         )
 
-        explain_db_error_is_the_error_the_database_returned_instead_of_a_plan.additional_properties = d
-        return explain_db_error_is_the_error_the_database_returned_instead_of_a_plan
+        db_error_is_the_error_the_database_returned_instead_of_a_result.additional_properties = d
+        return db_error_is_the_error_the_database_returned_instead_of_a_result
 
     @property
     def additional_keys(self) -> list[str]:

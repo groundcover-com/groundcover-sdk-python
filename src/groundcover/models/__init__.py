@@ -559,6 +559,9 @@ from .database_server_names_a_monitored_database_server_the_way_the_caller_sees_
 from .datasource_key_gap_aggregates_missing_field_keys_for_one_search_datasource import (
     DatasourceKeyGapAggregatesMissingFieldKeysForOneSearchDatasource,
 )
+from .db_error_is_the_error_the_database_returned_instead_of_a_result import (
+    DBErrorIsTheErrorTheDatabaseReturnedInsteadOfAResult,
+)
 from .dbm_measurements_search_request_queries_raw_statement_measurement_intervals import (
     DBMMeasurementsSearchRequestQueriesRawStatementMeasurementIntervals,
 )
@@ -701,9 +704,6 @@ from .executed_query_is_the_evidence_for_a_units_wet_outcome_the_query_that_ran 
 from .execution_policy_defines_model_for_execution_policy import ExecutionPolicyDefinesModelForExecutionPolicy
 from .execution_policy_defines_model_for_execution_policy_retries import (
     ExecutionPolicyDefinesModelForExecutionPolicyRetries,
-)
-from .explain_db_error_is_the_error_the_database_returned_instead_of_a_plan import (
-    ExplainDBErrorIsTheErrorTheDatabaseReturnedInsteadOfAPlan,
 )
 from .explain_request_names_a_database_server_and_the_query_to_explain_on_it import (
     ExplainRequestNamesADatabaseServerAndTheQueryToExplainOnIt,
@@ -2353,6 +2353,7 @@ __all__ = (
     "DataScopeContainsEitherSimpleOrAdvancedScopeDefinitions",
     "DataSetAvailableBucketIsConvertedUnitsWhoseUnderlyingDatasetExistsInGC",
     "DatasourceKeyGapAggregatesMissingFieldKeysForOneSearchDatasource",
+    "DBErrorIsTheErrorTheDatabaseReturnedInsteadOfAResult",
     "DBMMeasurementsSearchRequestQueriesRawStatementMeasurementIntervals",
     "DBMMeasurementsSearchTimeSeriesRequest",
     "DDMetricInactiveBucket",
@@ -2454,7 +2455,6 @@ __all__ = (
     "ExecutedQueryIsTheEvidenceForAUnitsWetOutcomeTheQueryThatRan",
     "ExecutionPolicyDefinesModelForExecutionPolicy",
     "ExecutionPolicyDefinesModelForExecutionPolicyRetries",
-    "ExplainDBErrorIsTheErrorTheDatabaseReturnedInsteadOfAPlan",
     "ExplainRequestNamesADatabaseServerAndTheQueryToExplainOnIt",
     "ExplainResponseIsAnExplainsStateResultIsSetOnceTheStatusIsSucceeded",
     "ExplainResponseIsAnExplainsStateResultIsSetOnceTheStatusIsSucceededStatus",

@@ -10,8 +10,8 @@ from ..models.explain_result_plan_kind import ExplainResultPlanKind
 from .._generated_types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.explain_db_error_is_the_error_the_database_returned_instead_of_a_plan import (
-        ExplainDBErrorIsTheErrorTheDatabaseReturnedInsteadOfAPlan,
+    from ..models.db_error_is_the_error_the_database_returned_instead_of_a_result import (
+        DBErrorIsTheErrorTheDatabaseReturnedInsteadOfAResult,
     )
 
 
@@ -24,17 +24,17 @@ class ExplainResult:
     explain answers with it.
 
         Attributes:
-            db_error (ExplainDBErrorIsTheErrorTheDatabaseReturnedInsteadOfAPlan | Unset):
-            plan (Any | Unset): The engine's own JSON plan as the database wrote it, such as PostgreSQL's EXPLAIN (FORMAT
-                JSON) output. Its
-                shape is the engine's: PostgreSQL's is a list, MySQL's an object.
+            db_error (DBErrorIsTheErrorTheDatabaseReturnedInsteadOfAResult | Unset):
+            plan (str | Unset): The engine's own JSON plan, as a string holding the JSON exactly as the database wrote it,
+                such as PostgreSQL's
+                EXPLAIN (FORMAT JSON) output. Its shape is the engine's: PostgreSQL's is a list, MySQL's an object.
             plan_kind (ExplainResultPlanKind | Unset): PostgreSQL only. custom: planned for the query's params. generic: it
                 had none, so the plan holds for any value
                 (PostgreSQL 16+).
     """
 
-    db_error: ExplainDBErrorIsTheErrorTheDatabaseReturnedInsteadOfAPlan | Unset = UNSET
-    plan: Any | Unset = UNSET
+    db_error: DBErrorIsTheErrorTheDatabaseReturnedInsteadOfAResult | Unset = UNSET
+    plan: str | Unset = UNSET
     plan_kind: ExplainResultPlanKind | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -63,17 +63,17 @@ class ExplainResult:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.explain_db_error_is_the_error_the_database_returned_instead_of_a_plan import (
-            ExplainDBErrorIsTheErrorTheDatabaseReturnedInsteadOfAPlan,
+        from ..models.db_error_is_the_error_the_database_returned_instead_of_a_result import (
+            DBErrorIsTheErrorTheDatabaseReturnedInsteadOfAResult,
         )
 
         d = dict(src_dict)
         _db_error = d.pop("db_error", UNSET)
-        db_error: ExplainDBErrorIsTheErrorTheDatabaseReturnedInsteadOfAPlan | Unset
+        db_error: DBErrorIsTheErrorTheDatabaseReturnedInsteadOfAResult | Unset
         if isinstance(_db_error, Unset) or _db_error is None:
             db_error = UNSET
         else:
-            db_error = ExplainDBErrorIsTheErrorTheDatabaseReturnedInsteadOfAPlan.from_dict(_db_error)
+            db_error = DBErrorIsTheErrorTheDatabaseReturnedInsteadOfAResult.from_dict(_db_error)
 
         plan = d.pop("plan", UNSET)
 
