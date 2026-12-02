@@ -3,7 +3,7 @@ from __future__ import annotations
 from enum import Enum
 
 
-class ActivityResponseIsAnActivityCommandsStateResultIsSetOnceTheStatusIsSucceededStatus(str, Enum):
+class ClickhouseActivityResponseIsAClickHouseActivityCommandsStateResultIsSetOnceTheStatusIsSucceededStatus(str, Enum):
     CANCELLED = "cancelled"
     EXPIRED = "expired"
     FAILED = "failed"

@@ -6,11 +6,11 @@ from .activation import Activation
 from .activity_request_names_the_database_server_whose_live_activity_to_collect import (
     ActivityRequestNamesTheDatabaseServerWhoseLiveActivityToCollect,
 )
-from .activity_response_is_an_activity_commands_state_result_is_set_once_the_status_is_succeeded import (
-    ActivityResponseIsAnActivityCommandsStateResultIsSetOnceTheStatusIsSucceeded,
+from .activity_response_is_a_postgre_sql_activity_commands_state_result_is_set_once_the_status_is_succeeded import (
+    ActivityResponseIsAPostgreSQLActivityCommandsStateResultIsSetOnceTheStatusIsSucceeded,
 )
-from .activity_response_is_an_activity_commands_state_result_is_set_once_the_status_is_succeeded_status import (
-    ActivityResponseIsAnActivityCommandsStateResultIsSetOnceTheStatusIsSucceededStatus,
+from .activity_response_is_a_postgre_sql_activity_commands_state_result_is_set_once_the_status_is_succeeded_status import (
+    ActivityResponseIsAPostgreSQLActivityCommandsStateResultIsSetOnceTheStatusIsSucceededStatus,
 )
 from .add_label_config import AddLabelConfig
 from .add_label_config_add_label import AddLabelConfigAddLabel
@@ -245,6 +245,19 @@ from .claude_send_event_response_is_the_response_after_sending_a_session_event i
     ClaudeSendEventResponseIsTheResponseAfterSendingASessionEvent,
 )
 from .claude_stop_reason import ClaudeStopReason
+from .clickhouse_activity_query import ClickhouseActivityQuery
+from .clickhouse_activity_query_profile_events import ClickhouseActivityQueryProfileEvents
+from .clickhouse_activity_query_settings import ClickhouseActivityQuerySettings
+from .clickhouse_activity_response_is_a_click_house_activity_commands_state_result_is_set_once_the_status_is_succeeded import (
+    ClickhouseActivityResponseIsAClickHouseActivityCommandsStateResultIsSetOnceTheStatusIsSucceeded,
+)
+from .clickhouse_activity_response_is_a_click_house_activity_commands_state_result_is_set_once_the_status_is_succeeded_status import (
+    ClickhouseActivityResponseIsAClickHouseActivityCommandsStateResultIsSetOnceTheStatusIsSucceededStatus,
+)
+from .clickhouse_activity_snapshot import ClickhouseActivitySnapshot
+from .clickhouse_replica_status_says_whether_one_server_of_the_snapshot_answered_the_read_of_its_queries import (
+    ClickhouseReplicaStatusSaysWhetherOneServerOfTheSnapshotAnsweredTheReadOfItsQueries,
+)
 from .clusters_list_request import ClustersListRequest
 from .clusters_list_response import ClustersListResponse
 from .clusters_list_response_400 import ClustersListResponse400
@@ -866,6 +879,7 @@ from .get_secret_hash_response_400 import GetSecretHashResponse400
 from .get_secret_hash_response_404 import GetSecretHashResponse404
 from .get_secret_hash_response_500 import GetSecretHashResponse500
 from .get_service_account_response_400 import GetServiceAccountResponse400
+from .get_service_account_response_404 import GetServiceAccountResponse404
 from .get_service_account_response_500 import GetServiceAccountResponse500
 from .get_silence_response_400 import GetSilenceResponse400
 from .get_silence_response_404 import GetSilenceResponse404
@@ -2002,8 +2016,8 @@ from .write_trigger_request_is_a_triggers_full_content_on_create_and_update impo
 __all__ = (
     "Activation",
     "ActivityRequestNamesTheDatabaseServerWhoseLiveActivityToCollect",
-    "ActivityResponseIsAnActivityCommandsStateResultIsSetOnceTheStatusIsSucceeded",
-    "ActivityResponseIsAnActivityCommandsStateResultIsSetOnceTheStatusIsSucceededStatus",
+    "ActivityResponseIsAPostgreSQLActivityCommandsStateResultIsSetOnceTheStatusIsSucceeded",
+    "ActivityResponseIsAPostgreSQLActivityCommandsStateResultIsSetOnceTheStatusIsSucceededStatus",
     "AddLabelConfig",
     "AddLabelConfigAddLabel",
     "AdvancedDataScopeDefinesFineGrainedDataScopingRules",
@@ -2169,6 +2183,13 @@ __all__ = (
     "ClaudeSendEventRequestIsTheRequestBodyForSendingASessionEventType",
     "ClaudeSendEventResponseIsTheResponseAfterSendingASessionEvent",
     "ClaudeStopReason",
+    "ClickhouseActivityQuery",
+    "ClickhouseActivityQueryProfileEvents",
+    "ClickhouseActivityQuerySettings",
+    "ClickhouseActivityResponseIsAClickHouseActivityCommandsStateResultIsSetOnceTheStatusIsSucceeded",
+    "ClickhouseActivityResponseIsAClickHouseActivityCommandsStateResultIsSetOnceTheStatusIsSucceededStatus",
+    "ClickhouseActivitySnapshot",
+    "ClickhouseReplicaStatusSaysWhetherOneServerOfTheSnapshotAnsweredTheReadOfItsQueries",
     "ClustersListRequest",
     "ClustersListResponse",
     "ClustersListResponse400",
@@ -2572,6 +2593,7 @@ __all__ = (
     "GetSecretHashResponse404",
     "GetSecretHashResponse500",
     "GetServiceAccountResponse400",
+    "GetServiceAccountResponse404",
     "GetServiceAccountResponse500",
     "GetSilenceResponse400",
     "GetSilenceResponse404",
