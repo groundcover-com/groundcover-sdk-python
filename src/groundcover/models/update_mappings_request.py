@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, TypeVar
+from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -20,17 +21,21 @@ class UpdateMappingsRequest:
     """
     Attributes:
         config (MappingConfig):
+        mapping_id (UUID): The ID of the saved mapping configuration as returned by the read API.
         provider (UpdateMappingsRequestProvider): The provider type for this mappings configuration.
         version (int): The current version of the mappings configuration (for optimistic concurrency control).
     """
 
     config: MappingConfig
+    mapping_id: UUID
     provider: UpdateMappingsRequestProvider
     version: int
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         config = self.config.to_dict()
+
+        mapping_id = str(self.mapping_id)
 
         provider = self.provider.value
 
@@ -41,6 +46,7 @@ class UpdateMappingsRequest:
         field_dict.update(
             {
                 "config": config,
+                "mapping_id": mapping_id,
                 "provider": provider,
                 "version": version,
             }
@@ -55,12 +61,15 @@ class UpdateMappingsRequest:
         d = dict(src_dict)
         config = MappingConfig.from_dict(d.pop("config"))
 
+        mapping_id = UUID(d.pop("mapping_id"))
+
         provider = UpdateMappingsRequestProvider(d.pop("provider"))
 
         version = d.pop("version")
 
         update_mappings_request = cls(
             config=config,
+            mapping_id=mapping_id,
             provider=provider,
             version=version,
         )
