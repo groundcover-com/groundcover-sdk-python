@@ -4,7 +4,7 @@ import datetime
 
 from .._datetime_compat import parse_datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -42,9 +42,11 @@ class PolicyDefinesAnAccessControlPolicy:
         revision_number (int | Unset): Revision number for optimistic locking.
         role (RoleMapDefinesTheMappingOfRolesToPermissions | Unset): It is used within a Policy.
         sensitive_access (bool | Unset): Whether this policy grants access to sensitive (access-controlled) attributes.
+        service_accounts (list[str] | Unset): Service account names assigned to the policy.
         tenant_uuid (str | Unset): Tenant associated with the policy.
         updated_by (str | Unset): Email of the user who last updated the policy.
         updated_timestamp (datetime.datetime | Unset): Timestamp when the policy was last updated.
+        users (list[str] | Unset): User email addresses assigned to the policy.
         uuid (str | Unset): Unique identifier for the policy.
     """
 
@@ -61,9 +63,11 @@ class PolicyDefinesAnAccessControlPolicy:
     revision_number: int | Unset = UNSET
     role: RoleMapDefinesTheMappingOfRolesToPermissions | Unset = UNSET
     sensitive_access: bool | Unset = UNSET
+    service_accounts: list[str] | Unset = UNSET
     tenant_uuid: str | Unset = UNSET
     updated_by: str | Unset = UNSET
     updated_timestamp: datetime.datetime | Unset = UNSET
+    users: list[str] | Unset = UNSET
     uuid: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -98,6 +102,10 @@ class PolicyDefinesAnAccessControlPolicy:
 
         sensitive_access = self.sensitive_access
 
+        service_accounts: list[str] | Unset = UNSET
+        if not isinstance(self.service_accounts, Unset):
+            service_accounts = self.service_accounts
+
         tenant_uuid = self.tenant_uuid
 
         updated_by = self.updated_by
@@ -105,6 +113,10 @@ class PolicyDefinesAnAccessControlPolicy:
         updated_timestamp: str | Unset = UNSET
         if not isinstance(self.updated_timestamp, Unset):
             updated_timestamp = self.updated_timestamp.isoformat()
+
+        users: list[str] | Unset = UNSET
+        if not isinstance(self.users, Unset):
+            users = self.users
 
         uuid = self.uuid
 
@@ -135,12 +147,16 @@ class PolicyDefinesAnAccessControlPolicy:
             field_dict["role"] = role
         if sensitive_access is not UNSET:
             field_dict["sensitiveAccess"] = sensitive_access
+        if service_accounts is not UNSET:
+            field_dict["serviceAccounts"] = service_accounts
         if tenant_uuid is not UNSET:
             field_dict["tenantUuid"] = tenant_uuid
         if updated_by is not UNSET:
             field_dict["updatedBy"] = updated_by
         if updated_timestamp is not UNSET:
             field_dict["updatedTimestamp"] = updated_timestamp
+        if users is not UNSET:
+            field_dict["users"] = users
         if uuid is not UNSET:
             field_dict["uuid"] = uuid
 
@@ -205,6 +221,8 @@ class PolicyDefinesAnAccessControlPolicy:
 
         sensitive_access = d.pop("sensitiveAccess", UNSET)
 
+        service_accounts = cast(list[str], d.pop("serviceAccounts", UNSET))
+
         tenant_uuid = d.pop("tenantUuid", UNSET)
 
         updated_by = d.pop("updatedBy", UNSET)
@@ -215,6 +233,8 @@ class PolicyDefinesAnAccessControlPolicy:
             updated_timestamp = UNSET
         else:
             updated_timestamp = parse_datetime(_updated_timestamp)
+
+        users = cast(list[str], d.pop("users", UNSET))
 
         uuid = d.pop("uuid", UNSET)
 
@@ -230,9 +250,11 @@ class PolicyDefinesAnAccessControlPolicy:
             revision_number=revision_number,
             role=role,
             sensitive_access=sensitive_access,
+            service_accounts=service_accounts,
             tenant_uuid=tenant_uuid,
             updated_by=updated_by,
             updated_timestamp=updated_timestamp,
+            users=users,
             uuid=uuid,
         )
 
