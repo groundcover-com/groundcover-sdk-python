@@ -1616,6 +1616,7 @@ from .span_link import SpanLink
 from .span_link_attributes import SpanLinkAttributes
 from .span_record import SpanRecord
 from .span_record_attributes import SpanRecordAttributes
+from .span_record_gc_metadata import SpanRecordGcMetadata
 from .span_record_query_parameters import SpanRecordQueryParameters
 from .span_record_request_headers import SpanRecordRequestHeaders
 from .span_record_response_headers import SpanRecordResponseHeaders
@@ -3078,6 +3079,7 @@ __all__ = (
     "SpanLinkAttributes",
     "SpanRecord",
     "SpanRecordAttributes",
+    "SpanRecordGcMetadata",
     "SpanRecordQueryParameters",
     "SpanRecordRequestHeaders",
     "SpanRecordResponseHeaders",

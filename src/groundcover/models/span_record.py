@@ -13,6 +13,7 @@ from .._generated_types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.span_record_attributes import SpanRecordAttributes
+    from ..models.span_record_gc_metadata import SpanRecordGcMetadata
     from ..models.span_record_query_parameters import SpanRecordQueryParameters
     from ..models.span_record_request_headers import SpanRecordRequestHeaders
     from ..models.span_record_response_headers import SpanRecordResponseHeaders
@@ -31,6 +32,7 @@ class SpanRecord:
         cluster (str | Unset):
         end_time (datetime.datetime | Unset):
         env (str | Unset):
+        gc_metadata (SpanRecordGcMetadata | Unset):
         is_pii (bool | Unset):
         kind (str | Unset):
         namespace (str | Unset):
@@ -57,6 +59,7 @@ class SpanRecord:
     cluster: str | Unset = UNSET
     end_time: datetime.datetime | Unset = UNSET
     env: str | Unset = UNSET
+    gc_metadata: SpanRecordGcMetadata | Unset = UNSET
     is_pii: bool | Unset = UNSET
     kind: str | Unset = UNSET
     namespace: str | Unset = UNSET
@@ -92,6 +95,10 @@ class SpanRecord:
             end_time = self.end_time.isoformat()
 
         env = self.env
+
+        gc_metadata: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.gc_metadata, Unset):
+            gc_metadata = self.gc_metadata.to_dict()
 
         is_pii = self.is_pii
 
@@ -154,6 +161,8 @@ class SpanRecord:
             field_dict["end_time"] = end_time
         if env is not UNSET:
             field_dict["env"] = env
+        if gc_metadata is not UNSET:
+            field_dict["gc_metadata"] = gc_metadata
         if is_pii is not UNSET:
             field_dict["is_pii"] = is_pii
         if kind is not UNSET:
@@ -198,6 +207,7 @@ class SpanRecord:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.span_record_attributes import SpanRecordAttributes
+        from ..models.span_record_gc_metadata import SpanRecordGcMetadata
         from ..models.span_record_query_parameters import SpanRecordQueryParameters
         from ..models.span_record_request_headers import SpanRecordRequestHeaders
         from ..models.span_record_response_headers import SpanRecordResponseHeaders
@@ -223,6 +233,13 @@ class SpanRecord:
             end_time = parse_datetime(_end_time)
 
         env = d.pop("env", UNSET)
+
+        _gc_metadata = d.pop("gc_metadata", UNSET)
+        gc_metadata: SpanRecordGcMetadata | Unset
+        if isinstance(_gc_metadata, Unset) or _gc_metadata is None:
+            gc_metadata = UNSET
+        else:
+            gc_metadata = SpanRecordGcMetadata.from_dict(_gc_metadata)
 
         is_pii = d.pop("is_pii", UNSET)
 
@@ -293,6 +310,7 @@ class SpanRecord:
             cluster=cluster,
             end_time=end_time,
             env=env,
+            gc_metadata=gc_metadata,
             is_pii=is_pii,
             kind=kind,
             namespace=namespace,
