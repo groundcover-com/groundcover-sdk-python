@@ -1562,6 +1562,45 @@ from .session_replay_velocity_request_params_holds_the_query_parameters_for_fetc
 from .session_replay_velocity_response_wraps_the_velocity_series_returned_to_the_client import (
     SessionReplayVelocityResponseWrapsTheVelocitySeriesReturnedToTheClient,
 )
+from .session_transcript_coverage_says_which_part_of_the_session_the_transcript_shows_in_full import (
+    SessionTranscriptCoverageSaysWhichPartOfTheSessionTheTranscriptShowsInFull,
+)
+from .session_transcript_error_details_is_the_details_object_of_a400_with_code_invalidargument import (
+    SessionTranscriptErrorDetailsIsTheDetailsObjectOfA400WithCodeINVALIDARGUMENT,
+)
+from .session_transcript_error_details_is_the_details_object_of_a400_with_code_invalidargument_field import (
+    SessionTranscriptErrorDetailsIsTheDetailsObjectOfA400WithCodeINVALIDARGUMENTField,
+)
+from .session_transcript_error_details_is_the_details_object_of_a400_with_code_invalidargument_rule import (
+    SessionTranscriptErrorDetailsIsTheDetailsObjectOfA400WithCodeINVALIDARGUMENTRule,
+)
+from .session_transcript_replay_reports_how_much_of_the_session_replay_the_transcript_covers import (
+    SessionTranscriptReplayReportsHowMuchOfTheSessionReplayTheTranscriptCovers,
+)
+from .session_transcript_replay_reports_how_much_of_the_session_replay_the_transcript_covers_reason import (
+    SessionTranscriptReplayReportsHowMuchOfTheSessionReplayTheTranscriptCoversReason,
+)
+from .session_transcript_replay_reports_how_much_of_the_session_replay_the_transcript_covers_status import (
+    SessionTranscriptReplayReportsHowMuchOfTheSessionReplayTheTranscriptCoversStatus,
+)
+from .session_transcript_request_selects_the_rum_session_to_transcribe import (
+    SessionTranscriptRequestSelectsTheRUMSessionToTranscribe,
+)
+from .session_transcript_request_selects_the_rum_session_to_transcribe_platform import (
+    SessionTranscriptRequestSelectsTheRUMSessionToTranscribePlatform,
+)
+from .session_transcript_response_is_a_chaptered_timecoded_text_transcript_of_arum_session import (
+    SessionTranscriptResponseIsAChapteredTimecodedTextTranscriptOfARUMSession,
+)
+from .session_transcript_response_is_a_chaptered_timecoded_text_transcript_of_arum_session_idle_source import (
+    SessionTranscriptResponseIsAChapteredTimecodedTextTranscriptOfARUMSessionIdleSource,
+)
+from .session_transcript_response_is_a_chaptered_timecoded_text_transcript_of_arum_session_platform import (
+    SessionTranscriptResponseIsAChapteredTimecodedTextTranscriptOfARUMSessionPlatform,
+)
+from .session_transcript_window_is_the_part_of_the_session_the_transcript_covers_in_milliseconds_after_the_session_start import (
+    SessionTranscriptWindowIsThePartOfTheSessionTheTranscriptCoversInMillisecondsAfterTheSessionStart,
+)
 from .sessions_filters_request_params import SessionsFiltersRequestParams
 from .sessions_filters_request_params_category import SessionsFiltersRequestParamsCategory
 from .sessions_filters_response import SessionsFiltersResponse
@@ -3052,6 +3091,19 @@ __all__ = (
     "SessionsSummaryRequestParams",
     "SessionsSummaryRequestParamsCategory",
     "SessionsSummaryResponse",
+    "SessionTranscriptCoverageSaysWhichPartOfTheSessionTheTranscriptShowsInFull",
+    "SessionTranscriptErrorDetailsIsTheDetailsObjectOfA400WithCodeINVALIDARGUMENT",
+    "SessionTranscriptErrorDetailsIsTheDetailsObjectOfA400WithCodeINVALIDARGUMENTField",
+    "SessionTranscriptErrorDetailsIsTheDetailsObjectOfA400WithCodeINVALIDARGUMENTRule",
+    "SessionTranscriptReplayReportsHowMuchOfTheSessionReplayTheTranscriptCovers",
+    "SessionTranscriptReplayReportsHowMuchOfTheSessionReplayTheTranscriptCoversReason",
+    "SessionTranscriptReplayReportsHowMuchOfTheSessionReplayTheTranscriptCoversStatus",
+    "SessionTranscriptRequestSelectsTheRUMSessionToTranscribe",
+    "SessionTranscriptRequestSelectsTheRUMSessionToTranscribePlatform",
+    "SessionTranscriptResponseIsAChapteredTimecodedTextTranscriptOfARUMSession",
+    "SessionTranscriptResponseIsAChapteredTimecodedTextTranscriptOfARUMSessionIdleSource",
+    "SessionTranscriptResponseIsAChapteredTimecodedTextTranscriptOfARUMSessionPlatform",
+    "SessionTranscriptWindowIsThePartOfTheSessionTheTranscriptCoversInMillisecondsAfterTheSessionStart",
     "SetAssessmentRequestReplacesTheCallersAssessmentOnTheNode",
     "Silence",
     "SilenceMatcher",

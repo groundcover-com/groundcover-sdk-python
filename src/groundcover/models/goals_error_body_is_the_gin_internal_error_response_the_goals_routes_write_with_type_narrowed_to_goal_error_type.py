@@ -52,6 +52,8 @@ class GoalsErrorBodyIsTheGinInternalErrorResponseTheGoalsRoutesWriteWithTypeNarr
             409) so clients can tell "still  referenced, expected" apart from "corrupted, needs cleanup". HTTP 409.
             INVALID_ARGUMENT ErrCodeInvalidArgument  ErrCodeInvalidArgument: a request parameter is malformed or outside its
             allowed values.
+            UNSUPPORTED_VERSION ErrCodeUnsupportedVersion  ErrCodeUnsupportedVersion: the backend's version is below the one
+            the  endpoint needs; the message names the required version. HTTP 400.
             INVESTIGATION_EXISTS ErrCodeInvestigationExists  ErrCodeInvestigationExists: an investigation root was opened
             for an issue  that already has an open root; details.investigationId names the root to  join. HTTP 409.
             SYNC_TARGET_TAKEN ErrCodeSyncTargetTaken  ErrCodeSyncTargetTaken: an investigation root was opened from a Slack
