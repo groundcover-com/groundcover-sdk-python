@@ -779,9 +779,7 @@ from .finding_represents_a_single_preflight_validation_finding_labels_used impor
     FindingRepresentsASinglePreflightValidationFindingLabelsUsed,
 )
 from .finding_retraction import FindingRetraction
-from .first_span_request_names_one_goal_version_from_the_goal_list import (
-    FirstSpanRequestNamesOneGoalVersionFromTheGoalList,
-)
+from .first_span_request_names_one_goal_from_the_goal_list import FirstSpanRequestNamesOneGoalFromTheGoalList
 from .flame_node_contains_inclusive_and_self_weight_in_the_selected_sample_unit import (
     FlameNodeContainsInclusiveAndSelfWeightInTheSelectedSampleUnit,
 )
@@ -891,7 +889,6 @@ from .get_values_response_400 import GetValuesResponse400
 from .get_values_response_500 import GetValuesResponse500
 from .goal_agent_is_one_participant_attributed_to_the_goal import GoalAgentIsOneParticipantAttributedToTheGoal
 from .goal_drilldown import GoalDrilldown
-from .goal_error_details import GoalErrorDetails
 from .goal_eval_result import GoalEvalResult
 from .goal_eval_result_state import GoalEvalResultState
 from .goal_eval_value import GoalEvalValue
@@ -2512,7 +2509,7 @@ __all__ = (
     "FindingRepresentsASinglePreflightValidationFindingEvidence",
     "FindingRepresentsASinglePreflightValidationFindingLabelsUsed",
     "FindingRetraction",
-    "FirstSpanRequestNamesOneGoalVersionFromTheGoalList",
+    "FirstSpanRequestNamesOneGoalFromTheGoalList",
     "FlameNodeContainsInclusiveAndSelfWeightInTheSelectedSampleUnit",
     "FunnelAssetEntry",
     "FunnelByAsset",
@@ -2606,7 +2603,6 @@ __all__ = (
     "GetValuesResponse500",
     "GoalAgentIsOneParticipantAttributedToTheGoal",
     "GoalDrilldown",
-    "GoalErrorDetails",
     "GoalEvalResult",
     "GoalEvalResultState",
     "GoalEvalValue",

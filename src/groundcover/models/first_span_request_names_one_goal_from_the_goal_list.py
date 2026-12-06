@@ -11,22 +11,20 @@ from attrs import field as _attrs_field
 
 from .._generated_types import UNSET, Unset
 
-T = TypeVar("T", bound="FirstSpanRequestNamesOneGoalVersionFromTheGoalList")
+T = TypeVar("T", bound="FirstSpanRequestNamesOneGoalFromTheGoalList")
 
 
 @_attrs_define
-class FirstSpanRequestNamesOneGoalVersionFromTheGoalList:
+class FirstSpanRequestNamesOneGoalFromTheGoalList:
     """
     Attributes:
         conversation_key (str):
         goal_id (str):
-        goal_version (str): GoalVersion is the row's goalVersion, a decimal version.
         timestamp (datetime.datetime | Unset): Timestamp is the goal search row's fixed publication time.
     """
 
     conversation_key: str
     goal_id: str
-    goal_version: str
     timestamp: datetime.datetime | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -34,8 +32,6 @@ class FirstSpanRequestNamesOneGoalVersionFromTheGoalList:
         conversation_key = self.conversation_key
 
         goal_id = self.goal_id
-
-        goal_version = self.goal_version
 
         timestamp: str | Unset = UNSET
         if not isinstance(self.timestamp, Unset):
@@ -47,7 +43,6 @@ class FirstSpanRequestNamesOneGoalVersionFromTheGoalList:
             {
                 "conversationKey": conversation_key,
                 "goalId": goal_id,
-                "goalVersion": goal_version,
             }
         )
         if timestamp is not UNSET:
@@ -69,8 +64,6 @@ class FirstSpanRequestNamesOneGoalVersionFromTheGoalList:
 
         goal_id = d.pop("goalId")
 
-        goal_version = d.pop("goalVersion")
-
         _timestamp = d.pop("timestamp", UNSET)
         timestamp: datetime.datetime | Unset
         if isinstance(_timestamp, Unset) or _timestamp is None:
@@ -78,15 +71,14 @@ class FirstSpanRequestNamesOneGoalVersionFromTheGoalList:
         else:
             timestamp = parse_datetime(_timestamp)
 
-        first_span_request_names_one_goal_version_from_the_goal_list = cls(
+        first_span_request_names_one_goal_from_the_goal_list = cls(
             conversation_key=conversation_key,
             goal_id=goal_id,
-            goal_version=goal_version,
             timestamp=timestamp,
         )
 
-        first_span_request_names_one_goal_version_from_the_goal_list.additional_properties = d
-        return first_span_request_names_one_goal_version_from_the_goal_list
+        first_span_request_names_one_goal_from_the_goal_list.additional_properties = d
+        return first_span_request_names_one_goal_from_the_goal_list
 
     @property
     def additional_keys(self) -> list[str]:
