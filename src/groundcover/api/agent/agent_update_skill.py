@@ -167,8 +167,7 @@ def sync_detailed(
 ]:
     """Update Skill
 
-     Updates a personal or organizational Skill. Organizational Skills and org-scope changes are admin
-    only.
+     Updates a personal or organizational Skill. Prefer the scoped update endpoints.
 
     Args:
         skill_id (str):
@@ -215,8 +214,7 @@ def sync(
 ):
     """Update Skill
 
-     Updates a personal or organizational Skill. Organizational Skills and org-scope changes are admin
-    only.
+     Updates a personal or organizational Skill. Prefer the scoped update endpoints.
 
     Args:
         skill_id (str):
@@ -257,8 +255,7 @@ async def asyncio_detailed(
 ]:
     """Update Skill
 
-     Updates a personal or organizational Skill. Organizational Skills and org-scope changes are admin
-    only.
+     Updates a personal or organizational Skill. Prefer the scoped update endpoints.
 
     Args:
         skill_id (str):
@@ -303,8 +300,7 @@ async def asyncio(
 ):
     """Update Skill
 
-     Updates a personal or organizational Skill. Organizational Skills and org-scope changes are admin
-    only.
+     Updates a personal or organizational Skill. Prefer the scoped update endpoints.
 
     Args:
         skill_id (str):

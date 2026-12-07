@@ -6,8 +6,6 @@ from typing import Any, TypeVar
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from .._generated_types import UNSET, Unset
-
 T = TypeVar("T", bound="AgentUpdateSkillResponse409")
 
 
@@ -15,20 +13,22 @@ T = TypeVar("T", bound="AgentUpdateSkillResponse409")
 class AgentUpdateSkillResponse409:
     """
     Attributes:
-        message (str | Unset):
+        detail (str):
     """
 
-    message: str | Unset = UNSET
+    detail: str
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        message = self.message
+        detail = self.detail
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
-        if message is not UNSET:
-            field_dict["message"] = message
+        field_dict.update(
+            {
+                "detail": detail,
+            }
+        )
 
         return field_dict
 
@@ -42,10 +42,10 @@ class AgentUpdateSkillResponse409:
 
                 src_dict = json.loads(src_dict)
         d = dict(src_dict)
-        message = d.pop("message", UNSET)
+        detail = d.pop("detail")
 
         agent_update_skill_response_409 = cls(
-            message=message,
+            detail=detail,
         )
 
         agent_update_skill_response_409.additional_properties = d

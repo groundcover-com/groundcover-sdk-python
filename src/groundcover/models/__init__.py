@@ -19,6 +19,26 @@ from .advanced_data_scope_defines_fine_grained_data_scoping_rules import (
 )
 from .agent_chat_model import AgentChatModel
 from .agent_chat_models import AgentChatModels
+from .agent_create_org_skill_response_200 import AgentCreateOrgSkillResponse200
+from .agent_create_org_skill_response_400 import AgentCreateOrgSkillResponse400
+from .agent_create_org_skill_response_401 import AgentCreateOrgSkillResponse401
+from .agent_create_org_skill_response_403 import AgentCreateOrgSkillResponse403
+from .agent_create_org_skill_response_409 import AgentCreateOrgSkillResponse409
+from .agent_create_org_skill_response_413 import AgentCreateOrgSkillResponse413
+from .agent_create_org_skill_response_422 import AgentCreateOrgSkillResponse422
+from .agent_create_org_skill_response_500 import AgentCreateOrgSkillResponse500
+from .agent_create_org_skill_response_502 import AgentCreateOrgSkillResponse502
+from .agent_create_org_skill_response_503 import AgentCreateOrgSkillResponse503
+from .agent_create_personal_skill_response_200 import AgentCreatePersonalSkillResponse200
+from .agent_create_personal_skill_response_400 import AgentCreatePersonalSkillResponse400
+from .agent_create_personal_skill_response_401 import AgentCreatePersonalSkillResponse401
+from .agent_create_personal_skill_response_403 import AgentCreatePersonalSkillResponse403
+from .agent_create_personal_skill_response_409 import AgentCreatePersonalSkillResponse409
+from .agent_create_personal_skill_response_413 import AgentCreatePersonalSkillResponse413
+from .agent_create_personal_skill_response_422 import AgentCreatePersonalSkillResponse422
+from .agent_create_personal_skill_response_500 import AgentCreatePersonalSkillResponse500
+from .agent_create_personal_skill_response_502 import AgentCreatePersonalSkillResponse502
+from .agent_create_personal_skill_response_503 import AgentCreatePersonalSkillResponse503
 from .agent_create_skill_response_200 import AgentCreateSkillResponse200
 from .agent_create_skill_response_400 import AgentCreateSkillResponse400
 from .agent_create_skill_response_401 import AgentCreateSkillResponse401
@@ -31,6 +51,22 @@ from .agent_create_skill_response_502 import AgentCreateSkillResponse502
 from .agent_create_skill_response_503 import AgentCreateSkillResponse503
 from .agent_custom_instructions import AgentCustomInstructions
 from .agent_custom_instructions_request import AgentCustomInstructionsRequest
+from .agent_delete_org_skill_response_200 import AgentDeleteOrgSkillResponse200
+from .agent_delete_org_skill_response_400 import AgentDeleteOrgSkillResponse400
+from .agent_delete_org_skill_response_401 import AgentDeleteOrgSkillResponse401
+from .agent_delete_org_skill_response_403 import AgentDeleteOrgSkillResponse403
+from .agent_delete_org_skill_response_404 import AgentDeleteOrgSkillResponse404
+from .agent_delete_org_skill_response_500 import AgentDeleteOrgSkillResponse500
+from .agent_delete_org_skill_response_502 import AgentDeleteOrgSkillResponse502
+from .agent_delete_org_skill_response_503 import AgentDeleteOrgSkillResponse503
+from .agent_delete_personal_skill_response_200 import AgentDeletePersonalSkillResponse200
+from .agent_delete_personal_skill_response_400 import AgentDeletePersonalSkillResponse400
+from .agent_delete_personal_skill_response_401 import AgentDeletePersonalSkillResponse401
+from .agent_delete_personal_skill_response_403 import AgentDeletePersonalSkillResponse403
+from .agent_delete_personal_skill_response_404 import AgentDeletePersonalSkillResponse404
+from .agent_delete_personal_skill_response_500 import AgentDeletePersonalSkillResponse500
+from .agent_delete_personal_skill_response_502 import AgentDeletePersonalSkillResponse502
+from .agent_delete_personal_skill_response_503 import AgentDeletePersonalSkillResponse503
 from .agent_delete_skill_response_200 import AgentDeleteSkillResponse200
 from .agent_delete_skill_response_400 import AgentDeleteSkillResponse400
 from .agent_delete_skill_response_401 import AgentDeleteSkillResponse401
@@ -52,6 +88,7 @@ from .agent_get_skill_response_503 import AgentGetSkillResponse503
 from .agent_list_skills_response_200 import AgentListSkillsResponse200
 from .agent_list_skills_response_400 import AgentListSkillsResponse400
 from .agent_list_skills_response_401 import AgentListSkillsResponse401
+from .agent_list_skills_response_422 import AgentListSkillsResponse422
 from .agent_list_skills_response_500 import AgentListSkillsResponse500
 from .agent_list_skills_response_502 import AgentListSkillsResponse502
 from .agent_list_skills_response_503 import AgentListSkillsResponse503
@@ -62,11 +99,23 @@ from .agent_llm_provider_entry_request import AgentLLMProviderEntryRequest
 from .agent_model_capabilities import AgentModelCapabilities
 from .agent_model_price_override import AgentModelPriceOverride
 from .agent_model_validation import AgentModelValidation
+from .agent_scoped_skill_create_request_contains_the_payload_for_creating_a_personal_or_organizational_skill import (
+    AgentScopedSkillCreateRequestContainsThePayloadForCreatingAPersonalOrOrganizationalSkill,
+)
+from .agent_skill_content_contains_the_editable_content_of_a_skill import (
+    AgentSkillContentContainsTheEditableContentOfASkill,
+)
 from .agent_skill_request_is_forwarded_to_agent_service_for_skill_creation_and_updates import (
     AgentSkillRequestIsForwardedToAgentServiceForSkillCreationAndUpdates,
 )
 from .agent_skill_summary_is_the_compact_skill_representation_returned_by_list_ap_is import (
     AgentSkillSummaryIsTheCompactSkillRepresentationReturnedByListAPIs,
+)
+from .agent_skill_validation_issue_identifies_an_invalid_field_or_value_in_the_request import (
+    AgentSkillValidationIssueIdentifiesAnInvalidFieldOrValueInTheRequest,
+)
+from .agent_skill_validation_issue_identifies_an_invalid_field_or_value_in_the_request_ctx import (
+    AgentSkillValidationIssueIdentifiesAnInvalidFieldOrValueInTheRequestCtx,
 )
 from .agent_tool_default_request_is_forwarded_to_agent_service_for_resource_default_upserts import (
     AgentToolDefaultRequestIsForwardedToAgentServiceForResourceDefaultUpserts,
@@ -83,6 +132,28 @@ from .agent_tool_policy_batch_upsert_request_is_the_upsert_group_for_batched_too
 from .agent_tool_policy_request_is_forwarded_to_agent_service_for_tool_policy_upserts import (
     AgentToolPolicyRequestIsForwardedToAgentServiceForToolPolicyUpserts,
 )
+from .agent_update_org_skill_response_200 import AgentUpdateOrgSkillResponse200
+from .agent_update_org_skill_response_400 import AgentUpdateOrgSkillResponse400
+from .agent_update_org_skill_response_401 import AgentUpdateOrgSkillResponse401
+from .agent_update_org_skill_response_403 import AgentUpdateOrgSkillResponse403
+from .agent_update_org_skill_response_404 import AgentUpdateOrgSkillResponse404
+from .agent_update_org_skill_response_409 import AgentUpdateOrgSkillResponse409
+from .agent_update_org_skill_response_413 import AgentUpdateOrgSkillResponse413
+from .agent_update_org_skill_response_422 import AgentUpdateOrgSkillResponse422
+from .agent_update_org_skill_response_500 import AgentUpdateOrgSkillResponse500
+from .agent_update_org_skill_response_502 import AgentUpdateOrgSkillResponse502
+from .agent_update_org_skill_response_503 import AgentUpdateOrgSkillResponse503
+from .agent_update_personal_skill_response_200 import AgentUpdatePersonalSkillResponse200
+from .agent_update_personal_skill_response_400 import AgentUpdatePersonalSkillResponse400
+from .agent_update_personal_skill_response_401 import AgentUpdatePersonalSkillResponse401
+from .agent_update_personal_skill_response_403 import AgentUpdatePersonalSkillResponse403
+from .agent_update_personal_skill_response_404 import AgentUpdatePersonalSkillResponse404
+from .agent_update_personal_skill_response_409 import AgentUpdatePersonalSkillResponse409
+from .agent_update_personal_skill_response_413 import AgentUpdatePersonalSkillResponse413
+from .agent_update_personal_skill_response_422 import AgentUpdatePersonalSkillResponse422
+from .agent_update_personal_skill_response_500 import AgentUpdatePersonalSkillResponse500
+from .agent_update_personal_skill_response_502 import AgentUpdatePersonalSkillResponse502
+from .agent_update_personal_skill_response_503 import AgentUpdatePersonalSkillResponse503
 from .agent_update_skill_response_200 import AgentUpdateSkillResponse200
 from .agent_update_skill_response_400 import AgentUpdateSkillResponse400
 from .agent_update_skill_response_401 import AgentUpdateSkillResponse401
@@ -2068,6 +2139,26 @@ __all__ = (
     "AdvancedDataScopeDefinesFineGrainedDataScopingRules",
     "AgentChatModel",
     "AgentChatModels",
+    "AgentCreateOrgSkillResponse200",
+    "AgentCreateOrgSkillResponse400",
+    "AgentCreateOrgSkillResponse401",
+    "AgentCreateOrgSkillResponse403",
+    "AgentCreateOrgSkillResponse409",
+    "AgentCreateOrgSkillResponse413",
+    "AgentCreateOrgSkillResponse422",
+    "AgentCreateOrgSkillResponse500",
+    "AgentCreateOrgSkillResponse502",
+    "AgentCreateOrgSkillResponse503",
+    "AgentCreatePersonalSkillResponse200",
+    "AgentCreatePersonalSkillResponse400",
+    "AgentCreatePersonalSkillResponse401",
+    "AgentCreatePersonalSkillResponse403",
+    "AgentCreatePersonalSkillResponse409",
+    "AgentCreatePersonalSkillResponse413",
+    "AgentCreatePersonalSkillResponse422",
+    "AgentCreatePersonalSkillResponse500",
+    "AgentCreatePersonalSkillResponse502",
+    "AgentCreatePersonalSkillResponse503",
     "AgentCreateSkillResponse200",
     "AgentCreateSkillResponse400",
     "AgentCreateSkillResponse401",
@@ -2080,6 +2171,22 @@ __all__ = (
     "AgentCreateSkillResponse503",
     "AgentCustomInstructions",
     "AgentCustomInstructionsRequest",
+    "AgentDeleteOrgSkillResponse200",
+    "AgentDeleteOrgSkillResponse400",
+    "AgentDeleteOrgSkillResponse401",
+    "AgentDeleteOrgSkillResponse403",
+    "AgentDeleteOrgSkillResponse404",
+    "AgentDeleteOrgSkillResponse500",
+    "AgentDeleteOrgSkillResponse502",
+    "AgentDeleteOrgSkillResponse503",
+    "AgentDeletePersonalSkillResponse200",
+    "AgentDeletePersonalSkillResponse400",
+    "AgentDeletePersonalSkillResponse401",
+    "AgentDeletePersonalSkillResponse403",
+    "AgentDeletePersonalSkillResponse404",
+    "AgentDeletePersonalSkillResponse500",
+    "AgentDeletePersonalSkillResponse502",
+    "AgentDeletePersonalSkillResponse503",
     "AgentDeleteSkillResponse200",
     "AgentDeleteSkillResponse400",
     "AgentDeleteSkillResponse401",
@@ -2101,6 +2208,7 @@ __all__ = (
     "AgentListSkillsResponse200",
     "AgentListSkillsResponse400",
     "AgentListSkillsResponse401",
+    "AgentListSkillsResponse422",
     "AgentListSkillsResponse500",
     "AgentListSkillsResponse502",
     "AgentListSkillsResponse503",
@@ -2111,13 +2219,39 @@ __all__ = (
     "AgentModelCapabilities",
     "AgentModelPriceOverride",
     "AgentModelValidation",
+    "AgentScopedSkillCreateRequestContainsThePayloadForCreatingAPersonalOrOrganizationalSkill",
+    "AgentSkillContentContainsTheEditableContentOfASkill",
     "AgentSkillRequestIsForwardedToAgentServiceForSkillCreationAndUpdates",
     "AgentSkillSummaryIsTheCompactSkillRepresentationReturnedByListAPIs",
+    "AgentSkillValidationIssueIdentifiesAnInvalidFieldOrValueInTheRequest",
+    "AgentSkillValidationIssueIdentifiesAnInvalidFieldOrValueInTheRequestCtx",
     "AgentToolDefaultRequestIsForwardedToAgentServiceForResourceDefaultUpserts",
     "AgentToolPolicyBatchDeleteRequestIsTheDeleteGroupForBatchedToolPolicyMutations",
     "AgentToolPolicyBatchRequestIsForwardedToAgentServiceForBatchedToolPolicyMutations",
     "AgentToolPolicyBatchUpsertRequestIsTheUpsertGroupForBatchedToolPolicyMutations",
     "AgentToolPolicyRequestIsForwardedToAgentServiceForToolPolicyUpserts",
+    "AgentUpdateOrgSkillResponse200",
+    "AgentUpdateOrgSkillResponse400",
+    "AgentUpdateOrgSkillResponse401",
+    "AgentUpdateOrgSkillResponse403",
+    "AgentUpdateOrgSkillResponse404",
+    "AgentUpdateOrgSkillResponse409",
+    "AgentUpdateOrgSkillResponse413",
+    "AgentUpdateOrgSkillResponse422",
+    "AgentUpdateOrgSkillResponse500",
+    "AgentUpdateOrgSkillResponse502",
+    "AgentUpdateOrgSkillResponse503",
+    "AgentUpdatePersonalSkillResponse200",
+    "AgentUpdatePersonalSkillResponse400",
+    "AgentUpdatePersonalSkillResponse401",
+    "AgentUpdatePersonalSkillResponse403",
+    "AgentUpdatePersonalSkillResponse404",
+    "AgentUpdatePersonalSkillResponse409",
+    "AgentUpdatePersonalSkillResponse413",
+    "AgentUpdatePersonalSkillResponse422",
+    "AgentUpdatePersonalSkillResponse500",
+    "AgentUpdatePersonalSkillResponse502",
+    "AgentUpdatePersonalSkillResponse503",
     "AgentUpdateSkillResponse200",
     "AgentUpdateSkillResponse400",
     "AgentUpdateSkillResponse401",

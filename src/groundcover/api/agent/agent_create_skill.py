@@ -153,8 +153,8 @@ def sync_detailed(
 ]:
     """Create Skill
 
-     Creates a personal Skill, or an organizational Skill when is_organizational is true. Organizational
-    Skills are admin only.
+     Creates a personal Skill, or an organizational Skill when is_organizational is true. Prefer the
+    scoped create endpoints.
 
     Args:
         body (AgentSkillRequestIsForwardedToAgentServiceForSkillCreationAndUpdates):
@@ -197,8 +197,8 @@ def sync(
 ):
     """Create Skill
 
-     Creates a personal Skill, or an organizational Skill when is_organizational is true. Organizational
-    Skills are admin only.
+     Creates a personal Skill, or an organizational Skill when is_organizational is true. Prefer the
+    scoped create endpoints.
 
     Args:
         body (AgentSkillRequestIsForwardedToAgentServiceForSkillCreationAndUpdates):
@@ -235,8 +235,8 @@ async def asyncio_detailed(
 ]:
     """Create Skill
 
-     Creates a personal Skill, or an organizational Skill when is_organizational is true. Organizational
-    Skills are admin only.
+     Creates a personal Skill, or an organizational Skill when is_organizational is true. Prefer the
+    scoped create endpoints.
 
     Args:
         body (AgentSkillRequestIsForwardedToAgentServiceForSkillCreationAndUpdates):
@@ -277,8 +277,8 @@ async def asyncio(
 ):
     """Create Skill
 
-     Creates a personal Skill, or an organizational Skill when is_organizational is true. Organizational
-    Skills are admin only.
+     Creates a personal Skill, or an organizational Skill when is_organizational is true. Prefer the
+    scoped create endpoints.
 
     Args:
         body (AgentSkillRequestIsForwardedToAgentServiceForSkillCreationAndUpdates):

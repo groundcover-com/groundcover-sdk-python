@@ -128,7 +128,7 @@ def sync_detailed(
 ]:
     """Delete Skill
 
-     Deletes a personal or organizational Skill. Organizational Skills are admin only.
+     Deletes a personal or organizational Skill. Prefer the scoped delete endpoints.
 
     Args:
         skill_id (str):
@@ -169,7 +169,7 @@ def sync(
 ):
     """Delete Skill
 
-     Deletes a personal or organizational Skill. Organizational Skills are admin only.
+     Deletes a personal or organizational Skill. Prefer the scoped delete endpoints.
 
     Args:
         skill_id (str):
@@ -204,7 +204,7 @@ async def asyncio_detailed(
 ]:
     """Delete Skill
 
-     Deletes a personal or organizational Skill. Organizational Skills are admin only.
+     Deletes a personal or organizational Skill. Prefer the scoped delete endpoints.
 
     Args:
         skill_id (str):
@@ -243,7 +243,7 @@ async def asyncio(
 ):
     """Delete Skill
 
-     Deletes a personal or organizational Skill. Organizational Skills are admin only.
+     Deletes a personal or organizational Skill. Prefer the scoped delete endpoints.
 
     Args:
         skill_id (str):

@@ -1,12 +1,16 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from .._generated_types import UNSET, Unset
+if TYPE_CHECKING:
+    from ..models.agent_skill_validation_issue_identifies_an_invalid_field_or_value_in_the_request import (
+        AgentSkillValidationIssueIdentifiesAnInvalidFieldOrValueInTheRequest,
+    )
+
 
 T = TypeVar("T", bound="AgentUpdateSkillResponse422")
 
@@ -15,37 +19,46 @@ T = TypeVar("T", bound="AgentUpdateSkillResponse422")
 class AgentUpdateSkillResponse422:
     """
     Attributes:
-        message (str | Unset):
+        detail (list[AgentSkillValidationIssueIdentifiesAnInvalidFieldOrValueInTheRequest]):
     """
 
-    message: str | Unset = UNSET
+    detail: list[AgentSkillValidationIssueIdentifiesAnInvalidFieldOrValueInTheRequest]
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        message = self.message
+        detail = []
+        for detail_item_data in self.detail:
+            detail_item = detail_item_data.to_dict()
+            detail.append(detail_item)
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
-        if message is not UNSET:
-            field_dict["message"] = message
+        field_dict.update(
+            {
+                "detail": detail,
+            }
+        )
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        if isinstance(src_dict, str):
-            if not src_dict.strip():
-                src_dict = {}
-            else:
-                import json
+        from ..models.agent_skill_validation_issue_identifies_an_invalid_field_or_value_in_the_request import (
+            AgentSkillValidationIssueIdentifiesAnInvalidFieldOrValueInTheRequest,
+        )
 
-                src_dict = json.loads(src_dict)
         d = dict(src_dict)
-        message = d.pop("message", UNSET)
+        detail = []
+        _detail = d.pop("detail")
+        for detail_item_data in _detail:
+            detail_item = AgentSkillValidationIssueIdentifiesAnInvalidFieldOrValueInTheRequest.from_dict(
+                detail_item_data
+            )
+
+            detail.append(detail_item)
 
         agent_update_skill_response_422 = cls(
-            message=message,
+            detail=detail,
         )
 
         agent_update_skill_response_422.additional_properties = d

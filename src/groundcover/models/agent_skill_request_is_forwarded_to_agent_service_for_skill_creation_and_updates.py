@@ -19,8 +19,7 @@ class AgentSkillRequestIsForwardedToAgentServiceForSkillCreationAndUpdates:
         name (str):
         when_to_use (str):
         description (None | str | Unset):
-        is_organizational (bool | None | Unset): Whether the Skill is available to the whole organization. Defaults to
-            false. Admin only.
+        is_organizational (bool | None | Unset): Whether the Skill is available to the whole organization.
             Nullable: true
     """
 

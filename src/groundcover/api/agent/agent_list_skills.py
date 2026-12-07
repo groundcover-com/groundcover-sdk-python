@@ -10,6 +10,7 @@ from ..._generated_client import AuthenticatedClient, Client
 from ...models.agent_list_skills_response_200 import AgentListSkillsResponse200
 from ...models.agent_list_skills_response_400 import AgentListSkillsResponse400
 from ...models.agent_list_skills_response_401 import AgentListSkillsResponse401
+from ...models.agent_list_skills_response_422 import AgentListSkillsResponse422
 from ...models.agent_list_skills_response_500 import AgentListSkillsResponse500
 from ...models.agent_list_skills_response_502 import AgentListSkillsResponse502
 from ...models.agent_list_skills_response_503 import AgentListSkillsResponse503
@@ -45,6 +46,7 @@ def _parse_response(
     AgentListSkillsResponse200
     | AgentListSkillsResponse400
     | AgentListSkillsResponse401
+    | AgentListSkillsResponse422
     | AgentListSkillsResponse500
     | AgentListSkillsResponse502
     | AgentListSkillsResponse503
@@ -64,6 +66,11 @@ def _parse_response(
         response_401 = AgentListSkillsResponse401.from_dict(response.json()) if response.content else None
 
         return response_401
+
+    if response.status_code == 422:
+        response_422 = AgentListSkillsResponse422.from_dict(response.json()) if response.content else None
+
+        return response_422
 
     if response.status_code == 500:
         response_500 = AgentListSkillsResponse500.from_dict(response.json()) if response.content else None
@@ -92,6 +99,7 @@ def _build_response(
     AgentListSkillsResponse200
     | AgentListSkillsResponse400
     | AgentListSkillsResponse401
+    | AgentListSkillsResponse422
     | AgentListSkillsResponse500
     | AgentListSkillsResponse502
     | AgentListSkillsResponse503
@@ -113,6 +121,7 @@ def sync_detailed(
     AgentListSkillsResponse200
     | AgentListSkillsResponse400
     | AgentListSkillsResponse401
+    | AgentListSkillsResponse422
     | AgentListSkillsResponse500
     | AgentListSkillsResponse502
     | AgentListSkillsResponse503
@@ -130,7 +139,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AgentListSkillsResponse200 | AgentListSkillsResponse400 | AgentListSkillsResponse401 | AgentListSkillsResponse500 | AgentListSkillsResponse502 | AgentListSkillsResponse503]
+        Response[AgentListSkillsResponse200 | AgentListSkillsResponse400 | AgentListSkillsResponse401 | AgentListSkillsResponse422 | AgentListSkillsResponse500 | AgentListSkillsResponse502 | AgentListSkillsResponse503]
     """
 
     kwargs = _get_kwargs(
@@ -154,6 +163,7 @@ def sync(
     AgentListSkillsResponse200
     | AgentListSkillsResponse400
     | AgentListSkillsResponse401
+    | AgentListSkillsResponse422
     | AgentListSkillsResponse500
     | AgentListSkillsResponse502
     | AgentListSkillsResponse503
@@ -172,7 +182,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AgentListSkillsResponse200 | AgentListSkillsResponse400 | AgentListSkillsResponse401 | AgentListSkillsResponse500 | AgentListSkillsResponse502 | AgentListSkillsResponse503
+        AgentListSkillsResponse200 | AgentListSkillsResponse400 | AgentListSkillsResponse401 | AgentListSkillsResponse422 | AgentListSkillsResponse500 | AgentListSkillsResponse502 | AgentListSkillsResponse503
     """
 
     return sync_detailed(
@@ -191,6 +201,7 @@ async def asyncio_detailed(
     AgentListSkillsResponse200
     | AgentListSkillsResponse400
     | AgentListSkillsResponse401
+    | AgentListSkillsResponse422
     | AgentListSkillsResponse500
     | AgentListSkillsResponse502
     | AgentListSkillsResponse503
@@ -208,7 +219,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AgentListSkillsResponse200 | AgentListSkillsResponse400 | AgentListSkillsResponse401 | AgentListSkillsResponse500 | AgentListSkillsResponse502 | AgentListSkillsResponse503]
+        Response[AgentListSkillsResponse200 | AgentListSkillsResponse400 | AgentListSkillsResponse401 | AgentListSkillsResponse422 | AgentListSkillsResponse500 | AgentListSkillsResponse502 | AgentListSkillsResponse503]
     """
 
     kwargs = _get_kwargs(
@@ -230,6 +241,7 @@ async def asyncio(
     AgentListSkillsResponse200
     | AgentListSkillsResponse400
     | AgentListSkillsResponse401
+    | AgentListSkillsResponse422
     | AgentListSkillsResponse500
     | AgentListSkillsResponse502
     | AgentListSkillsResponse503
@@ -248,7 +260,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AgentListSkillsResponse200 | AgentListSkillsResponse400 | AgentListSkillsResponse401 | AgentListSkillsResponse500 | AgentListSkillsResponse502 | AgentListSkillsResponse503
+        AgentListSkillsResponse200 | AgentListSkillsResponse400 | AgentListSkillsResponse401 | AgentListSkillsResponse422 | AgentListSkillsResponse500 | AgentListSkillsResponse502 | AgentListSkillsResponse503
     """
 
     return (
