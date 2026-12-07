@@ -12,6 +12,12 @@ from attrs import field as _attrs_field
 from .._generated_types import UNSET, Unset
 
 if TYPE_CHECKING:
+    from ..models.advanced_data_scope_defines_fine_grained_data_scoping_rules import (
+        AdvancedDataScopeDefinesFineGrainedDataScopingRules,
+    )
+    from ..models.permissions_on_a_policy_contains_explicit_overrides_only_a_missing_feature_uses_the_role_default import (
+        PermissionsOnAPolicyContainsExplicitOverridesOnlyAMissingFeatureUsesTheRoleDefault,
+    )
     from ..models.service_account_policy_ref import ServiceAccountPolicyRef
 
 
@@ -25,8 +31,11 @@ class ServiceAccountsWithPolicy:
         created_by (str | Unset): Email of the user who created the service account.
         creation_date (datetime.datetime | Unset): Timestamp when the service account was created.
             Format: date-time
+        data_scope (AdvancedDataScopeDefinesFineGrainedDataScopingRules | Unset):
         deleted (bool | Unset): Indicates if the service account has been marked for deletion.
         email (str | Unset): The email address of the service account.
+        feature_permissions (PermissionsOnAPolicyContainsExplicitOverridesOnlyAMissingFeatureUsesTheRoleDefault |
+            Unset):
         last_active (datetime.datetime | Unset): Timestamp of the last activity detected for this service account.
         name (str | Unset): The name of the service account.
         policies (list[ServiceAccountPolicyRef] | Unset): Policies assigned to the service account.
@@ -35,8 +44,12 @@ class ServiceAccountsWithPolicy:
 
     created_by: str | Unset = UNSET
     creation_date: datetime.datetime | Unset = UNSET
+    data_scope: AdvancedDataScopeDefinesFineGrainedDataScopingRules | Unset = UNSET
     deleted: bool | Unset = UNSET
     email: str | Unset = UNSET
+    feature_permissions: PermissionsOnAPolicyContainsExplicitOverridesOnlyAMissingFeatureUsesTheRoleDefault | Unset = (
+        UNSET
+    )
     last_active: datetime.datetime | Unset = UNSET
     name: str | Unset = UNSET
     policies: list[ServiceAccountPolicyRef] | Unset = UNSET
@@ -50,9 +63,17 @@ class ServiceAccountsWithPolicy:
         if not isinstance(self.creation_date, Unset):
             creation_date = self.creation_date.isoformat()
 
+        data_scope: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.data_scope, Unset):
+            data_scope = self.data_scope.to_dict()
+
         deleted = self.deleted
 
         email = self.email
+
+        feature_permissions: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.feature_permissions, Unset):
+            feature_permissions = self.feature_permissions.to_dict()
 
         last_active: str | Unset = UNSET
         if not isinstance(self.last_active, Unset):
@@ -76,10 +97,14 @@ class ServiceAccountsWithPolicy:
             field_dict["createdBy"] = created_by
         if creation_date is not UNSET:
             field_dict["creationDate"] = creation_date
+        if data_scope is not UNSET:
+            field_dict["dataScope"] = data_scope
         if deleted is not UNSET:
             field_dict["deleted"] = deleted
         if email is not UNSET:
             field_dict["email"] = email
+        if feature_permissions is not UNSET:
+            field_dict["featurePermissions"] = feature_permissions
         if last_active is not UNSET:
             field_dict["lastActive"] = last_active
         if name is not UNSET:
@@ -93,6 +118,12 @@ class ServiceAccountsWithPolicy:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.advanced_data_scope_defines_fine_grained_data_scoping_rules import (
+            AdvancedDataScopeDefinesFineGrainedDataScopingRules,
+        )
+        from ..models.permissions_on_a_policy_contains_explicit_overrides_only_a_missing_feature_uses_the_role_default import (
+            PermissionsOnAPolicyContainsExplicitOverridesOnlyAMissingFeatureUsesTheRoleDefault,
+        )
         from ..models.service_account_policy_ref import ServiceAccountPolicyRef
 
         d = dict(src_dict)
@@ -105,9 +136,27 @@ class ServiceAccountsWithPolicy:
         else:
             creation_date = parse_datetime(_creation_date)
 
+        _data_scope = d.pop("dataScope", UNSET)
+        data_scope: AdvancedDataScopeDefinesFineGrainedDataScopingRules | Unset
+        if isinstance(_data_scope, Unset) or _data_scope is None:
+            data_scope = UNSET
+        else:
+            data_scope = AdvancedDataScopeDefinesFineGrainedDataScopingRules.from_dict(_data_scope)
+
         deleted = d.pop("deleted", UNSET)
 
         email = d.pop("email", UNSET)
+
+        _feature_permissions = d.pop("featurePermissions", UNSET)
+        feature_permissions: PermissionsOnAPolicyContainsExplicitOverridesOnlyAMissingFeatureUsesTheRoleDefault | Unset
+        if isinstance(_feature_permissions, Unset) or _feature_permissions is None:
+            feature_permissions = UNSET
+        else:
+            feature_permissions = (
+                PermissionsOnAPolicyContainsExplicitOverridesOnlyAMissingFeatureUsesTheRoleDefault.from_dict(
+                    _feature_permissions
+                )
+            )
 
         _last_active = d.pop("lastActive", UNSET)
         last_active: datetime.datetime | Unset
@@ -132,8 +181,10 @@ class ServiceAccountsWithPolicy:
         service_accounts_with_policy = cls(
             created_by=created_by,
             creation_date=creation_date,
+            data_scope=data_scope,
             deleted=deleted,
             email=email,
+            feature_permissions=feature_permissions,
             last_active=last_active,
             name=name,
             policies=policies,

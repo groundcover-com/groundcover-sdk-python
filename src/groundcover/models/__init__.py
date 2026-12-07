@@ -655,6 +655,7 @@ from .effective_feature_permissions_is_the_most_permissive_level_per_feature_acr
 from .end_time_bounds import EndTimeBounds
 from .endpoint import Endpoint
 from .entities_search_request import EntitiesSearchRequest
+from .entity_policy_ref import EntityPolicyRef
 from .error_response_is_the_canonical_error_body_returned_by_http_handlers import (
     ErrorResponseIsTheCanonicalErrorBodyReturnedByHTTPHandlers,
 )
@@ -834,6 +835,7 @@ from .get_investigation_tree_response_is_one_consistent_snapshot_of_the_complete
 from .get_keys_response_400 import GetKeysResponse400
 from .get_keys_response_500 import GetKeysResponse500
 from .get_logs_pipeline_config_response_204 import GetLogsPipelineConfigResponse204
+from .get_member_response import GetMemberResponse
 from .get_metric_keys_response_400 import GetMetricKeysResponse400
 from .get_metric_keys_response_500 import GetMetricKeysResponse500
 from .get_metric_names_response_400 import GetMetricNamesResponse400
@@ -845,6 +847,9 @@ from .get_metrics_pipeline_config_response_204 import GetMetricsPipelineConfigRe
 from .get_migration_issue_context_response_400 import GetMigrationIssueContextResponse400
 from .get_migration_issue_context_response_404 import GetMigrationIssueContextResponse404
 from .get_migration_issue_context_response_500 import GetMigrationIssueContextResponse500
+from .get_monitor_details_response_400 import GetMonitorDetailsResponse400
+from .get_monitor_details_response_404 import GetMonitorDetailsResponse404
+from .get_monitor_details_response_500 import GetMonitorDetailsResponse500
 from .get_monitor_response_400 import GetMonitorResponse400
 from .get_monitor_response_404 import GetMonitorResponse404
 from .get_monitor_response_500 import GetMonitorResponse500
@@ -1288,6 +1293,9 @@ from .monitors_catalog_item_by_pack import MonitorsCatalogItemByPack
 from .monitors_search_request import MonitorsSearchRequest
 from .ms_teams_data import MSTeamsData
 from .ms_teams_data_response import MSTeamsDataResponse
+from .mysql_activity_session import MysqlActivitySession
+from .mysql_activity_session_query_text_kind import MysqlActivitySessionQueryTextKind
+from .mysql_activity_snapshot import MysqlActivitySnapshot
 from .no_data_breakdown_drills_into_units_that_did_not_come_back_fully_working import (
     NoDataBreakdownDrillsIntoUnitsThatDidNotComeBackFullyWorking,
 )
@@ -2482,6 +2490,7 @@ __all__ = (
     "Endpoint",
     "EndTimeBounds",
     "EntitiesSearchRequest",
+    "EntityPolicyRef",
     "ErrorResponseIsTheCanonicalErrorBodyReturnedByHTTPHandlers",
     "ErrorResponseIsTheCanonicalErrorBodyReturnedByHTTPHandlersCode",
     "EvalCatalogFieldIsOneFieldOfOneEvalInTheBackendsEvalCatalog",
@@ -2587,6 +2596,7 @@ __all__ = (
     "GetKeysResponse400",
     "GetKeysResponse500",
     "GetLogsPipelineConfigResponse204",
+    "GetMemberResponse",
     "GetMetricKeysResponse400",
     "GetMetricKeysResponse500",
     "GetMetricNamesResponse400",
@@ -2598,6 +2608,9 @@ __all__ = (
     "GetMigrationIssueContextResponse400",
     "GetMigrationIssueContextResponse404",
     "GetMigrationIssueContextResponse500",
+    "GetMonitorDetailsResponse400",
+    "GetMonitorDetailsResponse404",
+    "GetMonitorDetailsResponse500",
     "GetMonitorResponse400",
     "GetMonitorResponse404",
     "GetMonitorResponse500",
@@ -2919,6 +2932,9 @@ __all__ = (
     "MonitorVariableCompute",
     "MSTeamsData",
     "MSTeamsDataResponse",
+    "MysqlActivitySession",
+    "MysqlActivitySessionQueryTextKind",
+    "MysqlActivitySnapshot",
     "NoDataBreakdownDrillsIntoUnitsThatDidNotComeBackFullyWorking",
     "NoDataNeededBucketCountsUnitsThatNeedNoQueryToRender",
     "NoDataNeededBucketCountsUnitsThatNeedNoQueryToRenderByType",
