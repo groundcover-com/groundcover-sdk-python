@@ -16,10 +16,17 @@ from ..._generated_types import UNSET, Response, Unset
 
 def _get_kwargs(
     *,
+    types: list[str] | Unset = UNSET,
     include_archived: bool | Unset = UNSET,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
+
+    json_types: list[str] | Unset = UNSET
+    if not isinstance(types, Unset):
+        json_types = types
+
+    params["types"] = json_types
 
     params["includeArchived"] = include_archived
 
@@ -96,10 +103,12 @@ def _build_response(
 def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
+    types: list[str] | Unset = UNSET,
     include_archived: bool | Unset = UNSET,
 ) -> Response[ErrorResponseIsTheCanonicalErrorBodyReturnedByHTTPHandlers | list[DataIntegrationConfig]]:
     """
     Args:
+        types (list[str] | Unset):
         include_archived (bool | Unset):
 
     Raises:
@@ -111,6 +120,7 @@ def sync_detailed(
     """
 
     kwargs = _get_kwargs(
+        types=types,
         include_archived=include_archived,
     )
 
@@ -124,10 +134,12 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient | Client,
+    types: list[str] | Unset = UNSET,
     include_archived: bool | Unset = UNSET,
 ) -> ErrorResponseIsTheCanonicalErrorBodyReturnedByHTTPHandlers | list[DataIntegrationConfig] | None:
     """
     Args:
+        types (list[str] | Unset):
         include_archived (bool | Unset):
 
     Raises:
@@ -140,6 +152,7 @@ def sync(
 
     return sync_detailed(
         client=client,
+        types=types,
         include_archived=include_archived,
     ).parsed
 
@@ -147,10 +160,12 @@ def sync(
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
+    types: list[str] | Unset = UNSET,
     include_archived: bool | Unset = UNSET,
 ) -> Response[ErrorResponseIsTheCanonicalErrorBodyReturnedByHTTPHandlers | list[DataIntegrationConfig]]:
     """
     Args:
+        types (list[str] | Unset):
         include_archived (bool | Unset):
 
     Raises:
@@ -162,6 +177,7 @@ async def asyncio_detailed(
     """
 
     kwargs = _get_kwargs(
+        types=types,
         include_archived=include_archived,
     )
 
@@ -173,10 +189,12 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient | Client,
+    types: list[str] | Unset = UNSET,
     include_archived: bool | Unset = UNSET,
 ) -> ErrorResponseIsTheCanonicalErrorBodyReturnedByHTTPHandlers | list[DataIntegrationConfig] | None:
     """
     Args:
+        types (list[str] | Unset):
         include_archived (bool | Unset):
 
     Raises:
@@ -190,6 +208,7 @@ async def asyncio(
     return (
         await asyncio_detailed(
             client=client,
+            types=types,
             include_archived=include_archived,
         )
     ).parsed
