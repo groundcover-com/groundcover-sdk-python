@@ -1364,6 +1364,12 @@ from .monitors_catalog_item_by_pack import MonitorsCatalogItemByPack
 from .monitors_search_request import MonitorsSearchRequest
 from .ms_teams_data import MSTeamsData
 from .ms_teams_data_response import MSTeamsDataResponse
+from .mysql_activity_response_is_a_my_sql_activity_commands_state_result_is_set_once_the_status_is_succeeded import (
+    MysqlActivityResponseIsAMySQLActivityCommandsStateResultIsSetOnceTheStatusIsSucceeded,
+)
+from .mysql_activity_response_is_a_my_sql_activity_commands_state_result_is_set_once_the_status_is_succeeded_status import (
+    MysqlActivityResponseIsAMySQLActivityCommandsStateResultIsSetOnceTheStatusIsSucceededStatus,
+)
 from .mysql_activity_session import MysqlActivitySession
 from .mysql_activity_session_query_text_kind import MysqlActivitySessionQueryTextKind
 from .mysql_activity_snapshot import MysqlActivitySnapshot
@@ -3066,6 +3072,8 @@ __all__ = (
     "MonitorVariableCompute",
     "MSTeamsData",
     "MSTeamsDataResponse",
+    "MysqlActivityResponseIsAMySQLActivityCommandsStateResultIsSetOnceTheStatusIsSucceeded",
+    "MysqlActivityResponseIsAMySQLActivityCommandsStateResultIsSetOnceTheStatusIsSucceededStatus",
     "MysqlActivitySession",
     "MysqlActivitySessionQueryTextKind",
     "MysqlActivitySnapshot",

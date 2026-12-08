@@ -23,8 +23,8 @@ class ActivityRequestNamesTheDatabaseServerWhoseLiveActivityToCollect:
             tell apart.
         include_query_text (bool | Unset): Capture the query text of each session or execution, which can hold customer
             data. Without it, none carries text.
-        server_port (int | Unset): PostgreSQL: defaults to 5432. ClickHouse: optional, and only picks between two
-            integrations on the server.
+        server_port (int | Unset): PostgreSQL: defaults to 5432. MySQL: defaults to 3306. ClickHouse: optional, and only
+            picks between two integrations on the server.
     """
 
     cluster: str

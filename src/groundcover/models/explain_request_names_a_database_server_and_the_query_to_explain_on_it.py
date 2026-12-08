@@ -30,8 +30,8 @@ class ExplainRequestNamesADatabaseServerAndTheQueryToExplainOnIt:
             integration's.
         env (str | Unset): The env the caller sees the server from. It picks between integrations the cluster does not
             tell apart.
-        server_port (int | Unset): PostgreSQL: defaults to 5432. ClickHouse: optional, and only picks between two
-            integrations on the server.
+        server_port (int | Unset): PostgreSQL: defaults to 5432. MySQL: defaults to 3306. ClickHouse: optional, and only
+            picks between two integrations on the server.
     """
 
     cluster: str
