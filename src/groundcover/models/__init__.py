@@ -790,6 +790,8 @@ from .execution_policy_defines_model_for_execution_policy import ExecutionPolicy
 from .execution_policy_defines_model_for_execution_policy_retries import (
     ExecutionPolicyDefinesModelForExecutionPolicyRetries,
 )
+from .explain_availability import ExplainAvailability
+from .explain_availability_reason import ExplainAvailabilityReason
 from .explain_request_names_a_database_server_and_the_query_to_explain_on_it import (
     ExplainRequestNamesADatabaseServerAndTheQueryToExplainOnIt,
 )
@@ -1557,6 +1559,11 @@ from .remove_member_request import RemoveMemberRequest
 from .request_check_request_configuration_only_one_field_should_be_set_based_on_the_check_kind import (
     RequestCheckRequestConfigurationOnlyOneFieldShouldBeSetBasedOnTheCheckKind,
 )
+from .resolve_request_names_a_span import ResolveRequestNamesASpan
+from .resolve_response_is_the_database_integration_that_monitors_a_spans_server import (
+    ResolveResponseIsTheDatabaseIntegrationThatMonitorsASpansServer,
+)
+from .resolved_integration import ResolvedIntegration
 from .restore_dashboard_response_400 import RestoreDashboardResponse400
 from .restore_dashboard_response_404 import RestoreDashboardResponse404
 from .restore_dashboard_response_500 import RestoreDashboardResponse500
@@ -2662,6 +2669,8 @@ __all__ = (
     "ExecutedQueryIsTheEvidenceForAUnitsWetOutcomeTheQueryThatRan",
     "ExecutionPolicyDefinesModelForExecutionPolicy",
     "ExecutionPolicyDefinesModelForExecutionPolicyRetries",
+    "ExplainAvailability",
+    "ExplainAvailabilityReason",
     "ExplainRequestNamesADatabaseServerAndTheQueryToExplainOnIt",
     "ExplainResponseIsAnExplainsStateResultIsSetOnceTheStatusIsSucceeded",
     "ExplainResponseIsAnExplainsStateResultIsSetOnceTheStatusIsSucceededStatus",
@@ -3175,6 +3184,9 @@ __all__ = (
     "RemoveLabelConfig",
     "RemoveMemberRequest",
     "RequestCheckRequestConfigurationOnlyOneFieldShouldBeSetBasedOnTheCheckKind",
+    "ResolvedIntegration",
+    "ResolveRequestNamesASpan",
+    "ResolveResponseIsTheDatabaseIntegrationThatMonitorsASpansServer",
     "RestoreDashboardResponse400",
     "RestoreDashboardResponse404",
     "RestoreDashboardResponse500",
