@@ -4,6 +4,7 @@ from enum import Enum
 
 
 class ExplainAvailabilityReason(str, Enum):
+    AGENT_OUTDATED = "agent_outdated"
     INTEGRATION_PAUSED = "integration_paused"
     NOT_PERMITTED = "not_permitted"
     NO_INTEGRATION = "no_integration"

@@ -17,15 +17,20 @@ class ExplainAvailability:
     """
     Attributes:
         available (bool):
+        message (str | Unset): What to do about it, for agent_outdated: the outdated agent's release and the release to
+            upgrade to.
         reason (ExplainAvailabilityReason | Unset): Why not, when not available.
     """
 
     available: bool
+    message: str | Unset = UNSET
     reason: ExplainAvailabilityReason | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         available = self.available
+
+        message = self.message
 
         reason: str | Unset = UNSET
         if not isinstance(self.reason, Unset):
@@ -38,6 +43,8 @@ class ExplainAvailability:
                 "available": available,
             }
         )
+        if message is not UNSET:
+            field_dict["message"] = message
         if reason is not UNSET:
             field_dict["reason"] = reason
 
@@ -55,6 +62,8 @@ class ExplainAvailability:
         d = dict(src_dict)
         available = d.pop("available")
 
+        message = d.pop("message", UNSET)
+
         _reason = d.pop("reason", UNSET)
         reason: ExplainAvailabilityReason | Unset
         if isinstance(_reason, Unset) or _reason is None:
@@ -64,6 +73,7 @@ class ExplainAvailability:
 
         explain_availability = cls(
             available=available,
+            message=message,
             reason=reason,
         )
 
