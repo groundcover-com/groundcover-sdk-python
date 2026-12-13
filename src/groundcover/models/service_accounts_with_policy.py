@@ -39,6 +39,8 @@ class ServiceAccountsWithPolicy:
         last_active (datetime.datetime | Unset): Timestamp of the last activity detected for this service account.
         name (str | Unset): The name of the service account.
         policies (list[ServiceAccountPolicyRef] | Unset): Policies assigned to the service account.
+        role_type (str | Unset): The highest role across the policies. Only returned when getting a single service
+            account.
         service_account_id (str | Unset): The UUID of the service account.
     """
 
@@ -53,6 +55,7 @@ class ServiceAccountsWithPolicy:
     last_active: datetime.datetime | Unset = UNSET
     name: str | Unset = UNSET
     policies: list[ServiceAccountPolicyRef] | Unset = UNSET
+    role_type: str | Unset = UNSET
     service_account_id: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -88,6 +91,8 @@ class ServiceAccountsWithPolicy:
                 policies_item = policies_item_data.to_dict()
                 policies.append(policies_item)
 
+        role_type = self.role_type
+
         service_account_id = self.service_account_id
 
         field_dict: dict[str, Any] = {}
@@ -111,6 +116,8 @@ class ServiceAccountsWithPolicy:
             field_dict["name"] = name
         if policies is not UNSET:
             field_dict["policies"] = policies
+        if role_type is not UNSET:
+            field_dict["roleType"] = role_type
         if service_account_id is not UNSET:
             field_dict["serviceAccountId"] = service_account_id
 
@@ -176,6 +183,8 @@ class ServiceAccountsWithPolicy:
 
                 policies.append(policies_item)
 
+        role_type = d.pop("roleType", UNSET)
+
         service_account_id = d.pop("serviceAccountId", UNSET)
 
         service_accounts_with_policy = cls(
@@ -188,6 +197,7 @@ class ServiceAccountsWithPolicy:
             last_active=last_active,
             name=name,
             policies=policies,
+            role_type=role_type,
             service_account_id=service_account_id,
         )
 
