@@ -166,6 +166,9 @@ from .agent_update_skill_response_500 import AgentUpdateSkillResponse500
 from .agent_update_skill_response_502 import AgentUpdateSkillResponse502
 from .agent_update_skill_response_503 import AgentUpdateSkillResponse503
 from .agent_validate_model_request import AgentValidateModelRequest
+from .ai_category import AICategory
+from .ai_category_catalog import AICategoryCatalog
+from .ai_category_command import AICategoryCommand
 from .api_key_policy_ref import ApiKeyPolicyRef
 from .apm_measurements_search_request import ApmMeasurementsSearchRequest
 from .apm_measurements_search_time_series_request import ApmMeasurementsSearchTimeSeriesRequest
@@ -1424,6 +1427,9 @@ from .org_connector_update_request_wraps_mutable_org_connector_fields_data impor
 )
 from .ottl_from_logs_response import OttlFromLogsResponse
 from .ottl_stats_entry import OttlStatsEntry
+from .outcome_counts_counts_each_matching_goal_once_by_its_current_built_in_outcome import (
+    OutcomeCountsCountsEachMatchingGoalOnceByItsCurrentBuiltInOutcome,
+)
 from .pack_is_a_rail_grouping_for_the_catalog_browse_ui_authored_in_packs_json import (
     PackIsARailGroupingForTheCatalogBrowseUIAuthoredInPacksJson,
 )
@@ -2277,6 +2283,9 @@ __all__ = (
     "AgentUpdateSkillResponse502",
     "AgentUpdateSkillResponse503",
     "AgentValidateModelRequest",
+    "AICategory",
+    "AICategoryCatalog",
+    "AICategoryCommand",
     "ApiKeyPolicyRef",
     "ApmMeasurementsSearchRequest",
     "ApmMeasurementsSearchTimeSeriesRequest",
@@ -3113,6 +3122,7 @@ __all__ = (
     "OrgConnectorUpdateRequestWrapsMutableOrgConnectorFieldsData",
     "OttlFromLogsResponse",
     "OttlStatsEntry",
+    "OutcomeCountsCountsEachMatchingGoalOnceByItsCurrentBuiltInOutcome",
     "PackIsARailGroupingForTheCatalogBrowseUIAuthoredInPacksJson",
     "PagerDutyData",
     "PagerDutyDataResponse",

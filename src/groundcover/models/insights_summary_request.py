@@ -28,6 +28,9 @@ class InsightsSummaryRequest:
         Attributes:
             end (datetime.datetime): End time of the request range
             start (datetime.datetime): Start time of the request range
+            group_by_assigned_subject (bool | Unset): GroupByAssignedSubject returns one bucket per directly assigned,
+                current category at any depth.
+                Use it without parentSubjectId and match each bucket's subjectId to the catalog's categoryId.
             limit (int | Unset): Limit keeps the largest subject buckets after shares are computed
                 against the full population. Zero returns every bucket.
             parent_subject_id (str | Unset): ParentSubjectID drills into one subject; empty is the root.
@@ -45,6 +48,7 @@ class InsightsSummaryRequest:
 
     end: datetime.datetime
     start: datetime.datetime
+    group_by_assigned_subject: bool | Unset = UNSET
     limit: int | Unset = UNSET
     parent_subject_id: str | Unset = UNSET
     query: str | Unset = UNSET
@@ -55,6 +59,8 @@ class InsightsSummaryRequest:
         end = self.end.isoformat()
 
         start = self.start.isoformat()
+
+        group_by_assigned_subject = self.group_by_assigned_subject
 
         limit = self.limit
 
@@ -77,6 +83,8 @@ class InsightsSummaryRequest:
                 "start": start,
             }
         )
+        if group_by_assigned_subject is not UNSET:
+            field_dict["groupByAssignedSubject"] = group_by_assigned_subject
         if limit is not UNSET:
             field_dict["limit"] = limit
         if parent_subject_id is not UNSET:
@@ -99,6 +107,8 @@ class InsightsSummaryRequest:
 
         start = parse_datetime(d.pop("start"))
 
+        group_by_assigned_subject = d.pop("groupByAssignedSubject", UNSET)
+
         limit = d.pop("limit", UNSET)
 
         parent_subject_id = d.pop("parentSubjectId", UNSET)
@@ -117,6 +127,7 @@ class InsightsSummaryRequest:
         insights_summary_request = cls(
             end=end,
             start=start,
+            group_by_assigned_subject=group_by_assigned_subject,
             limit=limit,
             parent_subject_id=parent_subject_id,
             query=query,

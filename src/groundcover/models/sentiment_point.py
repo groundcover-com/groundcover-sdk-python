@@ -13,6 +13,9 @@ if TYPE_CHECKING:
     from ..models.insights_ratio_is_akpi_numerator_and_its_evaluable_count_always_present import (
         InsightsRatioIsAKPINumeratorAndItsEvaluableCountAlwaysPresent,
     )
+    from ..models.outcome_counts_counts_each_matching_goal_once_by_its_current_built_in_outcome import (
+        OutcomeCountsCountsEachMatchingGoalOnceByItsCurrentBuiltInOutcome,
+    )
 
 
 T = TypeVar("T", bound="SentimentPoint")
@@ -34,6 +37,8 @@ class SentimentPoint:
                 evaluated, so there is no rate.
             neutral (InsightsRatioIsAKPINumeratorAndItsEvaluableCountAlwaysPresent): Denominator 0 means nothing could be
                 evaluated, so there is no rate.
+            outcomes (OutcomeCountsCountsEachMatchingGoalOnceByItsCurrentBuiltInOutcome): Unknown includes goals without a
+                current Outcome result.
             positive (InsightsRatioIsAKPINumeratorAndItsEvaluableCountAlwaysPresent): Denominator 0 means nothing could be
                 evaluated, so there is no rate.
             satisfaction (InsightsRatioIsAKPINumeratorAndItsEvaluableCountAlwaysPresent): Denominator 0 means nothing could
@@ -48,6 +53,7 @@ class SentimentPoint:
     mixed: InsightsRatioIsAKPINumeratorAndItsEvaluableCountAlwaysPresent
     negative: InsightsRatioIsAKPINumeratorAndItsEvaluableCountAlwaysPresent
     neutral: InsightsRatioIsAKPINumeratorAndItsEvaluableCountAlwaysPresent
+    outcomes: OutcomeCountsCountsEachMatchingGoalOnceByItsCurrentBuiltInOutcome
     positive: InsightsRatioIsAKPINumeratorAndItsEvaluableCountAlwaysPresent
     satisfaction: InsightsRatioIsAKPINumeratorAndItsEvaluableCountAlwaysPresent
     success: InsightsRatioIsAKPINumeratorAndItsEvaluableCountAlwaysPresent
@@ -64,6 +70,8 @@ class SentimentPoint:
         negative = self.negative.to_dict()
 
         neutral = self.neutral.to_dict()
+
+        outcomes = self.outcomes.to_dict()
 
         positive = self.positive.to_dict()
 
@@ -82,6 +90,7 @@ class SentimentPoint:
                 "mixed": mixed,
                 "negative": negative,
                 "neutral": neutral,
+                "outcomes": outcomes,
                 "positive": positive,
                 "satisfaction": satisfaction,
                 "success": success,
@@ -96,6 +105,9 @@ class SentimentPoint:
         from ..models.insights_ratio_is_akpi_numerator_and_its_evaluable_count_always_present import (
             InsightsRatioIsAKPINumeratorAndItsEvaluableCountAlwaysPresent,
         )
+        from ..models.outcome_counts_counts_each_matching_goal_once_by_its_current_built_in_outcome import (
+            OutcomeCountsCountsEachMatchingGoalOnceByItsCurrentBuiltInOutcome,
+        )
 
         d = dict(src_dict)
         bucket = parse_datetime(d.pop("bucket"))
@@ -107,6 +119,8 @@ class SentimentPoint:
         negative = InsightsRatioIsAKPINumeratorAndItsEvaluableCountAlwaysPresent.from_dict(d.pop("negative"))
 
         neutral = InsightsRatioIsAKPINumeratorAndItsEvaluableCountAlwaysPresent.from_dict(d.pop("neutral"))
+
+        outcomes = OutcomeCountsCountsEachMatchingGoalOnceByItsCurrentBuiltInOutcome.from_dict(d.pop("outcomes"))
 
         positive = InsightsRatioIsAKPINumeratorAndItsEvaluableCountAlwaysPresent.from_dict(d.pop("positive"))
 
@@ -122,6 +136,7 @@ class SentimentPoint:
             mixed=mixed,
             negative=negative,
             neutral=neutral,
+            outcomes=outcomes,
             positive=positive,
             satisfaction=satisfaction,
             success=success,

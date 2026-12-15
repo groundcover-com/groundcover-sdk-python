@@ -35,6 +35,8 @@ class SubjectBucket:
             gen_ai_cost_total_known (int): GenAiCostTotalKnown counts the goals with a recorded cost.
             goals (int):
             label (str):
+            negative_ending_sentiment (InsightsRatioIsAKPINumeratorAndItsEvaluableCountAlwaysPresent): Denominator 0 means
+                nothing could be evaluated, so there is no rate.
             non_success_gen_ai_cost_total (float | None): NonSuccessGenAiCostTotal is the total cost of the non-success
                 goals in USD.
             non_success_gen_ai_cost_total_known (int): NonSuccessGenAiCostTotalKnown counts the non-success goals with a
@@ -44,11 +46,12 @@ class SubjectBucket:
             subject_id (str):
             success (InsightsRatioIsAKPINumeratorAndItsEvaluableCountAlwaysPresent): Denominator 0 means nothing could be
                 evaluated, so there is no rate.
+            unresolved_blocker (InsightsRatioIsAKPINumeratorAndItsEvaluableCountAlwaysPresent): Denominator 0 means nothing
+                could be evaluated, so there is no rate.
             direct (bool | Unset):
             drilldown (str | Unset): Drilldown is the clause of this bucket. To open it, send the same sources and
                 (<request query>) AND <clause>, or the clause alone when the request query
-                is empty; that selects exactly this bucket's goals. A parent's Direct bucket
-                has none: gcQL cannot select a subject without its children.
+                is empty. Assigned-category buckets use assigned_subject_id, which excludes descendants.
     """
 
     frustration: InsightsRatioIsAKPINumeratorAndItsEvaluableCountAlwaysPresent
@@ -56,12 +59,14 @@ class SubjectBucket:
     gen_ai_cost_total_known: int
     goals: int
     label: str
+    negative_ending_sentiment: InsightsRatioIsAKPINumeratorAndItsEvaluableCountAlwaysPresent
     non_success_gen_ai_cost_total: float | None
     non_success_gen_ai_cost_total_known: int
     non_success_goals: int
     share: float
     subject_id: str
     success: InsightsRatioIsAKPINumeratorAndItsEvaluableCountAlwaysPresent
+    unresolved_blocker: InsightsRatioIsAKPINumeratorAndItsEvaluableCountAlwaysPresent
     direct: bool | Unset = UNSET
     drilldown: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -78,6 +83,8 @@ class SubjectBucket:
 
         label = self.label
 
+        negative_ending_sentiment = self.negative_ending_sentiment.to_dict()
+
         non_success_gen_ai_cost_total: float | None
         non_success_gen_ai_cost_total = self.non_success_gen_ai_cost_total
 
@@ -90,6 +97,8 @@ class SubjectBucket:
         subject_id = self.subject_id
 
         success = self.success.to_dict()
+
+        unresolved_blocker = self.unresolved_blocker.to_dict()
 
         direct = self.direct
 
@@ -104,12 +113,14 @@ class SubjectBucket:
                 "genAiCostTotalKnown": gen_ai_cost_total_known,
                 "goals": goals,
                 "label": label,
+                "negativeEndingSentiment": negative_ending_sentiment,
                 "nonSuccessGenAiCostTotal": non_success_gen_ai_cost_total,
                 "nonSuccessGenAiCostTotalKnown": non_success_gen_ai_cost_total_known,
                 "nonSuccessGoals": non_success_goals,
                 "share": share,
                 "subjectId": subject_id,
                 "success": success,
+                "unresolvedBlocker": unresolved_blocker,
             }
         )
         if direct is not UNSET:
@@ -141,6 +152,10 @@ class SubjectBucket:
 
         label = d.pop("label")
 
+        negative_ending_sentiment = InsightsRatioIsAKPINumeratorAndItsEvaluableCountAlwaysPresent.from_dict(
+            d.pop("negativeEndingSentiment")
+        )
+
         def _parse_non_success_gen_ai_cost_total(data: object) -> float | None:
             if data is None:
                 return data
@@ -158,6 +173,10 @@ class SubjectBucket:
 
         success = InsightsRatioIsAKPINumeratorAndItsEvaluableCountAlwaysPresent.from_dict(d.pop("success"))
 
+        unresolved_blocker = InsightsRatioIsAKPINumeratorAndItsEvaluableCountAlwaysPresent.from_dict(
+            d.pop("unresolvedBlocker")
+        )
+
         direct = d.pop("direct", UNSET)
 
         drilldown = d.pop("drilldown", UNSET)
@@ -168,12 +187,14 @@ class SubjectBucket:
             gen_ai_cost_total_known=gen_ai_cost_total_known,
             goals=goals,
             label=label,
+            negative_ending_sentiment=negative_ending_sentiment,
             non_success_gen_ai_cost_total=non_success_gen_ai_cost_total,
             non_success_gen_ai_cost_total_known=non_success_gen_ai_cost_total_known,
             non_success_goals=non_success_goals,
             share=share,
             subject_id=subject_id,
             success=success,
+            unresolved_blocker=unresolved_blocker,
             direct=direct,
             drilldown=drilldown,
         )
