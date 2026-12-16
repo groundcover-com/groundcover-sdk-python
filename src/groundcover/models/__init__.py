@@ -510,6 +510,8 @@ from .create_notification_route_response import CreateNotificationRouteResponse
 from .create_notification_route_response_400 import CreateNotificationRouteResponse400
 from .create_notification_route_response_409 import CreateNotificationRouteResponse409
 from .create_notification_route_response_500 import CreateNotificationRouteResponse500
+from .create_personal_access_token_request import CreatePersonalAccessTokenRequest
+from .create_personal_access_token_response import CreatePersonalAccessTokenResponse
 from .create_policy_request import CreatePolicyRequest
 from .create_policy_response_400 import CreatePolicyResponse400
 from .create_policy_response_500 import CreatePolicyResponse500
@@ -1446,6 +1448,7 @@ from .permissions_on_a_policy_contains_explicit_overrides_only_a_missing_feature
 from .permissions_on_a_policy_contains_explicit_overrides_only_a_missing_feature_uses_the_role_default_additional_property import (
     PermissionsOnAPolicyContainsExplicitOverridesOnlyAMissingFeatureUsesTheRoleDefaultAdditionalProperty,
 )
+from .personal_access_token import PersonalAccessToken
 from .pin import Pin
 from .pinned_resource import PinnedResource
 from .pipeline_config import PipelineConfig
@@ -1996,6 +1999,7 @@ from .update_notification_route_request import UpdateNotificationRouteRequest
 from .update_notification_route_response_400 import UpdateNotificationRouteResponse400
 from .update_notification_route_response_404 import UpdateNotificationRouteResponse404
 from .update_notification_route_response_500 import UpdateNotificationRouteResponse500
+from .update_personal_access_token_request import UpdatePersonalAccessTokenRequest
 from .update_policy_request import UpdatePolicyRequest
 from .update_policy_response_400 import UpdatePolicyResponse400
 from .update_policy_response_404 import UpdatePolicyResponse404
@@ -2499,6 +2503,8 @@ __all__ = (
     "CreateNotificationRouteResponse400",
     "CreateNotificationRouteResponse409",
     "CreateNotificationRouteResponse500",
+    "CreatePersonalAccessTokenRequest",
+    "CreatePersonalAccessTokenResponse",
     "CreatePolicyRequest",
     "CreatePolicyResponse400",
     "CreatePolicyResponse500",
@@ -3133,6 +3139,7 @@ __all__ = (
     "PatternParamDistributionValue",
     "PermissionsOnAPolicyContainsExplicitOverridesOnlyAMissingFeatureUsesTheRoleDefault",
     "PermissionsOnAPolicyContainsExplicitOverridesOnlyAMissingFeatureUsesTheRoleDefaultAdditionalProperty",
+    "PersonalAccessToken",
     "Pin",
     "PinnedResource",
     "PipelineConfig",
@@ -3461,6 +3468,7 @@ __all__ = (
     "UpdateNotificationRouteResponse400",
     "UpdateNotificationRouteResponse404",
     "UpdateNotificationRouteResponse500",
+    "UpdatePersonalAccessTokenRequest",
     "UpdatePolicyRequest",
     "UpdatePolicyResponse400",
     "UpdatePolicyResponse404",

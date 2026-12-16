@@ -29,10 +29,12 @@ class ListApiKeysResponseItem:
         expired_at (datetime.datetime | Unset): Timestamp when the key expires/expired (null if no expiration).
             Format: date-time
         id (str | Unset): The UUID of the API key resource.
+        key_type (str | Unset): Key owner type: service_account or personal.
         last_active (datetime.datetime | Unset): Timestamp of the last activity detected for this key.
             Format: date-time
+        member_email (str | Unset): Email of the member who owns a personal access token.
         name (str | Unset): User-defined name for the API key.
-        policies (list[ApiKeyPolicyRef] | Unset): Policies associated with the service account owning this key.
+        policies (list[ApiKeyPolicyRef] | Unset): Policies assigned to the owner of this key.
         revoked_at (datetime.datetime | Unset): Timestamp when the key was revoked (null if active).
             Format: date-time
         service_account_id (str | Unset): The UUID of the service account this key belongs to.
@@ -44,7 +46,9 @@ class ListApiKeysResponseItem:
     description: str | Unset = UNSET
     expired_at: datetime.datetime | Unset = UNSET
     id: str | Unset = UNSET
+    key_type: str | Unset = UNSET
     last_active: datetime.datetime | Unset = UNSET
+    member_email: str | Unset = UNSET
     name: str | Unset = UNSET
     policies: list[ApiKeyPolicyRef] | Unset = UNSET
     revoked_at: datetime.datetime | Unset = UNSET
@@ -67,9 +71,13 @@ class ListApiKeysResponseItem:
 
         id = self.id
 
+        key_type = self.key_type
+
         last_active: str | Unset = UNSET
         if not isinstance(self.last_active, Unset):
             last_active = self.last_active.isoformat()
+
+        member_email = self.member_email
 
         name = self.name
 
@@ -101,8 +109,12 @@ class ListApiKeysResponseItem:
             field_dict["expiredAt"] = expired_at
         if id is not UNSET:
             field_dict["id"] = id
+        if key_type is not UNSET:
+            field_dict["keyType"] = key_type
         if last_active is not UNSET:
             field_dict["lastActive"] = last_active
+        if member_email is not UNSET:
+            field_dict["memberEmail"] = member_email
         if name is not UNSET:
             field_dict["name"] = name
         if policies is not UNSET:
@@ -141,12 +153,16 @@ class ListApiKeysResponseItem:
 
         id = d.pop("id", UNSET)
 
+        key_type = d.pop("keyType", UNSET)
+
         _last_active = d.pop("lastActive", UNSET)
         last_active: datetime.datetime | Unset
         if isinstance(_last_active, Unset) or _last_active is None:
             last_active = UNSET
         else:
             last_active = parse_datetime(_last_active)
+
+        member_email = d.pop("memberEmail", UNSET)
 
         name = d.pop("name", UNSET)
 
@@ -176,7 +192,9 @@ class ListApiKeysResponseItem:
             description=description,
             expired_at=expired_at,
             id=id,
+            key_type=key_type,
             last_active=last_active,
+            member_email=member_email,
             name=name,
             policies=policies,
             revoked_at=revoked_at,
