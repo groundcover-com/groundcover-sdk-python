@@ -287,6 +287,15 @@ from .changed_response_counts_the_rows_an_upsert_created_or_whose_enabled_change
 from .channel_identifies_a_slack_channel import ChannelIdentifiesASlackChannel
 from .checkout_session_request import CheckoutSessionRequest
 from .checkout_session_response import CheckoutSessionResponse
+from .ci_job_is_a_job_span_within_a_workflow_run import CIJobIsAJobSpanWithinAWorkflowRun
+from .ci_run_is_the_root_span_of_one_workflow_run_attempt import CIRunIsTheRootSpanOfOneWorkflowRunAttempt
+from .ci_span import CISpan
+from .ci_step_is_a_step_span_whose_parent_is_the_job_that_executed_it import (
+    CIStepIsAStepSpanWhoseParentIsTheJobThatExecutedIt,
+)
+from .ci_test_report_contains_the_test_counts_exported_for_one_report_within_a_job import (
+    CITestReportContainsTheTestCountsExportedForOneReportWithinAJob,
+)
 from .claude_create_session_request import ClaudeCreateSessionRequest
 from .claude_create_session_response import ClaudeCreateSessionResponse
 from .claude_event_content import ClaudeEventContent
@@ -2374,6 +2383,11 @@ __all__ = (
     "ChannelIdentifiesASlackChannel",
     "CheckoutSessionRequest",
     "CheckoutSessionResponse",
+    "CIJobIsAJobSpanWithinAWorkflowRun",
+    "CIRunIsTheRootSpanOfOneWorkflowRunAttempt",
+    "CISpan",
+    "CIStepIsAStepSpanWhoseParentIsTheJobThatExecutedIt",
+    "CITestReportContainsTheTestCountsExportedForOneReportWithinAJob",
     "ClaudeCreateSessionRequest",
     "ClaudeCreateSessionResponse",
     "ClaudeEventContent",

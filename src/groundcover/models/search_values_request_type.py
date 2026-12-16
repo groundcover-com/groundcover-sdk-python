@@ -7,6 +7,7 @@ class SearchValuesRequestType(str, Enum):
     APM = "apm"
     AUTONOMOUS_INFRA = "autonomous_infra"
     AWS_CUR = "aws_cur"
+    CI = "ci"
     DASHBOARDS = "dashboards"
     DBM_MEASUREMENTS_STATEMENT = "dbm_measurements_statement"
     ENTITIES = "entities"
