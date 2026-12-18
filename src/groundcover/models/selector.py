@@ -21,7 +21,6 @@ T = TypeVar("T", bound="Selector")
 class Selector:
     """
     Attributes:
-        additional_filter (str | Unset):
         alias (str | Unset):
         auto_complete (bool | Unset):
         condition_filter (Group | Unset):
@@ -33,7 +32,6 @@ class Selector:
         window_spec (WindowSpec | Unset): WindowSpec specifies window function parameters for OVER clause
     """
 
-    additional_filter: str | Unset = UNSET
     alias: str | Unset = UNSET
     auto_complete: bool | Unset = UNSET
     condition_filter: Group | Unset = UNSET
@@ -46,8 +44,6 @@ class Selector:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        additional_filter = self.additional_filter
-
         alias = self.alias
 
         auto_complete = self.auto_complete
@@ -78,8 +74,6 @@ class Selector:
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
-        if additional_filter is not UNSET:
-            field_dict["additionalFilter"] = additional_filter
         if alias is not UNSET:
             field_dict["alias"] = alias
         if auto_complete is not UNSET:
@@ -108,8 +102,6 @@ class Selector:
         from ..models.window_spec import WindowSpec
 
         d = dict(src_dict)
-        additional_filter = d.pop("additionalFilter", UNSET)
-
         alias = d.pop("alias", UNSET)
 
         auto_complete = d.pop("autoComplete", UNSET)
@@ -146,7 +138,6 @@ class Selector:
             window_spec = WindowSpec.from_dict(_window_spec)
 
         selector = cls(
-            additional_filter=additional_filter,
             alias=alias,
             auto_complete=auto_complete,
             condition_filter=condition_filter,

@@ -21,7 +21,6 @@ T = TypeVar("T", bound="ConditionSpecifiesASearchConditionBasedOnAColumnAndFilte
 class ConditionSpecifiesASearchConditionBasedOnAColumnAndFilters:
     """
     Attributes:
-        additional_filter (str | Unset):
         auto_complete (bool | Unset):
         filters (list[FilterRepresentsAnOperationAndValueForACondition] | Unset):
         is_nullable (bool | Unset):
@@ -30,7 +29,6 @@ class ConditionSpecifiesASearchConditionBasedOnAColumnAndFilters:
         type_ (str | Unset):
     """
 
-    additional_filter: str | Unset = UNSET
     auto_complete: bool | Unset = UNSET
     filters: list[FilterRepresentsAnOperationAndValueForACondition] | Unset = UNSET
     is_nullable: bool | Unset = UNSET
@@ -40,8 +38,6 @@ class ConditionSpecifiesASearchConditionBasedOnAColumnAndFilters:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        additional_filter = self.additional_filter
-
         auto_complete = self.auto_complete
 
         filters: list[dict[str, Any]] | Unset = UNSET
@@ -62,8 +58,6 @@ class ConditionSpecifiesASearchConditionBasedOnAColumnAndFilters:
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
-        if additional_filter is not UNSET:
-            field_dict["additionalFilter"] = additional_filter
         if auto_complete is not UNSET:
             field_dict["autoComplete"] = auto_complete
         if filters is not UNSET:
@@ -86,8 +80,6 @@ class ConditionSpecifiesASearchConditionBasedOnAColumnAndFilters:
         )
 
         d = dict(src_dict)
-        additional_filter = d.pop("additionalFilter", UNSET)
-
         auto_complete = d.pop("autoComplete", UNSET)
 
         _filters = d.pop("filters", UNSET)
@@ -108,7 +100,6 @@ class ConditionSpecifiesASearchConditionBasedOnAColumnAndFilters:
         type_ = d.pop("type", UNSET)
 
         condition_specifies_a_search_condition_based_on_a_column_and_filters = cls(
-            additional_filter=additional_filter,
             auto_complete=auto_complete,
             filters=filters,
             is_nullable=is_nullable,

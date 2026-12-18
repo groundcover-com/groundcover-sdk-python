@@ -26,7 +26,7 @@ class MathExpression:
         column (ColumnDefinesASearchableColumnAndItsProperties | Unset):
         keep_existing (bool | Unset):
         math_operator (str | Unset):
-        scalar (str | Unset):
+        scalar (str | Unset): Scalar is a number or a single-quoted string literal.
     """
 
     alias: str | Unset = UNSET

@@ -15,7 +15,6 @@ T = TypeVar("T", bound="ColumnDefinesASearchableColumnAndItsProperties")
 class ColumnDefinesASearchableColumnAndItsProperties:
     """
     Attributes:
-        additional_filter (str | Unset):
         auto_complete (bool | Unset):
         is_nullable (bool | Unset):
         key (str | Unset):
@@ -23,7 +22,6 @@ class ColumnDefinesASearchableColumnAndItsProperties:
         type_ (str | Unset):
     """
 
-    additional_filter: str | Unset = UNSET
     auto_complete: bool | Unset = UNSET
     is_nullable: bool | Unset = UNSET
     key: str | Unset = UNSET
@@ -32,8 +30,6 @@ class ColumnDefinesASearchableColumnAndItsProperties:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        additional_filter = self.additional_filter
-
         auto_complete = self.auto_complete
 
         is_nullable = self.is_nullable
@@ -47,8 +43,6 @@ class ColumnDefinesASearchableColumnAndItsProperties:
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
-        if additional_filter is not UNSET:
-            field_dict["additionalFilter"] = additional_filter
         if auto_complete is not UNSET:
             field_dict["autoComplete"] = auto_complete
         if is_nullable is not UNSET:
@@ -72,8 +66,6 @@ class ColumnDefinesASearchableColumnAndItsProperties:
 
                 src_dict = json.loads(src_dict)
         d = dict(src_dict)
-        additional_filter = d.pop("additionalFilter", UNSET)
-
         auto_complete = d.pop("autoComplete", UNSET)
 
         is_nullable = d.pop("isNullable", UNSET)
@@ -85,7 +77,6 @@ class ColumnDefinesASearchableColumnAndItsProperties:
         type_ = d.pop("type", UNSET)
 
         column_defines_a_searchable_column_and_its_properties = cls(
-            additional_filter=additional_filter,
             auto_complete=auto_complete,
             is_nullable=is_nullable,
             key=key,
