@@ -15,7 +15,6 @@ if TYPE_CHECKING:
     from ..models.condition_specifies_a_search_condition_based_on_a_column_and_filters import (
         ConditionSpecifiesASearchConditionBasedOnAColumnAndFilters,
     )
-    from ..models.sql_pipeline_defines_a_pipeline_for_search_queries import SqlPipelineDefinesAPipelineForSearchQueries
 
 
 T = TypeVar("T", bound="ApmMeasurementsSearchRequest")
@@ -28,13 +27,7 @@ class ApmMeasurementsSearchRequest:
         end (datetime.datetime): End time of the request range
         start (datetime.datetime): Start time of the request range
         filters (str | Unset): Extra filters to apply on the measurements
-        pipeline (SqlPipelineDefinesAPipelineForSearchQueries | Unset): When Join is set, the pipeline acts as a
-            container for the join operation ONLY.
-            When Union is set, the pipeline acts as a container for the union operation ONLY.
-            In these cases, no other fields should be used.
-        query (str | Unset): GCQL Query to filter measurements. Either `query` or `pipeline`
-            must be provided; the gin binding stack rejects the request with
-            HTTP 400 otherwise.
+        query (str | Unset): GCQL Query to filter measurements.
 
             The query MUST include top-level `resource_type` and `is_inbound`
             filters (EQ or IN op). These were previously dedicated request
@@ -47,7 +40,6 @@ class ApmMeasurementsSearchRequest:
     end: datetime.datetime
     start: datetime.datetime
     filters: str | Unset = UNSET
-    pipeline: SqlPipelineDefinesAPipelineForSearchQueries | Unset = UNSET
     query: str | Unset = UNSET
     sources: list[ConditionSpecifiesASearchConditionBasedOnAColumnAndFilters] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -58,10 +50,6 @@ class ApmMeasurementsSearchRequest:
         start = self.start.isoformat()
 
         filters = self.filters
-
-        pipeline: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.pipeline, Unset):
-            pipeline = self.pipeline.to_dict()
 
         query = self.query
 
@@ -82,8 +70,6 @@ class ApmMeasurementsSearchRequest:
         )
         if filters is not UNSET:
             field_dict["filters"] = filters
-        if pipeline is not UNSET:
-            field_dict["pipeline"] = pipeline
         if query is not UNSET:
             field_dict["query"] = query
         if sources is not UNSET:
@@ -96,9 +82,6 @@ class ApmMeasurementsSearchRequest:
         from ..models.condition_specifies_a_search_condition_based_on_a_column_and_filters import (
             ConditionSpecifiesASearchConditionBasedOnAColumnAndFilters,
         )
-        from ..models.sql_pipeline_defines_a_pipeline_for_search_queries import (
-            SqlPipelineDefinesAPipelineForSearchQueries,
-        )
 
         d = dict(src_dict)
         end = parse_datetime(d.pop("end"))
@@ -106,13 +89,6 @@ class ApmMeasurementsSearchRequest:
         start = parse_datetime(d.pop("start"))
 
         filters = d.pop("filters", UNSET)
-
-        _pipeline = d.pop("pipeline", UNSET)
-        pipeline: SqlPipelineDefinesAPipelineForSearchQueries | Unset
-        if isinstance(_pipeline, Unset) or _pipeline is None:
-            pipeline = UNSET
-        else:
-            pipeline = SqlPipelineDefinesAPipelineForSearchQueries.from_dict(_pipeline)
 
         query = d.pop("query", UNSET)
 
@@ -129,7 +105,6 @@ class ApmMeasurementsSearchRequest:
             end=end,
             start=start,
             filters=filters,
-            pipeline=pipeline,
             query=query,
             sources=sources,
         )

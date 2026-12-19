@@ -12,9 +12,7 @@ from attrs import field as _attrs_field
 from .._generated_types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.condition_specifies_a_search_condition_based_on_a_column_and_filters import (
-        ConditionSpecifiesASearchConditionBasedOnAColumnAndFilters,
-    )
+    from ..models.k8s_object_condition import K8SObjectCondition
     from ..models.object_info_response_data import ObjectInfoResponseData
     from ..models.toleration import Toleration
 
@@ -30,7 +28,7 @@ class ObjectInfoResponse:
         available (int | Unset):
         completed_at (datetime.datetime | Unset):
         completions (int | Unset):
-        conditions (list[ConditionSpecifiesASearchConditionBasedOnAColumnAndFilters] | Unset):
+        conditions (list[K8SObjectCondition] | Unset):
         creation_time (datetime.datetime | Unset):
         data (ObjectInfoResponseData | Unset):
         desired (int | Unset):
@@ -57,7 +55,7 @@ class ObjectInfoResponse:
     available: int | Unset = UNSET
     completed_at: datetime.datetime | Unset = UNSET
     completions: int | Unset = UNSET
-    conditions: list[ConditionSpecifiesASearchConditionBasedOnAColumnAndFilters] | Unset = UNSET
+    conditions: list[K8SObjectCondition] | Unset = UNSET
     creation_time: datetime.datetime | Unset = UNSET
     data: ObjectInfoResponseData | Unset = UNSET
     desired: int | Unset = UNSET
@@ -213,9 +211,7 @@ class ObjectInfoResponse:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.condition_specifies_a_search_condition_based_on_a_column_and_filters import (
-            ConditionSpecifiesASearchConditionBasedOnAColumnAndFilters,
-        )
+        from ..models.k8s_object_condition import K8SObjectCondition
         from ..models.object_info_response_data import ObjectInfoResponseData
         from ..models.toleration import Toleration
 
@@ -234,13 +230,11 @@ class ObjectInfoResponse:
         completions = d.pop("completions", UNSET)
 
         _conditions = d.pop("conditions", UNSET)
-        conditions: list[ConditionSpecifiesASearchConditionBasedOnAColumnAndFilters] | Unset = UNSET
+        conditions: list[K8SObjectCondition] | Unset = UNSET
         if _conditions is not UNSET:
             conditions = []
             for conditions_item_data in _conditions:
-                conditions_item = ConditionSpecifiesASearchConditionBasedOnAColumnAndFilters.from_dict(
-                    conditions_item_data
-                )
+                conditions_item = K8SObjectCondition.from_dict(conditions_item_data)
 
                 conditions.append(conditions_item)
 

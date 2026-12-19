@@ -15,7 +15,6 @@ if TYPE_CHECKING:
     from ..models.condition_specifies_a_search_condition_based_on_a_column_and_filters import (
         ConditionSpecifiesASearchConditionBasedOnAColumnAndFilters,
     )
-    from ..models.sql_pipeline_defines_a_pipeline_for_search_queries import SqlPipelineDefinesAPipelineForSearchQueries
 
 
 T = TypeVar("T", bound="IngestionMeasurementsSearchRequest")
@@ -24,19 +23,14 @@ T = TypeVar("T", bound="IngestionMeasurementsSearchRequest")
 @_attrs_define
 class IngestionMeasurementsSearchRequest:
     """IngestionMeasurementsSearchRequest is the request body for the ingestion measurements
-    search endpoint. Exactly one of Query or Pipeline must be provided; the GCQL must
+    search endpoint. Query is required; the GCQL must
     contain a top-level signal_type filter and a top-level pipeline_stage filter.
 
         Attributes:
             end (datetime.datetime): End time of the request range
             start (datetime.datetime): Start time of the request range
             filters (str | Unset): Extra filters to apply on the ingestion measurements.
-            pipeline (SqlPipelineDefinesAPipelineForSearchQueries | Unset): When Join is set, the pipeline acts as a
-                container for the join operation ONLY.
-                When Union is set, the pipeline acts as a container for the union operation ONLY.
-                In these cases, no other fields should be used.
-            query (str | Unset): GCQL query to filter ingestion measurements. Either `query` or
-                `pipeline` must be provided. The query MUST include exactly one
+            query (str | Unset): GCQL query to filter ingestion measurements. The query MUST include exactly one
                 top-level `signal_type` filter and exactly one top-level
                 `pipeline_stage` filter.
             sources (list[ConditionSpecifiesASearchConditionBasedOnAColumnAndFilters] | Unset): Sources to filter ingestion
@@ -46,7 +40,6 @@ class IngestionMeasurementsSearchRequest:
     end: datetime.datetime
     start: datetime.datetime
     filters: str | Unset = UNSET
-    pipeline: SqlPipelineDefinesAPipelineForSearchQueries | Unset = UNSET
     query: str | Unset = UNSET
     sources: list[ConditionSpecifiesASearchConditionBasedOnAColumnAndFilters] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -57,10 +50,6 @@ class IngestionMeasurementsSearchRequest:
         start = self.start.isoformat()
 
         filters = self.filters
-
-        pipeline: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.pipeline, Unset):
-            pipeline = self.pipeline.to_dict()
 
         query = self.query
 
@@ -81,8 +70,6 @@ class IngestionMeasurementsSearchRequest:
         )
         if filters is not UNSET:
             field_dict["filters"] = filters
-        if pipeline is not UNSET:
-            field_dict["pipeline"] = pipeline
         if query is not UNSET:
             field_dict["query"] = query
         if sources is not UNSET:
@@ -95,9 +82,6 @@ class IngestionMeasurementsSearchRequest:
         from ..models.condition_specifies_a_search_condition_based_on_a_column_and_filters import (
             ConditionSpecifiesASearchConditionBasedOnAColumnAndFilters,
         )
-        from ..models.sql_pipeline_defines_a_pipeline_for_search_queries import (
-            SqlPipelineDefinesAPipelineForSearchQueries,
-        )
 
         d = dict(src_dict)
         end = parse_datetime(d.pop("end"))
@@ -105,13 +89,6 @@ class IngestionMeasurementsSearchRequest:
         start = parse_datetime(d.pop("start"))
 
         filters = d.pop("filters", UNSET)
-
-        _pipeline = d.pop("pipeline", UNSET)
-        pipeline: SqlPipelineDefinesAPipelineForSearchQueries | Unset
-        if isinstance(_pipeline, Unset) or _pipeline is None:
-            pipeline = UNSET
-        else:
-            pipeline = SqlPipelineDefinesAPipelineForSearchQueries.from_dict(_pipeline)
 
         query = d.pop("query", UNSET)
 
@@ -128,7 +105,6 @@ class IngestionMeasurementsSearchRequest:
             end=end,
             start=start,
             filters=filters,
-            pipeline=pipeline,
             query=query,
             sources=sources,
         )

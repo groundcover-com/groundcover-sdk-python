@@ -14,6 +14,7 @@ from .activity_response_is_a_postgre_sql_activity_commands_state_result_is_set_o
 )
 from .add_label_config import AddLabelConfig
 from .add_label_config_add_label import AddLabelConfigAddLabel
+from .address import Address
 from .advanced_data_scope_defines_fine_grained_data_scoping_rules import (
     AdvancedDataScopeDefinesFineGrainedDataScopingRules,
 )
@@ -169,7 +170,12 @@ from .agent_validate_model_request import AgentValidateModelRequest
 from .ai_category import AICategory
 from .ai_category_catalog import AICategoryCatalog
 from .ai_category_command import AICategoryCommand
+from .api_entity import ApiEntity
 from .api_key_policy_ref import ApiKeyPolicyRef
+from .api_key_response import APIKeyResponse
+from .apis_velocities_v2_response_documents_the_resources_v2_series_responses_api_metric_velocity_has_the_same_json_as_victoria_metrics_metric_velocity import (
+    ApisVelocitiesV2ResponseDocumentsTheResourcesV2SeriesResponsesApiMetricVelocityHasTheSameJSONAsVictoriaMetricsMetricVelocity,
+)
 from .apm_measurements_search_request import ApmMeasurementsSearchRequest
 from .apm_measurements_search_time_series_request import ApmMeasurementsSearchTimeSeriesRequest
 from .apply_policy_request import ApplyPolicyRequest
@@ -251,14 +257,22 @@ from .auto_infra_search_request import AutoInfraSearchRequest
 from .auto_infra_workload_config import AutoInfraWorkloadConfig
 from .aws_cur_search_request import AwsCurSearchRequest
 from .aws_cur_search_time_series_request import AwsCurSearchTimeSeriesRequest
+from .backend_features import BackendFeatures
+from .backend_info import BackendInfo
 from .backend_settings import BackendSettings
 from .backend_settings_gcp_pubsub_topic import BackendSettingsGcpPubsubTopic
 from .base_query_is_the_base_struct_for_different_query_types import BaseQueryIsTheBaseStructForDifferentQueryTypes
+from .batch_create_monitors_error import BatchCreateMonitorsError
+from .batch_create_monitors_request import BatchCreateMonitorsRequest
+from .batch_create_monitors_response import BatchCreateMonitorsResponse
 from .batch_create_monitors_v2_error import BatchCreateMonitorsV2Error
 from .batch_create_monitors_v2_response import BatchCreateMonitorsV2Response
 from .batch_dashboards_error import BatchDashboardsError
 from .batch_dashboards_request import BatchDashboardsRequest
 from .batch_dashboards_response import BatchDashboardsResponse
+from .batch_delete_monitors_error import BatchDeleteMonitorsError
+from .batch_delete_monitors_request import BatchDeleteMonitorsRequest
+from .batch_delete_monitors_response import BatchDeleteMonitorsResponse
 from .batch_get_monitors_error import BatchGetMonitorsError
 from .batch_get_monitors_request import BatchGetMonitorsRequest
 from .batch_get_monitors_response import BatchGetMonitorsResponse
@@ -269,7 +283,14 @@ from .batch_update_dashboard_tags_request import BatchUpdateDashboardTagsRequest
 from .batch_update_monitor_tags_v2_error import BatchUpdateMonitorTagsV2Error
 from .batch_update_monitor_tags_v2_request import BatchUpdateMonitorTagsV2Request
 from .batch_update_monitor_tags_v2_response import BatchUpdateMonitorTagsV2Response
+from .batch_update_pause_state_monitors_error import BatchUpdatePauseStateMonitorsError
+from .batch_update_pause_state_monitors_response import BatchUpdatePauseStateMonitorsResponse
+from .batch_update_paused_state_monitors_request import BatchUpdatePausedStateMonitorsRequest
+from .billing_method_response import BillingMethodResponse
 from .blocker_count import BlockerCount
+from .cardinality_enriched import CardinalityEnriched
+from .cardinality_request import CardinalityRequest
+from .cardinality_response import CardinalityResponse
 from .catalog import Catalog
 from .catalog_install_request_is_the_optional_body_for_a_catalog_install import (
     CatalogInstallRequestIsTheOptionalBodyForACatalogInstall,
@@ -358,6 +379,9 @@ from .condition_specifies_a_search_condition_based_on_a_column_and_filters impor
     ConditionSpecifiesASearchConditionBasedOnAColumnAndFilters,
 )
 from .config_base import ConfigBase
+from .configmap import Configmap
+from .configmaps_list_request import ConfigmapsListRequest
+from .configmaps_list_response import ConfigmapsListResponse
 from .configuration_describes_the_set_of_prometheus_style_relabeling_rulesapplied_by_a_relabeler_to_incoming_time_series import (
     ConfigurationDescribesTheSetOfPrometheusStyleRelabelingRulesappliedByARelabelerToIncomingTimeSeries,
 )
@@ -427,6 +451,8 @@ from .connector_validation_error_response_is_a_connector_400_validation_failures
 from .connector_validation_violation_is_one_rule_the_submitted_connector_data_violates import (
     ConnectorValidationViolationIsOneRuleTheSubmittedConnectorDataViolates,
 )
+from .container_info import ContainerInfo
+from .controlled_by import ControlledBy
 from .conversion_result_item import ConversionResultItem
 from .conversion_warning import ConversionWarning
 from .conversion_warning_context import ConversionWarningContext
@@ -514,11 +540,15 @@ from .create_monitor_response_403 import CreateMonitorResponse403
 from .create_monitor_response_409 import CreateMonitorResponse409
 from .create_monitor_response_422 import CreateMonitorResponse422
 from .create_monitor_v2_request import CreateMonitorV2Request
+from .create_monitor_v2_response_is_the_201_body_v1_calls_the_same_value_monitor_id import (
+    CreateMonitorV2ResponseIsThe201BodyV1CallsTheSameValueMonitorId,
+)
 from .create_notification_route_request import CreateNotificationRouteRequest
 from .create_notification_route_response import CreateNotificationRouteResponse
 from .create_notification_route_response_400 import CreateNotificationRouteResponse400
 from .create_notification_route_response_409 import CreateNotificationRouteResponse409
 from .create_notification_route_response_500 import CreateNotificationRouteResponse500
+from .create_or_update_tenant_request import CreateOrUpdateTenantRequest
 from .create_personal_access_token_request import CreatePersonalAccessTokenRequest
 from .create_personal_access_token_response import CreatePersonalAccessTokenResponse
 from .create_policy_request import CreatePolicyRequest
@@ -571,6 +601,9 @@ from .credential_response_is_the_json_representation_of_a_stored_credential impo
 from .credential_response_is_the_json_representation_of_a_stored_credential_data import (
     CredentialResponseIsTheJSONRepresentationOfAStoredCredentialData,
 )
+from .cron_job_item import CronJobItem
+from .cron_job_list_request import CronJobListRequest
+from .cron_job_list_response import CronJobListResponse
 from .current_stats_request import CurrentStatsRequest
 from .current_stats_response import CurrentStatsResponse
 from .cursor_followup_request_is_the_request_body_for_sending_a_followup_to_a_cursor_cloud_agent import (
@@ -638,6 +671,9 @@ from .custom_resolve_threshold_defines_a_hysteresis_recovery_condition_for_a_thr
     CustomResolveThresholdDefinesAHysteresisRecoveryConditionForAThresholdOperator,
 )
 from .custom_rule import CustomRule
+from .daemon_set import DaemonSet
+from .daemon_sets_list_request import DaemonSetsListRequest
+from .daemon_sets_list_response import DaemonSetsListResponse
 from .dashboard_list_request import DashboardListRequest
 from .dashboard_list_response import DashboardListResponse
 from .dashboard_summary import DashboardSummary
@@ -710,10 +746,14 @@ from .delete_silence_response_400 import DeleteSilenceResponse400
 from .delete_silence_response_500 import DeleteSilenceResponse500
 from .delete_synthetic_test_response import DeleteSyntheticTestResponse
 from .delete_traces_pipeline_config_response_200 import DeleteTracesPipelineConfigResponse200
+from .deployment import Deployment
+from .deployments_list_request import DeploymentsListRequest
+from .deployments_list_response import DeploymentsListResponse
 from .description import Description
 from .destinations_is_direct_delivery_status_filters_omitted_all import (
     DestinationsIsDirectDeliveryStatusFiltersOmittedAll,
 )
+from .details import Details
 from .detection import Detection
 from .detection_signal import DetectionSignal
 from .discovery_response import DiscoveryResponse
@@ -730,6 +770,12 @@ from .distributed_traces_request import DistributedTracesRequest
 from .distribution_split_value import DistributionSplitValue
 from .distribution_value import DistributionValue
 from .dns_request_defines_model_for_dns_request import DnsRequestDefinesModelForDnsRequest
+from .documents_node_resources_response_api_sample_pair_has_the_same_json_as_prometheus_model_sample_pair import (
+    DocumentsNodeResourcesResponseApiSamplePairHasTheSameJSONAsPrometheusModelSamplePair,
+)
+from .documents_pod_resources_response_api_sample_pair_has_the_same_json_as_prometheus_model_sample_pair import (
+    DocumentsPodResourcesResponseApiSamplePairHasTheSameJSONAsPrometheusModelSamplePair,
+)
 from .drop_config import DropConfig
 from .effective_feature_permissions_is_the_most_permissive_level_per_feature_across_the_members_policies import (
     EffectiveFeaturePermissionsIsTheMostPermissiveLevelPerFeatureAcrossTheMembersPolicies,
@@ -740,7 +786,12 @@ from .effective_feature_permissions_is_the_most_permissive_level_per_feature_acr
 from .end_time_bounds import EndTimeBounds
 from .endpoint import Endpoint
 from .entities_search_request import EntitiesSearchRequest
+from .entitiy_search_response import EntitiySearchResponse
+from .entitiy_search_response_categories_has_more import EntitiySearchResponseCategoriesHasMore
 from .entity_policy_ref import EntityPolicyRef
+from .entity_search_request import EntitySearchRequest
+from .entity_search_result_item import EntitySearchResultItem
+from .error_metrics_request import ErrorMetricsRequest
 from .error_response_is_the_canonical_error_body_returned_by_http_handlers import (
     ErrorResponseIsTheCanonicalErrorBodyReturnedByHTTPHandlers,
 )
@@ -772,6 +823,8 @@ from .evaluation_interval_defines_the_evaluation_frequency_and_pending_duration 
 )
 from .event_details import EventDetails
 from .event_details_event_attributes import EventDetailsEventAttributes
+from .event_filters_request import EventFiltersRequest
+from .event_filters_response import EventFiltersResponse
 from .event_is_an_attributable_change_in_an_investigation_tree import EventIsAnAttributableChangeInAnInvestigationTree
 from .event_is_an_attributable_change_in_an_investigation_tree_entity_type import (
     EventIsAnAttributableChangeInAnInvestigationTreeEntityType,
@@ -784,6 +837,7 @@ from .event_is_an_attributable_change_in_an_investigation_tree_type import (
 )
 from .event_request import EventRequest
 from .event_request_params import EventRequestParams
+from .event_response import EventResponse
 from .events_over_time_response_defines_the_structure_for_a_single_event_in_the_events_over_time_api_response import (
     EventsOverTimeResponseDefinesTheStructureForASingleEventInTheEventsOverTimeAPIResponse,
 )
@@ -795,6 +849,9 @@ from .events_search_request import EventsSearchRequest
 from .events_search_response_400 import EventsSearchResponse400
 from .events_search_response_500 import EventsSearchResponse500
 from .events_search_time_series_request import EventsSearchTimeSeriesRequest
+from .events_velocity import EventsVelocity
+from .events_velocity_request_params import EventsVelocityRequestParams
+from .events_velocity_response import EventsVelocityResponse
 from .evidence_request import EvidenceRequest
 from .evidence_request_relation import EvidenceRequestRelation
 from .executed_query_is_the_evidence_for_a_units_wet_outcome_the_query_that_ran import (
@@ -871,6 +928,7 @@ from .first_span_request_names_one_goal_from_the_goal_list import FirstSpanReque
 from .flame_node_contains_inclusive_and_self_weight_in_the_selected_sample_unit import (
     FlameNodeContainsInclusiveAndSelfWeightInTheSelectedSampleUnit,
 )
+from .formatted_evaluation_error import FormattedEvaluationError
 from .funnel_asset_entry import FunnelAssetEntry
 from .funnel_by_asset import FunnelByAsset
 from .funnel_by_asset_by_stage import FunnelByAssetByStage
@@ -882,6 +940,9 @@ from .get_all_silences_response_500 import GetAllSilencesResponse500
 from .get_backend_settings_response import GetBackendSettingsResponse
 from .get_connected_app_response_404 import GetConnectedAppResponse404
 from .get_connected_app_response_500 import GetConnectedAppResponse500
+from .get_container_info_params import GetContainerInfoParams
+from .get_container_info_response import GetContainerInfoResponse
+from .get_context_events_params import GetContextEventsParams
 from .get_current_plan_response import GetCurrentPlanResponse
 from .get_dashboard_response_400 import GetDashboardResponse400
 from .get_dashboard_response_404 import GetDashboardResponse404
@@ -915,14 +976,24 @@ from .get_events_over_time_response_500 import GetEventsOverTimeResponse500
 from .get_events_over_time_response_defines_the_structure_for_the_events_over_time_api_response import (
     GetEventsOverTimeResponseDefinesTheStructureForTheEventsOverTimeAPIResponse,
 )
+from .get_events_response import GetEventsResponse
+from .get_host_info_params import GetHostInfoParams
+from .get_host_info_response import GetHostInfoResponse
+from .get_host_info_with_resources_params import GetHostInfoWithResourcesParams
+from .get_host_info_with_resources_response import GetHostInfoWithResourcesResponse
+from .get_instances_query_request import GetInstancesQueryRequest
+from .get_instances_response import GetInstancesResponse
 from .get_investigation_response import GetInvestigationResponse
 from .get_investigation_tree_response_is_one_consistent_snapshot_of_the_complete_tree import (
     GetInvestigationTreeResponseIsOneConsistentSnapshotOfTheCompleteTree,
 )
+from .get_jobs_list_request import GetJobsListRequest
+from .get_jobs_list_response import GetJobsListResponse
 from .get_keys_response_400 import GetKeysResponse400
 from .get_keys_response_500 import GetKeysResponse500
 from .get_logs_pipeline_config_response_204 import GetLogsPipelineConfigResponse204
 from .get_member_response import GetMemberResponse
+from .get_messaging_apis_list_response import GetMessagingApisListResponse
 from .get_metric_keys_response_400 import GetMetricKeysResponse400
 from .get_metric_keys_response_500 import GetMetricKeysResponse500
 from .get_metric_names_response_400 import GetMetricNamesResponse400
@@ -940,6 +1011,10 @@ from .get_monitor_details_response_500 import GetMonitorDetailsResponse500
 from .get_monitor_response_400 import GetMonitorResponse400
 from .get_monitor_response_404 import GetMonitorResponse404
 from .get_monitor_response_500 import GetMonitorResponse500
+from .get_node_info_params import GetNodeInfoParams
+from .get_node_info_response import GetNodeInfoResponse
+from .get_node_info_with_resources_params import GetNodeInfoWithResourcesParams
+from .get_node_info_with_resources_response import GetNodeInfoWithResourcesResponse
 from .get_notification_route_response_404 import GetNotificationRouteResponse404
 from .get_notification_route_response_500 import GetNotificationRouteResponse500
 from .get_policy_audit_trail_response_400 import GetPolicyAuditTrailResponse400
@@ -1013,6 +1088,12 @@ from .goals_filters_request import GoalsFiltersRequest
 from .goals_search_request_is_one_page_of_the_goals_tab import GoalsSearchRequestIsOnePageOfTheGoalsTab
 from .goals_search_request_is_one_page_of_the_goals_tab_sort import GoalsSearchRequestIsOnePageOfTheGoalsTabSort
 from .group import Group
+from .grouped_row_checks_settings import GroupedRowChecksSettings
+from .host_info import HostInfo
+from .host_info_attributes import HostInfoAttributes
+from .host_info_labels import HostInfoLabels
+from .host_info_metadata import HostInfoMetadata
+from .host_info_with_resources import HostInfoWithResources
 from .http_request_defines_model_for_http_request import HttpRequestDefinesModelForHttpRequest
 from .http_request_defines_model_for_http_request_auth import HttpRequestDefinesModelForHttpRequestAuth
 from .http_request_defines_model_for_http_request_body import HttpRequestDefinesModelForHttpRequestBody
@@ -1044,6 +1125,11 @@ from .install_assets_request import InstallAssetsRequest
 from .install_assets_response import InstallAssetsResponse
 from .install_catalog_dashboard_request import InstallCatalogDashboardRequest
 from .install_integration_response import InstallIntegrationResponse
+from .installation_id_response import InstallationIdResponse
+from .instance_result import InstanceResult
+from .instance_result_labels import InstanceResultLabels
+from .instances_filters_request import InstancesFiltersRequest
+from .integration import Integration
 from .integration_count_bucket_counts_units_per_data_source_mapping import (
     IntegrationCountBucketCountsUnitsPerDataSourceMapping,
 )
@@ -1099,6 +1185,7 @@ from .investigator_run_is_the_start_of_a_roots_investigator_pending_until_agent_
 )
 from .invite_request import InviteRequest
 from .invitee_details import InviteeDetails
+from .is_latest_version_response import IsLatestVersionResponse
 from .issue_context_finding_contains_the_stored_query_pair_for_one_issue_occurrence import (
     IssueContextFindingContainsTheStoredQueryPairForOneIssueOccurrence,
 )
@@ -1132,9 +1219,20 @@ from .issue_suggestion_is_a_candidate_mapping_for_a_migration_issue import (
 from .issues_search_over_time_response import IssuesSearchOverTimeResponse
 from .issues_search_request import IssuesSearchRequest
 from .issues_search_time_series_request import IssuesSearchTimeSeriesRequest
+from .job_item import JobItem
 from .join_condition_defines_how_tables_are_joined_together import JoinConditionDefinesHowTablesAreJoinedTogether
 from .join_defines_a_join_operation_between_two_pipelines import JoinDefinesAJoinOperationBetweenTwoPipelines
+from .join_tenant_request import JoinTenantRequest
+from .join_tenant_response import JoinTenantResponse
+from .json_string import JSONString
 from .json_unpack_defines_ajson_unpack_prefix_registration import JsonUnpackDefinesAJSONUnpackPrefixRegistration
+from .k8s_list_clusters_request import K8SListClustersRequest
+from .k8s_list_clusters_response import K8SListClustersResponse
+from .k8s_node_condition import K8SNodeCondition
+from .k8s_node_resource_wire import K8SNodeResourceWire
+from .k8s_object import K8SObject
+from .k8s_object_condition import K8SObjectCondition
+from .k8s_pod_resource_wire import K8SPodResourceWire
 from .keep_config import KeepConfig
 from .key_item import KeyItem
 from .key_mapping import KeyMapping
@@ -1144,6 +1242,7 @@ from .keys_response_item import KeysResponseItem
 from .known_pipelines import KnownPipelines
 from .label_settings import LabelSettings
 from .label_settings_extra_labels import LabelSettingsExtraLabels
+from .latency_metrics_request import LatencyMetricsRequest
 from .limit_by_defines_per_group_limiting_for_sql_queries_eglimitby import (
     LimitByDefinesPerGroupLimitingForSQLQueriesEGLIMITBY,
 )
@@ -1200,23 +1299,34 @@ from .list_api_keys_response_400 import ListApiKeysResponse400
 from .list_api_keys_response_500 import ListApiKeysResponse500
 from .list_api_keys_response_item import ListApiKeysResponseItem
 from .list_apis_errors_request import ListApisErrorsRequest
+from .list_apis_errors_request_v2 import ListApisErrorsRequestV2
 from .list_apis_errors_response import ListApisErrorsResponse
 from .list_apis_filters_request_params import ListApisFiltersRequestParams
+from .list_apis_filters_request_params_v2 import ListApisFiltersRequestParamsV2
 from .list_apis_latencies_request import ListApisLatenciesRequest
+from .list_apis_latencies_request_v2 import ListApisLatenciesRequestV2
 from .list_apis_latencies_response import ListApisLatenciesResponse
+from .list_apis_messaging_requests_request import ListApisMessagingRequestsRequest
 from .list_apis_request import ListApisRequest
+from .list_apis_request_v2 import ListApisRequestV2
 from .list_apis_requests_request import ListApisRequestsRequest
+from .list_apis_requests_request_v2 import ListApisRequestsRequestV2
 from .list_apis_requests_response import ListApisRequestsResponse
 from .list_apis_response import ListApisResponse
 from .list_apis_response_item import ListApisResponseItem
+from .list_apis_response_item_v2 import ListApisResponseItemV2
+from .list_apis_response_v2 import ListApisResponseV2
 from .list_assets_by_type_response import ListAssetsByTypeResponse
 from .list_connected_apps_request import ListConnectedAppsRequest
 from .list_connected_apps_response import ListConnectedAppsResponse
 from .list_connected_apps_response_400 import ListConnectedAppsResponse400
 from .list_connected_apps_response_500 import ListConnectedAppsResponse500
+from .list_filters_request import ListFiltersRequest
+from .list_filters_response import ListFiltersResponse
 from .list_ingestion_keys_request import ListIngestionKeysRequest
 from .list_ingestion_keys_response_400 import ListIngestionKeysResponse400
 from .list_ingestion_keys_response_500 import ListIngestionKeysResponse500
+from .list_integrations_response import ListIntegrationsResponse
 from .list_investigation_events_response_is_a_page_ordered_by_event_timestamp import (
     ListInvestigationEventsResponseIsAPageOrderedByEventTimestamp,
 )
@@ -1227,6 +1337,8 @@ from .list_investigations_response import ListInvestigationsResponse
 from .list_issues_response_is_an_ordered_page_and_the_exact_total_under_the_filters import (
     ListIssuesResponseIsAnOrderedPageAndTheExactTotalUnderTheFilters,
 )
+from .list_messaging_apis_lag_request import ListMessagingApisLagRequest
+from .list_messaging_apis_latencies_request import ListMessagingApisLatenciesRequest
 from .list_migration_cloud_integrations_response import ListMigrationCloudIntegrationsResponse
 from .list_migration_data_sources_response import ListMigrationDataSourcesResponse
 from .list_migration_issues_asset_type import ListMigrationIssuesAssetType
@@ -1240,6 +1352,8 @@ from .list_monitors_response_400 import ListMonitorsResponse400
 from .list_monitors_response_500 import ListMonitorsResponse500
 from .list_namespaces_request import ListNamespacesRequest
 from .list_namespaces_response import ListNamespacesResponse
+from .list_nodes_request import ListNodesRequest
+from .list_nodes_response import ListNodesResponse
 from .list_notification_routes_request import ListNotificationRoutesRequest
 from .list_notification_routes_response_500 import ListNotificationRoutesResponse500
 from .list_policies_response_500 import ListPoliciesResponse500
@@ -1249,7 +1363,14 @@ from .list_profiling_rules_response_404 import ListProfilingRulesResponse404
 from .list_profiling_rules_response_500 import ListProfilingRulesResponse500
 from .list_profiling_rules_response_503 import ListProfilingRulesResponse503
 from .list_profiling_rules_status import ListProfilingRulesStatus
+from .list_pv_cs_request import ListPVCsRequest
+from .list_pv_cs_response import ListPVCsResponse
+from .list_resource_response_item import ListResourceResponseItem
+from .list_resources_request import ListResourcesRequest
+from .list_resources_response import ListResourcesResponse
 from .list_service_accounts_response_500 import ListServiceAccountsResponse500
+from .list_sources_request import ListSourcesRequest
+from .list_sources_response import ListSourcesResponse
 from .log_attributes_response import LogAttributesResponse
 from .log_attributes_response_attributes import LogAttributesResponseAttributes
 from .log_attributes_response_tags import LogAttributesResponseTags
@@ -1299,6 +1420,8 @@ from .member_tenants import MemberTenants
 from .member_view import MemberView
 from .member_views_request import MemberViewsRequest
 from .member_with_role_response import MemberWithRoleResponse
+from .messaging_api_entity import MessagingApiEntity
+from .messaging_apis_response_item import MessagingApisResponseItem
 from .metadata_defines_model_for_metadata import MetadataDefinesModelForMetadata
 from .metadata_defines_model_for_metadata_labels import MetadataDefinesModelForMetadataLabels
 from .metric_key_gap_aggregates_missing_label_keys_for_one_metric_across_units import (
@@ -1354,9 +1477,13 @@ from .model_wraps_the_single_query_and_the_thresholds_list_capped_at_one_item im
 )
 from .monitor import Monitor
 from .monitor_details_response import MonitorDetailsResponse
+from .monitor_instance_timeline_request import MonitorInstanceTimelineRequest
+from .monitor_instance_timeline_response import MonitorInstanceTimelineResponse
+from .monitor_instances_summary import MonitorInstancesSummary
 from .monitor_list_item import MonitorListItem
 from .monitor_list_request import MonitorListRequest
 from .monitor_list_response import MonitorListResponse
+from .monitor_model_with_legacy_fields import MonitorModelWithLegacyFields
 from .monitor_options import MonitorOptions
 from .monitor_revisions_response_is_a_page_of_revisions_newest_first import (
     MonitorRevisionsResponseIsAPageOfRevisionsNewestFirst,
@@ -1372,12 +1499,26 @@ from .monitor_spec_is_the_v2_monitor_document_value_required_outright_pointer_op
 )
 from .monitor_state import MonitorState
 from .monitor_state_groups import MonitorStateGroups
+from .monitor_status_timeline_request import MonitorStatusTimelineRequest
+from .monitor_status_timeline_response import MonitorStatusTimelineResponse
+from .monitor_summary_item import MonitorSummaryItem
+from .monitor_summary_response import MonitorSummaryResponse
 from .monitor_thresholds import MonitorThresholds
+from .monitor_trigger import MonitorTrigger
 from .monitor_variable import MonitorVariable
 from .monitor_variable_compute import MonitorVariableCompute
 from .monitors_catalog_item import MonitorsCatalogItem
 from .monitors_catalog_item_by_pack import MonitorsCatalogItemByPack
+from .monitors_labels_discovery_request import MonitorsLabelsDiscoveryRequest
+from .monitors_labels_discovery_response import MonitorsLabelsDiscoveryResponse
+from .monitors_labels_discovery_result import MonitorsLabelsDiscoveryResult
+from .monitors_labels_keys_request import MonitorsLabelsKeysRequest
+from .monitors_labels_keys_response import MonitorsLabelsKeysResponse
+from .monitors_labels_values_request import MonitorsLabelsValuesRequest
+from .monitors_labels_values_response import MonitorsLabelsValuesResponse
+from .monitors_labels_values_result import MonitorsLabelsValuesResult
 from .monitors_search_request import MonitorsSearchRequest
+from .mount import Mount
 from .ms_teams_data import MSTeamsData
 from .ms_teams_data_response import MSTeamsDataResponse
 from .mysql_activity_response_is_a_my_sql_activity_commands_state_result_is_set_once_the_status_is_succeeded import (
@@ -1389,6 +1530,9 @@ from .mysql_activity_response_is_a_my_sql_activity_commands_state_result_is_set_
 from .mysql_activity_session import MysqlActivitySession
 from .mysql_activity_session_query_text_kind import MysqlActivitySessionQueryTextKind
 from .mysql_activity_snapshot import MysqlActivitySnapshot
+from .namespace_info_response import NamespaceInfoResponse
+from .namespace_info_response_pods import NamespaceInfoResponsePods
+from .namespaces_info_request import NamespacesInfoRequest
 from .no_data_breakdown_drills_into_units_that_did_not_come_back_fully_working import (
     NoDataBreakdownDrillsIntoUnitsThatDidNotComeBackFullyWorking,
 )
@@ -1399,6 +1543,23 @@ from .no_data_needed_bucket_counts_units_that_need_no_query_to_render_by_type im
     NoDataNeededBucketCountsUnitsThatNeedNoQueryToRenderByType,
 )
 from .no_notifications_is_the_suppress_everything_mode_marker import NoNotificationsIsTheSuppressEverythingModeMarker
+from .node_info import NodeInfo
+from .node_info_annotations import NodeInfoAnnotations
+from .node_info_labels import NodeInfoLabels
+from .node_info_pods import NodeInfoPods
+from .node_info_with_resources import NodeInfoWithResources
+from .node_info_with_resources_pods import NodeInfoWithResourcesPods
+from .node_pods_over_time_request_params import NodePodsOverTimeRequestParams
+from .node_pods_over_time_result import NodePodsOverTimeResult
+from .node_resources_request import NodeResourcesRequest
+from .node_usage_avg_response import NodeUsageAvgResponse
+from .node_workload_distribution_metric import NodeWorkloadDistributionMetric
+from .node_workload_distribution_request_params import NodeWorkloadDistributionRequestParams
+from .nodes_resource_usage_request import NodesResourceUsageRequest
+from .nodes_usage_avg_request import NodesUsageAvgRequest
+from .nodes_usage_monthly_avg_request import NodesUsageMonthlyAvgRequest
+from .nodes_usage_monthly_avg_response import NodesUsageMonthlyAvgResponse
+from .nodes_usage_request import NodesUsageRequest
 from .not_supported_bucket_covers_unsupported_types_bucketed_by_type import (
     NotSupportedBucketCoversUnsupportedTypesBucketedByType,
 )
@@ -1467,6 +1628,14 @@ from .pipeline_config_revision_is_one_saved_version_of_a_pipeline_an_empty_value
 from .pipeline_config_revisions_is_a_page_of_a_pipelines_saved_versions_newest_first import (
     PipelineConfigRevisionsIsAPageOfAPipelinesSavedVersionsNewestFirst,
 )
+from .pod_container_info import PodContainerInfo
+from .pod_container_usage_request import PodContainerUsageRequest
+from .pod_info_response import PodInfoResponse
+from .pod_resource_request import PodResourceRequest
+from .pod_response import PodResponse
+from .pods_request import PodsRequest
+from .pods_response import PodsResponse
+from .pods_status_over_time_request_params import PodsStatusOverTimeRequestParams
 from .policy_defines_an_access_control_policy import PolicyDefinesAnAccessControlPolicy
 from .policy_with_entity_count_includes_the_policy_details_along_with_the_count_of_entities_its_applied_to import (
     PolicyWithEntityCountIncludesThePolicyDetailsAlongWithTheCountOfEntitiesItsAppliedTo,
@@ -1502,12 +1671,16 @@ from .profiling_rule_response_is_a_stored_profiling_rule_origin import Profiling
 from .profiling_rule_response_is_a_stored_profiling_rule_status import ProfilingRuleResponseIsAStoredProfilingRuleStatus
 from .profiling_rule_response_is_a_stored_profiling_rule_tags import ProfilingRuleResponseIsAStoredProfilingRuleTags
 from .profiling_rule_scope import ProfilingRuleScope
+from .prom_ql_request import PromQLRequest
+from .prom_ql_response import PromQLResponse
 from .promql_function_represents_a_function_call_in_a_prom_ql_query import (
     PromqlFunctionRepresentsAFunctionCallInAPromQLQuery,
 )
 from .promql_pipeline_represents_a_segment_of_a_prom_ql_query_which_can_be_a_metric_with_conditions_a_function_or_a_template import (
     PromqlPipelineRepresentsASegmentOfAPromQLQueryWhichCanBeAMetricWithConditionsAFunctionOrATemplate,
 )
+from .properties import Properties
+from .properties_additional_property import PropertiesAdditionalProperty
 from .proposal_assessment_verdict_is_a_proposals_verdict_on_one_assessment_as_reads_return_it import (
     ProposalAssessmentVerdictIsAProposalsVerdictOnOneAssessmentAsReadsReturnIt,
 )
@@ -1540,6 +1713,14 @@ from .provider_state_response_is_returned_after_changing_deployment_global_provi
 from .put_workloads_config_request_sets_auto_infra_on_a_batch_of_workloads import (
     PutWorkloadsConfigRequestSetsAutoInfraOnABatchOfWorkloads,
 )
+from .pvc_latency_request_params import PVCLatencyRequestParams
+from .pvc_latency_response import PVCLatencyResponse
+from .pvc_ops_request_params import PVCOpsRequestParams
+from .pvc_ops_response import PVCOpsResponse
+from .pvc_resource_metric import PvcResourceMetric
+from .pvc_throughput_request_params import PVCThroughputRequestParams
+from .pvc_throughput_response import PVCThroughputResponse
+from .pvcs_resource_usage_request import PvcsResourceUsageRequest
 from .queries_summary_holds_query_level_statistics_for_the_unified_summary import (
     QueriesSummaryHoldsQueryLevelStatisticsForTheUnifiedSummary,
 )
@@ -1549,6 +1730,8 @@ from .queries_summary_holds_query_level_statistics_for_the_unified_summary_by_da
 from .query_is_the_whole_expression_in_the_language_monitor_spec_type_implies import (
     QueryIsTheWholeExpressionInTheLanguageMonitorSpecTypeImplies,
 )
+from .query_range_request import QueryRangeRequest
+from .query_range_response import QueryRangeResponse
 from .query_request import QueryRequest
 from .query_request_query_type import QueryRequestQueryType
 from .query_source_is_a_query_the_caller_writes_it_need_not_have_run import (
@@ -1574,6 +1757,9 @@ from .relative_timerange_defines_a_time_range_relative_to_the_evaluation_time im
 )
 from .remove_label_config import RemoveLabelConfig
 from .remove_member_request import RemoveMemberRequest
+from .replica_set import ReplicaSet
+from .replica_sets_list_params import ReplicaSetsListParams
+from .replica_sets_list_response import ReplicaSetsListResponse
 from .request_check_request_configuration_only_one_field_should_be_set_based_on_the_check_kind import (
     RequestCheckRequestConfigurationOnlyOneFieldShouldBeSetBasedOnTheCheckKind,
 )
@@ -1582,6 +1768,8 @@ from .resolve_response_is_the_database_integration_that_monitors_a_spans_server 
     ResolveResponseIsTheDatabaseIntegrationThatMonitorsASpansServer,
 )
 from .resolved_integration import ResolvedIntegration
+from .resources_requests_metric import ResourcesRequestsMetric
+from .resources_requests_request import ResourcesRequestsRequest
 from .restore_dashboard_response_400 import RestoreDashboardResponse400
 from .restore_dashboard_response_404 import RestoreDashboardResponse404
 from .restore_dashboard_response_500 import RestoreDashboardResponse500
@@ -1596,6 +1784,7 @@ from .role_defaults_is_the_access_a_policys_role_grants_when_the_policy_has_no_o
 from .role_map_defines_the_mapping_of_roles_to_permissions import RoleMapDefinesTheMappingOfRolesToPermissions
 from .rollup import Rollup
 from .root_span_details import RootSpanDetails
+from .root_span_details_request import RootSpanDetailsRequest
 from .root_span_result import RootSpanResult
 from .rootly_data import RootlyData
 from .rootly_data_response import RootlyDataResponse
@@ -1636,6 +1825,7 @@ from .search_request_extends_the_monitor_model_with_optional_absolute_time_bound
     SearchRequestExtendsTheMonitorModelWithOptionalAbsoluteTimeBoundsNoDataState,
 )
 from .search_response import SearchResponse
+from .search_settings_are_one_backends_search_behavior_options import SearchSettingsAreOneBackendsSearchBehaviorOptions
 from .search_traces_response_400 import SearchTracesResponse400
 from .search_traces_response_500 import SearchTracesResponse500
 from .search_v3_response_wrapper import SearchV3ResponseWrapper
@@ -1773,6 +1963,9 @@ from .ssl_request_defines_model_for_ssl_request import SslRequestDefinesModelFor
 from .stack_counts_counts_aggregated_stacks_not_samples_or_rendered_tree_nodes import (
     StackCountsCountsAggregatedStacksNotSamplesOrRenderedTreeNodes,
 )
+from .stateful_set import StatefulSet
+from .stateful_sets_list_request import StatefulSetsListRequest
+from .stateful_sets_list_response import StatefulSetsListResponse
 from .stats_request import StatsRequest
 from .stats_response import StatsResponse
 from .storage_management_policy_request import StorageManagementPolicyRequest
@@ -1782,6 +1975,7 @@ from .storage_management_policy_response_is_the_api_facing_policy_representation
 from .stream_response_base_provides_the_common_done_and_error_fields_for_all_streaming_responses import (
     StreamResponseBaseProvidesTheCommonDoneAndErrorFieldsForAllStreamingResponses,
 )
+from .string_map import StringMap
 from .subject_bucket import SubjectBucket
 from .subject_holds_both_datadog_and_gc_names_for_explainability import (
     SubjectHoldsBothDatadogAndGCNamesForExplainability,
@@ -1801,6 +1995,10 @@ from .suggestion_proposes_an_alternative_for_a_missing_resource import (
 from .suggestion_reason_is_one_scoring_signal_that_contributed_to_a_suggestion import (
     SuggestionReasonIsOneScoringSignalThatContributedToASuggestion,
 )
+from .summary_filters_request_the_embedded_filters_conditions_is_deprecated_here import (
+    SummaryFiltersRequestTheEmbeddedFiltersConditionsIsDeprecatedHere,
+)
+from .summary_query_request import SummaryQueryRequest
 from .supported_converted_bucket_covers_units_that_converted_successfully import (
     SupportedConvertedBucketCoversUnitsThatConvertedSuccessfully,
 )
@@ -1840,14 +2038,17 @@ from .tagged_metric_names_a_metric_plus_every_classification_that_applies_to_it 
 )
 from .tags_payload_existing_tag_names import TagsPayloadExistingTagNames
 from .tags_request_body_optional_prefix_and_limit import TagsRequestBodyOptionalPrefixAndLimit
+from .taint import Taint
 from .tcp_request_defines_model_for_tcp_request import TcpRequestDefinesModelForTcpRequest
 from .template_widget import TemplateWidget
 from .template_widget_kind import TemplateWidgetKind
 from .tenant_ai_settings_response import TenantAISettingsResponse
 from .tenant_connector_settings_response import TenantConnectorSettingsResponse
 from .tenant_info import TenantInfo
+from .tenant_info_v2 import TenantInfoV2
 from .tenant_investigations_settings_response import TenantInvestigationsSettingsResponse
 from .tenant_response import TenantResponse
+from .tenants_response import TenantsResponse
 from .test_connected_app_request import TestConnectedAppRequest
 from .test_connected_app_request_data import TestConnectedAppRequestData
 from .test_connected_app_request_type import TestConnectedAppRequestType
@@ -1905,10 +2106,14 @@ from .trace_attributes_response import TraceAttributesResponse
 from .trace_attributes_response_attributes import TraceAttributesResponseAttributes
 from .trace_attributes_response_tags import TraceAttributesResponseTags
 from .trace_details_item import TraceDetailsItem
+from .trace_details_item_v1 import TraceDetailsItemV1
 from .trace_details_request import TraceDetailsRequest
 from .trace_details_request_info import TraceDetailsRequestInfo
+from .trace_details_request_info_v1 import TraceDetailsRequestInfoV1
 from .trace_details_response import TraceDetailsResponse
 from .trace_details_response_info import TraceDetailsResponseInfo
+from .trace_details_response_info_v1 import TraceDetailsResponseInfoV1
+from .trace_details_response_v1 import TraceDetailsResponseV1
 from .trace_graph_edge import TraceGraphEdge
 from .trace_graph_node import TraceGraphNode
 from .trace_graph_response import TraceGraphResponse
@@ -1945,6 +2150,7 @@ from .unfurl_request import UnfurlRequest
 from .unfurl_slowest_span import UnfurlSlowestSpan
 from .unfurl_trace_request import UnfurlTraceRequest
 from .unfurl_trace_summary import UnfurlTraceSummary
+from .unified_free_text_settings import UnifiedFreeTextSettings
 from .unified_summary_is_the_single_hierarchical_summary_included_in_json_output import (
     UnifiedSummaryIsTheSingleHierarchicalSummaryIncludedInJSONOutput,
 )
@@ -2004,6 +2210,7 @@ from .update_monitor_response_404 import UpdateMonitorResponse404
 from .update_monitor_response_409 import UpdateMonitorResponse409
 from .update_monitor_response_422 import UpdateMonitorResponse422
 from .update_monitor_response_500 import UpdateMonitorResponse500
+from .update_monitor_v2_request import UpdateMonitorV2Request
 from .update_notification_route_request import UpdateNotificationRouteRequest
 from .update_notification_route_response_400 import UpdateNotificationRouteResponse400
 from .update_notification_route_response_404 import UpdateNotificationRouteResponse404
@@ -2104,6 +2311,8 @@ from .variable_search_holds_the_variable_search_query_for_formula_monitors impor
     VariableSearchHoldsTheVariableSearchQueryForFormulaMonitors,
 )
 from .view import View
+from .view_response import ViewResponse
+from .warning import Warning_
 from .webhook_data import WebhookData
 from .webhook_data_auth_type import WebhookDataAuthType
 from .webhook_data_headers import WebhookDataHeaders
@@ -2168,6 +2377,7 @@ __all__ = (
     "ActivityResponseIsAPostgreSQLActivityCommandsStateResultIsSetOnceTheStatusIsSucceededStatus",
     "AddLabelConfig",
     "AddLabelConfigAddLabel",
+    "Address",
     "AdvancedDataScopeDefinesFineGrainedDataScopingRules",
     "AgentChatModel",
     "AgentChatModels",
@@ -2299,7 +2509,10 @@ __all__ = (
     "AICategory",
     "AICategoryCatalog",
     "AICategoryCommand",
+    "ApiEntity",
     "ApiKeyPolicyRef",
+    "APIKeyResponse",
+    "ApisVelocitiesV2ResponseDocumentsTheResourcesV2SeriesResponsesApiMetricVelocityHasTheSameJSONAsVictoriaMetricsMetricVelocity",
     "ApmMeasurementsSearchRequest",
     "ApmMeasurementsSearchTimeSeriesRequest",
     "ApplyPolicyRequest",
@@ -2355,14 +2568,22 @@ __all__ = (
     "AutoInfraWorkloadConfig",
     "AwsCurSearchRequest",
     "AwsCurSearchTimeSeriesRequest",
+    "BackendFeatures",
+    "BackendInfo",
     "BackendSettings",
     "BackendSettingsGcpPubsubTopic",
     "BaseQueryIsTheBaseStructForDifferentQueryTypes",
+    "BatchCreateMonitorsError",
+    "BatchCreateMonitorsRequest",
+    "BatchCreateMonitorsResponse",
     "BatchCreateMonitorsV2Error",
     "BatchCreateMonitorsV2Response",
     "BatchDashboardsError",
     "BatchDashboardsRequest",
     "BatchDashboardsResponse",
+    "BatchDeleteMonitorsError",
+    "BatchDeleteMonitorsRequest",
+    "BatchDeleteMonitorsResponse",
     "BatchGetMonitorsError",
     "BatchGetMonitorsRequest",
     "BatchGetMonitorsResponse",
@@ -2373,7 +2594,14 @@ __all__ = (
     "BatchUpdateMonitorTagsV2Error",
     "BatchUpdateMonitorTagsV2Request",
     "BatchUpdateMonitorTagsV2Response",
+    "BatchUpdatePausedStateMonitorsRequest",
+    "BatchUpdatePauseStateMonitorsError",
+    "BatchUpdatePauseStateMonitorsResponse",
+    "BillingMethodResponse",
     "BlockerCount",
+    "CardinalityEnriched",
+    "CardinalityRequest",
+    "CardinalityResponse",
     "Catalog",
     "CatalogInstallRequestIsTheOptionalBodyForACatalogInstall",
     "CatalogModelHoldsMetadataIfTheMonitorOriginatedFromACatalog",
@@ -2420,6 +2648,9 @@ __all__ = (
     "CommandStateIsACommandsPlaceInFleetManagersLifecycleStatus",
     "ConditionSpecifiesASearchConditionBasedOnAColumnAndFilters",
     "ConfigBase",
+    "Configmap",
+    "ConfigmapsListRequest",
+    "ConfigmapsListResponse",
     "ConfigurationDescribesTheSetOfPrometheusStyleRelabelingRulesappliedByARelabelerToIncomingTimeSeries",
     "ConnectedAppChannelIdentifiesASlackChannelForSlackAppDelivery",
     "ConnectedAppDeliveryOptions",
@@ -2449,6 +2680,8 @@ __all__ = (
     "ConnectorValidationErrorResponseIsAConnector400ValidationFailuresListEveryViolationInDetails",
     "ConnectorValidationViolationIsOneRuleTheSubmittedConnectorDataViolates",
     "ConnMetadata",
+    "ContainerInfo",
+    "ControlledBy",
     "ConversionResultItem",
     "ConversionWarning",
     "ConversionWarningContext",
@@ -2512,11 +2745,13 @@ __all__ = (
     "CreateMonitorResponse409",
     "CreateMonitorResponse422",
     "CreateMonitorV2Request",
+    "CreateMonitorV2ResponseIsThe201BodyV1CallsTheSameValueMonitorId",
     "CreateNotificationRouteRequest",
     "CreateNotificationRouteResponse",
     "CreateNotificationRouteResponse400",
     "CreateNotificationRouteResponse409",
     "CreateNotificationRouteResponse500",
+    "CreateOrUpdateTenantRequest",
     "CreatePersonalAccessTokenRequest",
     "CreatePersonalAccessTokenResponse",
     "CreatePolicyRequest",
@@ -2557,6 +2792,9 @@ __all__ = (
     "Creator",
     "CredentialResponseIsTheJSONRepresentationOfAStoredCredential",
     "CredentialResponseIsTheJSONRepresentationOfAStoredCredentialData",
+    "CronJobItem",
+    "CronJobListRequest",
+    "CronJobListResponse",
     "CurrentStatsRequest",
     "CurrentStatsResponse",
     "CursorFollowupRequestIsTheRequestBodyForSendingAFollowupToACursorCloudAgent",
@@ -2584,6 +2822,9 @@ __all__ = (
     "CustomResolveThresholdDefinesAHysteresisRecoveryConditionForAThreshold",
     "CustomResolveThresholdDefinesAHysteresisRecoveryConditionForAThresholdOperator",
     "CustomRule",
+    "DaemonSet",
+    "DaemonSetsListRequest",
+    "DaemonSetsListResponse",
     "DashboardListRequest",
     "DashboardListResponse",
     "DashboardSummary",
@@ -2644,8 +2885,12 @@ __all__ = (
     "DeleteSilenceResponse500",
     "DeleteSyntheticTestResponse",
     "DeleteTracesPipelineConfigResponse200",
+    "Deployment",
+    "DeploymentsListRequest",
+    "DeploymentsListResponse",
     "Description",
     "DestinationsIsDirectDeliveryStatusFiltersOmittedAll",
+    "Details",
     "Detection",
     "DetectionSignal",
     "DiscoveryResponse",
@@ -2660,13 +2905,20 @@ __all__ = (
     "DistributionSplitValue",
     "DistributionValue",
     "DnsRequestDefinesModelForDnsRequest",
+    "DocumentsNodeResourcesResponseApiSamplePairHasTheSameJSONAsPrometheusModelSamplePair",
+    "DocumentsPodResourcesResponseApiSamplePairHasTheSameJSONAsPrometheusModelSamplePair",
     "DropConfig",
     "EffectiveFeaturePermissionsIsTheMostPermissiveLevelPerFeatureAcrossTheMembersPolicies",
     "EffectiveFeaturePermissionsIsTheMostPermissiveLevelPerFeatureAcrossTheMembersPoliciesAdditionalProperty",
     "Endpoint",
     "EndTimeBounds",
     "EntitiesSearchRequest",
+    "EntitiySearchResponse",
+    "EntitiySearchResponseCategoriesHasMore",
     "EntityPolicyRef",
+    "EntitySearchRequest",
+    "EntitySearchResultItem",
+    "ErrorMetricsRequest",
     "ErrorResponseIsTheCanonicalErrorBodyReturnedByHTTPHandlers",
     "ErrorResponseIsTheCanonicalErrorBodyReturnedByHTTPHandlersCode",
     "EvalCatalogFieldIsOneFieldOfOneEvalInTheBackendsEvalCatalog",
@@ -2680,12 +2932,15 @@ __all__ = (
     "EvaluationIntervalDefinesTheEvaluationFrequencyAndPendingDuration",
     "EventDetails",
     "EventDetailsEventAttributes",
+    "EventFiltersRequest",
+    "EventFiltersResponse",
     "EventIsAnAttributableChangeInAnInvestigationTree",
     "EventIsAnAttributableChangeInAnInvestigationTreeEntityType",
     "EventIsAnAttributableChangeInAnInvestigationTreePayload",
     "EventIsAnAttributableChangeInAnInvestigationTreeType",
     "EventRequest",
     "EventRequestParams",
+    "EventResponse",
     "EventsOverTimeResponseDefinesTheStructureForASingleEventInTheEventsOverTimeAPIResponse",
     "EventsOverTimeResponseDefinesTheStructureForASingleEventInTheEventsOverTimeAPIResponseRaw",
     "EventsSearchOverTimeStreamResponse",
@@ -2693,6 +2948,9 @@ __all__ = (
     "EventsSearchResponse400",
     "EventsSearchResponse500",
     "EventsSearchTimeSeriesRequest",
+    "EventsVelocity",
+    "EventsVelocityRequestParams",
+    "EventsVelocityResponse",
     "EvidenceRequest",
     "EvidenceRequestRelation",
     "ExecutedQueryIsTheEvidenceForAUnitsWetOutcomeTheQueryThatRan",
@@ -2737,6 +2995,7 @@ __all__ = (
     "FindingRetraction",
     "FirstSpanRequestNamesOneGoalFromTheGoalList",
     "FlameNodeContainsInclusiveAndSelfWeightInTheSelectedSampleUnit",
+    "FormattedEvaluationError",
     "FunnelAssetEntry",
     "FunnelByAsset",
     "FunnelByAssetByStage",
@@ -2748,6 +3007,9 @@ __all__ = (
     "GetBackendSettingsResponse",
     "GetConnectedAppResponse404",
     "GetConnectedAppResponse500",
+    "GetContainerInfoParams",
+    "GetContainerInfoResponse",
+    "GetContextEventsParams",
     "GetCurrentPlanResponse",
     "GetDashboardResponse400",
     "GetDashboardResponse404",
@@ -2769,12 +3031,22 @@ __all__ = (
     "GetEventsOverTimeResponse400",
     "GetEventsOverTimeResponse500",
     "GetEventsOverTimeResponseDefinesTheStructureForTheEventsOverTimeAPIResponse",
+    "GetEventsResponse",
+    "GetHostInfoParams",
+    "GetHostInfoResponse",
+    "GetHostInfoWithResourcesParams",
+    "GetHostInfoWithResourcesResponse",
+    "GetInstancesQueryRequest",
+    "GetInstancesResponse",
     "GetInvestigationResponse",
     "GetInvestigationTreeResponseIsOneConsistentSnapshotOfTheCompleteTree",
+    "GetJobsListRequest",
+    "GetJobsListResponse",
     "GetKeysResponse400",
     "GetKeysResponse500",
     "GetLogsPipelineConfigResponse204",
     "GetMemberResponse",
+    "GetMessagingApisListResponse",
     "GetMetricKeysResponse400",
     "GetMetricKeysResponse500",
     "GetMetricNamesResponse400",
@@ -2792,6 +3064,10 @@ __all__ = (
     "GetMonitorResponse400",
     "GetMonitorResponse404",
     "GetMonitorResponse500",
+    "GetNodeInfoParams",
+    "GetNodeInfoResponse",
+    "GetNodeInfoWithResourcesParams",
+    "GetNodeInfoWithResourcesResponse",
     "GetNotificationRouteResponse404",
     "GetNotificationRouteResponse500",
     "GetPolicyAuditTrailResponse400",
@@ -2853,6 +3129,12 @@ __all__ = (
     "GoalSuggestion",
     "GoalSuggestionsHasTheShapeOfTheSearchValuesResponse",
     "Group",
+    "GroupedRowChecksSettings",
+    "HostInfo",
+    "HostInfoAttributes",
+    "HostInfoLabels",
+    "HostInfoMetadata",
+    "HostInfoWithResources",
     "HttpRequestDefinesModelForHttpRequest",
     "HttpRequestDefinesModelForHttpRequestAuth",
     "HttpRequestDefinesModelForHttpRequestBody",
@@ -2876,8 +3158,13 @@ __all__ = (
     "InstallAllAssetsResponse",
     "InstallAssetsRequest",
     "InstallAssetsResponse",
+    "InstallationIdResponse",
     "InstallCatalogDashboardRequest",
     "InstallIntegrationResponse",
+    "InstanceResult",
+    "InstanceResultLabels",
+    "InstancesFiltersRequest",
+    "Integration",
     "IntegrationCountBucketCountsUnitsPerDataSourceMapping",
     "IntegrationCountBucketCountsUnitsPerDataSourceMappingByIntegration",
     "IntegrationCountHoldsAnIntegrationNameAndItsCountForSortedOutput",
@@ -2909,6 +3196,7 @@ __all__ = (
     "InvestigatorRunIsTheStartOfARootsInvestigatorPendingUntilAgentServiceAcceptsOrRefusesItStatus",
     "InviteeDetails",
     "InviteRequest",
+    "IsLatestVersionResponse",
     "IssueContextFindingContainsTheStoredQueryPairForOneIssueOccurrence",
     "IssueContextResponseExtendsTheMigrationIssueWithStoredMemberQueryPairs",
     "IssueContextResponseExtendsTheMigrationIssueWithStoredMemberQueryPairsEvidenceType0",
@@ -2922,9 +3210,20 @@ __all__ = (
     "IssuesSearchTimeSeriesRequest",
     "IssueSubjectIdentifiesTheSubjectOnBothSidesOfTheMigration",
     "IssueSuggestionIsACandidateMappingForAMigrationIssue",
+    "JobItem",
     "JoinConditionDefinesHowTablesAreJoinedTogether",
     "JoinDefinesAJoinOperationBetweenTwoPipelines",
+    "JoinTenantRequest",
+    "JoinTenantResponse",
+    "JSONString",
     "JsonUnpackDefinesAJSONUnpackPrefixRegistration",
+    "K8SListClustersRequest",
+    "K8SListClustersResponse",
+    "K8SNodeCondition",
+    "K8SNodeResourceWire",
+    "K8SObject",
+    "K8SObjectCondition",
+    "K8SPodResourceWire",
     "KeepConfig",
     "KeyItem",
     "KeyMapping",
@@ -2934,6 +3233,7 @@ __all__ = (
     "KnownPipelines",
     "LabelSettings",
     "LabelSettingsExtraLabels",
+    "LatencyMetricsRequest",
     "LimitByDefinesPerGroupLimitingForSQLQueriesEGLIMITBY",
     "LinearCommentCreateRequestIsTheRequestBodyForCreatingALinearIssueComment",
     "LinearCommentIsACommentReturnedByTheTypedLinearConnectorAPI",
@@ -2958,29 +3258,42 @@ __all__ = (
     "ListApiKeysResponse500",
     "ListApiKeysResponseItem",
     "ListApisErrorsRequest",
+    "ListApisErrorsRequestV2",
     "ListApisErrorsResponse",
     "ListApisFiltersRequestParams",
+    "ListApisFiltersRequestParamsV2",
     "ListApisLatenciesRequest",
+    "ListApisLatenciesRequestV2",
     "ListApisLatenciesResponse",
+    "ListApisMessagingRequestsRequest",
     "ListApisRequest",
     "ListApisRequestsRequest",
+    "ListApisRequestsRequestV2",
     "ListApisRequestsResponse",
+    "ListApisRequestV2",
     "ListApisResponse",
     "ListApisResponseItem",
+    "ListApisResponseItemV2",
+    "ListApisResponseV2",
     "ListAssetsByTypeResponse",
     "ListConnectedAppsRequest",
     "ListConnectedAppsResponse",
     "ListConnectedAppsResponse400",
     "ListConnectedAppsResponse500",
+    "ListFiltersRequest",
+    "ListFiltersResponse",
     "ListIngestionKeysRequest",
     "ListIngestionKeysResponse400",
     "ListIngestionKeysResponse500",
+    "ListIntegrationsResponse",
     "ListInvestigationEventsResponseIsAPageOrderedByEventTimestamp",
     "ListInvestigationFindingsResponse",
     "ListInvestigationProposalsResponse",
     "ListInvestigationsResponse",
     "ListInvestigationTriggersResponse",
     "ListIssuesResponseIsAnOrderedPageAndTheExactTotalUnderTheFilters",
+    "ListMessagingApisLagRequest",
+    "ListMessagingApisLatenciesRequest",
     "ListMigrationCloudIntegrationsResponse",
     "ListMigrationDataSourcesResponse",
     "ListMigrationIssuesAssetType",
@@ -2994,6 +3307,8 @@ __all__ = (
     "ListMonitorsResponse500",
     "ListNamespacesRequest",
     "ListNamespacesResponse",
+    "ListNodesRequest",
+    "ListNodesResponse",
     "ListNotificationRoutesRequest",
     "ListNotificationRoutesResponse500",
     "ListPoliciesResponse500",
@@ -3003,7 +3318,14 @@ __all__ = (
     "ListProfilingRulesResponse500",
     "ListProfilingRulesResponse503",
     "ListProfilingRulesStatus",
+    "ListPVCsRequest",
+    "ListPVCsResponse",
+    "ListResourceResponseItem",
+    "ListResourcesRequest",
+    "ListResourcesResponse",
     "ListServiceAccountsResponse500",
+    "ListSourcesRequest",
+    "ListSourcesResponse",
     "LogAttributesResponse",
     "LogAttributesResponseAttributes",
     "LogAttributesResponseTags",
@@ -3049,6 +3371,8 @@ __all__ = (
     "MemberView",
     "MemberViewsRequest",
     "MemberWithRoleResponse",
+    "MessagingApiEntity",
+    "MessagingApisResponseItem",
     "MetadataDefinesModelForMetadata",
     "MetadataDefinesModelForMetadataLabels",
     "MetricKeyGapAggregatesMissingLabelKeysForOneMetricAcrossUnits",
@@ -3092,22 +3416,40 @@ __all__ = (
     "ModelWrapsTheSingleQueryAndTheThresholdsListCappedAtOneItem",
     "Monitor",
     "MonitorDetailsResponse",
+    "MonitorInstancesSummary",
+    "MonitorInstanceTimelineRequest",
+    "MonitorInstanceTimelineResponse",
     "MonitorListItem",
     "MonitorListRequest",
     "MonitorListResponse",
+    "MonitorModelWithLegacyFields",
     "MonitorOptions",
     "MonitorRevisionsResponseIsAPageOfRevisionsNewestFirst",
     "MonitorsCatalogItem",
     "MonitorsCatalogItemByPack",
+    "MonitorsLabelsDiscoveryRequest",
+    "MonitorsLabelsDiscoveryResponse",
+    "MonitorsLabelsDiscoveryResult",
+    "MonitorsLabelsKeysRequest",
+    "MonitorsLabelsKeysResponse",
+    "MonitorsLabelsValuesRequest",
+    "MonitorsLabelsValuesResponse",
+    "MonitorsLabelsValuesResult",
     "MonitorSpecIsTheV2MonitorDocumentValueRequiredOutrightPointerOptionalNilMeansTheAuthorOmittedItAndThatIntentIsPRESERVEDInTheStoredDocumentDefaultsAreAppliedOnReadNeverbakedInAtWrite",
     "MonitorSpecIsTheV2MonitorDocumentValueRequiredOutrightPointerOptionalNilMeansTheAuthorOmittedItAndThatIntentIsPRESERVEDInTheStoredDocumentDefaultsAreAppliedOnReadNeverbakedInAtWriteAnnotations",
     "MonitorSpecIsTheV2MonitorDocumentValueRequiredOutrightPointerOptionalNilMeansTheAuthorOmittedItAndThatIntentIsPRESERVEDInTheStoredDocumentDefaultsAreAppliedOnReadNeverbakedInAtWriteLabels",
     "MonitorsSearchRequest",
     "MonitorState",
     "MonitorStateGroups",
+    "MonitorStatusTimelineRequest",
+    "MonitorStatusTimelineResponse",
+    "MonitorSummaryItem",
+    "MonitorSummaryResponse",
     "MonitorThresholds",
+    "MonitorTrigger",
     "MonitorVariable",
     "MonitorVariableCompute",
+    "Mount",
     "MSTeamsData",
     "MSTeamsDataResponse",
     "MysqlActivityResponseIsAMySQLActivityCommandsStateResultIsSetOnceTheStatusIsSucceeded",
@@ -3115,9 +3457,29 @@ __all__ = (
     "MysqlActivitySession",
     "MysqlActivitySessionQueryTextKind",
     "MysqlActivitySnapshot",
+    "NamespaceInfoResponse",
+    "NamespaceInfoResponsePods",
+    "NamespacesInfoRequest",
     "NoDataBreakdownDrillsIntoUnitsThatDidNotComeBackFullyWorking",
     "NoDataNeededBucketCountsUnitsThatNeedNoQueryToRender",
     "NoDataNeededBucketCountsUnitsThatNeedNoQueryToRenderByType",
+    "NodeInfo",
+    "NodeInfoAnnotations",
+    "NodeInfoLabels",
+    "NodeInfoPods",
+    "NodeInfoWithResources",
+    "NodeInfoWithResourcesPods",
+    "NodePodsOverTimeRequestParams",
+    "NodePodsOverTimeResult",
+    "NodeResourcesRequest",
+    "NodesResourceUsageRequest",
+    "NodesUsageAvgRequest",
+    "NodesUsageMonthlyAvgRequest",
+    "NodesUsageMonthlyAvgResponse",
+    "NodesUsageRequest",
+    "NodeUsageAvgResponse",
+    "NodeWorkloadDistributionMetric",
+    "NodeWorkloadDistributionRequestParams",
     "NoNotificationsIsTheSuppressEverythingModeMarker",
     "NotificationRouteListItemResponse",
     "NotificationRouteListResponse",
@@ -3159,6 +3521,14 @@ __all__ = (
     "PipelineConfig",
     "PipelineConfigRevisionIsOneSavedVersionOfAPipelineAnEmptyValueIsADelete",
     "PipelineConfigRevisionsIsAPageOfAPipelinesSavedVersionsNewestFirst",
+    "PodContainerInfo",
+    "PodContainerUsageRequest",
+    "PodInfoResponse",
+    "PodResourceRequest",
+    "PodResponse",
+    "PodsRequest",
+    "PodsResponse",
+    "PodsStatusOverTimeRequestParams",
     "PolicyDefinesAnAccessControlPolicy",
     "PolicyWithEntityCountIncludesThePolicyDetailsAlongWithTheCountOfEntitiesItsAppliedTo",
     "PositiveNoDataBucket",
@@ -3182,6 +3552,10 @@ __all__ = (
     "ProfilingRuleScope",
     "PromqlFunctionRepresentsAFunctionCallInAPromQLQuery",
     "PromqlPipelineRepresentsASegmentOfAPromQLQueryWhichCanBeAMetricWithConditionsAFunctionOrATemplate",
+    "PromQLRequest",
+    "PromQLResponse",
+    "Properties",
+    "PropertiesAdditionalProperty",
     "ProposalAssessmentVerdictIsAProposalsVerdictOnOneAssessmentAsReadsReturnIt",
     "ProposalAssessmentVerdictIsAProposalsVerdictOnOneAssessmentAsReadsReturnItVerdict",
     "ProposalChildDescribesANodeToCreateIfTheProposalIsApproved",
@@ -3194,9 +3568,19 @@ __all__ = (
     "Provider",
     "ProviderStateResponseIsReturnedAfterChangingDeploymentGlobalProviderAvailability",
     "PutWorkloadsConfigRequestSetsAutoInfraOnABatchOfWorkloads",
+    "PVCLatencyRequestParams",
+    "PVCLatencyResponse",
+    "PVCOpsRequestParams",
+    "PVCOpsResponse",
+    "PvcResourceMetric",
+    "PvcsResourceUsageRequest",
+    "PVCThroughputRequestParams",
+    "PVCThroughputResponse",
     "QueriesSummaryHoldsQueryLevelStatisticsForTheUnifiedSummary",
     "QueriesSummaryHoldsQueryLevelStatisticsForTheUnifiedSummaryByDatasource",
     "QueryIsTheWholeExpressionInTheLanguageMonitorSpecTypeImplies",
+    "QueryRangeRequest",
+    "QueryRangeResponse",
     "QueryRequest",
     "QueryRequestQueryType",
     "QuerySourceIsAQueryTheCallerWritesItNeedNotHaveRun",
@@ -3214,10 +3598,15 @@ __all__ = (
     "RelativeTimerangeDefinesATimeRangeRelativeToTheEvaluationTime",
     "RemoveLabelConfig",
     "RemoveMemberRequest",
+    "ReplicaSet",
+    "ReplicaSetsListParams",
+    "ReplicaSetsListResponse",
     "RequestCheckRequestConfigurationOnlyOneFieldShouldBeSetBasedOnTheCheckKind",
     "ResolvedIntegration",
     "ResolveRequestNamesASpan",
     "ResolveResponseIsTheDatabaseIntegrationThatMonitorsASpansServer",
+    "ResourcesRequestsMetric",
+    "ResourcesRequestsRequest",
     "RestoreDashboardResponse400",
     "RestoreDashboardResponse404",
     "RestoreDashboardResponse500",
@@ -3230,6 +3619,7 @@ __all__ = (
     "RootlyData",
     "RootlyDataResponse",
     "RootSpanDetails",
+    "RootSpanDetailsRequest",
     "RootSpanResult",
     "RouteConnectedAppRequest",
     "RouteConnectedAppRequestParams",
@@ -3256,6 +3646,7 @@ __all__ = (
     "SearchRequestExtendsTheMonitorModelWithOptionalAbsoluteTimeBoundsMeasurementType",
     "SearchRequestExtendsTheMonitorModelWithOptionalAbsoluteTimeBoundsNoDataState",
     "SearchResponse",
+    "SearchSettingsAreOneBackendsSearchBehaviorOptions",
     "SearchTracesResponse400",
     "SearchTracesResponse500",
     "SearchV3ResponseWrapper",
@@ -3337,11 +3728,15 @@ __all__ = (
     "SqlPipelineDefinesAPipelineForSearchQueries",
     "SslRequestDefinesModelForSslRequest",
     "StackCountsCountsAggregatedStacksNotSamplesOrRenderedTreeNodes",
+    "StatefulSet",
+    "StatefulSetsListRequest",
+    "StatefulSetsListResponse",
     "StatsRequest",
     "StatsResponse",
     "StorageManagementPolicyRequest",
     "StorageManagementPolicyResponseIsTheAPIFacingPolicyRepresentation",
     "StreamResponseBaseProvidesTheCommonDoneAndErrorFieldsForAllStreamingResponses",
+    "StringMap",
     "SubjectBucket",
     "SubjectHoldsBothDatadogAndGCNamesForExplainability",
     "SubjectIsWhatARootInvestigatesAtMostOneRootPerIssueFiringCycleIsOpenAtATime",
@@ -3349,6 +3744,8 @@ __all__ = (
     "SubjectStepIsOneNodeOnTheCurrentRootToAssignedPath",
     "SuggestionProposesAnAlternativeForAMissingResource",
     "SuggestionReasonIsOneScoringSignalThatContributedToASuggestion",
+    "SummaryFiltersRequestTheEmbeddedFiltersConditionsIsDeprecatedHere",
+    "SummaryQueryRequest",
     "SupportedConvertedBucketCoversUnitsThatConvertedSuccessfully",
     "SupportedNotConvertedBucketCoversSupportedTypesThatFailedConversion",
     "SupportedNotConvertedBucketCoversSupportedTypesThatFailedConversionByError",
@@ -3368,14 +3765,17 @@ __all__ = (
     "TaggedMetricNamesAMetricPlusEveryClassificationThatAppliesToIt",
     "TagsPayloadExistingTagNames",
     "TagsRequestBodyOptionalPrefixAndLimit",
+    "Taint",
     "TcpRequestDefinesModelForTcpRequest",
     "TemplateWidget",
     "TemplateWidgetKind",
     "TenantAISettingsResponse",
     "TenantConnectorSettingsResponse",
     "TenantInfo",
+    "TenantInfoV2",
     "TenantInvestigationsSettingsResponse",
     "TenantResponse",
+    "TenantsResponse",
     "TestConnectedAppRequest",
     "TestConnectedAppRequestData",
     "TestConnectedAppRequestType",
@@ -3405,10 +3805,14 @@ __all__ = (
     "TraceAttributesResponseAttributes",
     "TraceAttributesResponseTags",
     "TraceDetailsItem",
+    "TraceDetailsItemV1",
     "TraceDetailsRequest",
     "TraceDetailsRequestInfo",
+    "TraceDetailsRequestInfoV1",
     "TraceDetailsResponse",
     "TraceDetailsResponseInfo",
+    "TraceDetailsResponseInfoV1",
+    "TraceDetailsResponseV1",
     "TraceGraphEdge",
     "TraceGraphNode",
     "TraceGraphResponse",
@@ -3439,6 +3843,7 @@ __all__ = (
     "UnfurlSlowestSpan",
     "UnfurlTraceRequest",
     "UnfurlTraceSummary",
+    "UnifiedFreeTextSettings",
     "UnifiedSummaryIsTheSingleHierarchicalSummaryIncludedInJSONOutput",
     "UnifiedSummaryIsTheSingleHierarchicalSummaryIncludedInJSONOutputAssetsByFindingType",
     "UnifiedSummaryIsTheSingleHierarchicalSummaryIncludedInJSONOutputAssetsByFindingTypeAdditionalProperty",
@@ -3478,6 +3883,7 @@ __all__ = (
     "UpdateMonitorResponse409",
     "UpdateMonitorResponse422",
     "UpdateMonitorResponse500",
+    "UpdateMonitorV2Request",
     "UpdateNotificationRouteRequest",
     "UpdateNotificationRouteResponse400",
     "UpdateNotificationRouteResponse404",
@@ -3566,6 +3972,8 @@ __all__ = (
     "VariableGroupByDefinesDatadogGroupByDetailsForFormulaMonitorVariables",
     "VariableSearchHoldsTheVariableSearchQueryForFormulaMonitors",
     "View",
+    "ViewResponse",
+    "Warning_",
     "WebhookData",
     "WebhookDataAuthType",
     "WebhookDataHeaders",

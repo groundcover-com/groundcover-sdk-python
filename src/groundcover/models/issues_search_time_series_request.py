@@ -15,7 +15,6 @@ if TYPE_CHECKING:
     from ..models.condition_specifies_a_search_condition_based_on_a_column_and_filters import (
         ConditionSpecifiesASearchConditionBasedOnAColumnAndFilters,
     )
-    from ..models.sql_pipeline_defines_a_pipeline_for_search_queries import SqlPipelineDefinesAPipelineForSearchQueries
 
 
 T = TypeVar("T", bound="IssuesSearchTimeSeriesRequest")
@@ -31,10 +30,6 @@ class IssuesSearchTimeSeriesRequest:
         fill_value (float | Unset): Value used to fill empty time buckets in the response. When omitted, empty buckets
             are filled with null.
         filters (str | Unset): Extra filters to apply on the issues
-        pipeline (SqlPipelineDefinesAPipelineForSearchQueries | Unset): When Join is set, the pipeline acts as a
-            container for the join operation ONLY.
-            When Union is set, the pipeline acts as a container for the union operation ONLY.
-            In these cases, no other fields should be used.
         query (str | Unset): GCQL Query to filter issues
         sources (list[ConditionSpecifiesASearchConditionBasedOnAColumnAndFilters] | Unset): Sources to filter issues
         value_field (str | Unset): ValueField selects the numeric column(s) to project as time series.
@@ -51,7 +46,6 @@ class IssuesSearchTimeSeriesRequest:
     bucket_duration: str | Unset = UNSET
     fill_value: float | Unset = UNSET
     filters: str | Unset = UNSET
-    pipeline: SqlPipelineDefinesAPipelineForSearchQueries | Unset = UNSET
     query: str | Unset = UNSET
     sources: list[ConditionSpecifiesASearchConditionBasedOnAColumnAndFilters] | Unset = UNSET
     value_field: str | Unset = UNSET
@@ -67,10 +61,6 @@ class IssuesSearchTimeSeriesRequest:
         fill_value = self.fill_value
 
         filters = self.filters
-
-        pipeline: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.pipeline, Unset):
-            pipeline = self.pipeline.to_dict()
 
         query = self.query
 
@@ -97,8 +87,6 @@ class IssuesSearchTimeSeriesRequest:
             field_dict["fillValue"] = fill_value
         if filters is not UNSET:
             field_dict["filters"] = filters
-        if pipeline is not UNSET:
-            field_dict["pipeline"] = pipeline
         if query is not UNSET:
             field_dict["query"] = query
         if sources is not UNSET:
@@ -113,9 +101,6 @@ class IssuesSearchTimeSeriesRequest:
         from ..models.condition_specifies_a_search_condition_based_on_a_column_and_filters import (
             ConditionSpecifiesASearchConditionBasedOnAColumnAndFilters,
         )
-        from ..models.sql_pipeline_defines_a_pipeline_for_search_queries import (
-            SqlPipelineDefinesAPipelineForSearchQueries,
-        )
 
         d = dict(src_dict)
         end = parse_datetime(d.pop("end"))
@@ -127,13 +112,6 @@ class IssuesSearchTimeSeriesRequest:
         fill_value = d.pop("fillValue", UNSET)
 
         filters = d.pop("filters", UNSET)
-
-        _pipeline = d.pop("pipeline", UNSET)
-        pipeline: SqlPipelineDefinesAPipelineForSearchQueries | Unset
-        if isinstance(_pipeline, Unset) or _pipeline is None:
-            pipeline = UNSET
-        else:
-            pipeline = SqlPipelineDefinesAPipelineForSearchQueries.from_dict(_pipeline)
 
         query = d.pop("query", UNSET)
 
@@ -154,7 +132,6 @@ class IssuesSearchTimeSeriesRequest:
             bucket_duration=bucket_duration,
             fill_value=fill_value,
             filters=filters,
-            pipeline=pipeline,
             query=query,
             sources=sources,
             value_field=value_field,

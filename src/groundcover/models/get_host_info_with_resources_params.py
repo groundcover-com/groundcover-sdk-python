@@ -1,0 +1,161 @@
+from __future__ import annotations
+
+import datetime
+
+from .._datetime_compat import parse_datetime
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
+
+from attrs import define as _attrs_define
+from attrs import field as _attrs_field
+
+from .._generated_types import UNSET, Unset
+
+if TYPE_CHECKING:
+    from ..models.condition_specifies_a_search_condition_based_on_a_column_and_filters import (
+        ConditionSpecifiesASearchConditionBasedOnAColumnAndFilters,
+    )
+
+
+T = TypeVar("T", bound="GetHostInfoWithResourcesParams")
+
+
+@_attrs_define
+class GetHostInfoWithResourcesParams:
+    """
+    Attributes:
+        conditions (list[ConditionSpecifiesASearchConditionBasedOnAColumnAndFilters] | Unset):
+        end (datetime.datetime | Unset):
+        limit (int | Unset):
+        name_filter (str | Unset):
+        order (str | Unset):
+        sort_by (str | Unset):
+        sources (list[ConditionSpecifiesASearchConditionBasedOnAColumnAndFilters] | Unset):
+    """
+
+    conditions: list[ConditionSpecifiesASearchConditionBasedOnAColumnAndFilters] | Unset = UNSET
+    end: datetime.datetime | Unset = UNSET
+    limit: int | Unset = UNSET
+    name_filter: str | Unset = UNSET
+    order: str | Unset = UNSET
+    sort_by: str | Unset = UNSET
+    sources: list[ConditionSpecifiesASearchConditionBasedOnAColumnAndFilters] | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+    def to_dict(self) -> dict[str, Any]:
+        conditions: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.conditions, Unset):
+            conditions = []
+            for conditions_item_data in self.conditions:
+                conditions_item = conditions_item_data.to_dict()
+                conditions.append(conditions_item)
+
+        end: str | Unset = UNSET
+        if not isinstance(self.end, Unset):
+            end = self.end.isoformat()
+
+        limit = self.limit
+
+        name_filter = self.name_filter
+
+        order = self.order
+
+        sort_by = self.sort_by
+
+        sources: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.sources, Unset):
+            sources = []
+            for sources_item_data in self.sources:
+                sources_item = sources_item_data.to_dict()
+                sources.append(sources_item)
+
+        field_dict: dict[str, Any] = {}
+        field_dict.update(self.additional_properties)
+        field_dict.update({})
+        if conditions is not UNSET:
+            field_dict["conditions"] = conditions
+        if end is not UNSET:
+            field_dict["end"] = end
+        if limit is not UNSET:
+            field_dict["limit"] = limit
+        if name_filter is not UNSET:
+            field_dict["nameFilter"] = name_filter
+        if order is not UNSET:
+            field_dict["order"] = order
+        if sort_by is not UNSET:
+            field_dict["sortBy"] = sort_by
+        if sources is not UNSET:
+            field_dict["sources"] = sources
+
+        return field_dict
+
+    @classmethod
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.condition_specifies_a_search_condition_based_on_a_column_and_filters import (
+            ConditionSpecifiesASearchConditionBasedOnAColumnAndFilters,
+        )
+
+        d = dict(src_dict)
+        _conditions = d.pop("conditions", UNSET)
+        conditions: list[ConditionSpecifiesASearchConditionBasedOnAColumnAndFilters] | Unset = UNSET
+        if _conditions is not UNSET:
+            conditions = []
+            for conditions_item_data in _conditions:
+                conditions_item = ConditionSpecifiesASearchConditionBasedOnAColumnAndFilters.from_dict(
+                    conditions_item_data
+                )
+
+                conditions.append(conditions_item)
+
+        _end = d.pop("end", UNSET)
+        end: datetime.datetime | Unset
+        if isinstance(_end, Unset) or _end is None:
+            end = UNSET
+        else:
+            end = parse_datetime(_end)
+
+        limit = d.pop("limit", UNSET)
+
+        name_filter = d.pop("nameFilter", UNSET)
+
+        order = d.pop("order", UNSET)
+
+        sort_by = d.pop("sortBy", UNSET)
+
+        _sources = d.pop("sources", UNSET)
+        sources: list[ConditionSpecifiesASearchConditionBasedOnAColumnAndFilters] | Unset = UNSET
+        if _sources is not UNSET:
+            sources = []
+            for sources_item_data in _sources:
+                sources_item = ConditionSpecifiesASearchConditionBasedOnAColumnAndFilters.from_dict(sources_item_data)
+
+                sources.append(sources_item)
+
+        get_host_info_with_resources_params = cls(
+            conditions=conditions,
+            end=end,
+            limit=limit,
+            name_filter=name_filter,
+            order=order,
+            sort_by=sort_by,
+            sources=sources,
+        )
+
+        get_host_info_with_resources_params.additional_properties = d
+        return get_host_info_with_resources_params
+
+    @property
+    def additional_keys(self) -> list[str]:
+        return list(self.additional_properties.keys())
+
+    def __getitem__(self, key: str) -> Any:
+        return self.additional_properties[key]
+
+    def __setitem__(self, key: str, value: Any) -> None:
+        self.additional_properties[key] = value
+
+    def __delitem__(self, key: str) -> None:
+        del self.additional_properties[key]
+
+    def __contains__(self, key: str) -> bool:
+        return key in self.additional_properties
