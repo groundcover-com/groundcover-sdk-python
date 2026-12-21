@@ -15,7 +15,10 @@ T = TypeVar("T", bound="IngestionKeyResult")
 class IngestionKeyResult:
     """
     Attributes:
+        cluster (str | Unset): The cluster the key is limited to. Absent when the key works for every cluster.
         created_by (str | Unset):
+        env (None | str | Unset): The env the key is limited to, which may be empty. Absent when the key works for every
+            env.
         id (str | Unset):
         key (str | Unset):
         name (str | Unset):
@@ -24,7 +27,9 @@ class IngestionKeyResult:
         type_ (str | Unset):
     """
 
+    cluster: str | Unset = UNSET
     created_by: str | Unset = UNSET
+    env: None | str | Unset = UNSET
     id: str | Unset = UNSET
     key: str | Unset = UNSET
     name: str | Unset = UNSET
@@ -34,7 +39,15 @@ class IngestionKeyResult:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        cluster = self.cluster
+
         created_by = self.created_by
+
+        env: None | str | Unset
+        if isinstance(self.env, Unset):
+            env = UNSET
+        else:
+            env = self.env
 
         id = self.id
 
@@ -53,8 +66,12 @@ class IngestionKeyResult:
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
+        if cluster is not UNSET:
+            field_dict["cluster"] = cluster
         if created_by is not UNSET:
             field_dict["createdBy"] = created_by
+        if env is not UNSET:
+            field_dict["env"] = env
         if id is not UNSET:
             field_dict["id"] = id
         if key is not UNSET:
@@ -80,7 +97,18 @@ class IngestionKeyResult:
 
                 src_dict = json.loads(src_dict)
         d = dict(src_dict)
+        cluster = d.pop("cluster", UNSET)
+
         created_by = d.pop("createdBy", UNSET)
+
+        def _parse_env(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        env = _parse_env(d.pop("env", UNSET))
 
         id = d.pop("id", UNSET)
 
@@ -95,7 +123,9 @@ class IngestionKeyResult:
         type_ = d.pop("type", UNSET)
 
         ingestion_key_result = cls(
+            cluster=cluster,
             created_by=created_by,
+            env=env,
             id=id,
             key=key,
             name=name,

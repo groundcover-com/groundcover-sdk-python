@@ -4,6 +4,7 @@ from enum import Enum
 
 
 class SearchValuesRequestType(str, Enum):
+    AI_GOALS = "ai_goals"
     APM = "apm"
     AUTONOMOUS_INFRA = "autonomous_infra"
     AWS_CUR = "aws_cur"

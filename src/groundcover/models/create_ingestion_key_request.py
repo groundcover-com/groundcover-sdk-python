@@ -18,12 +18,22 @@ class CreateIngestionKeyRequest:
     Attributes:
         name (str): The desired name for the ingestion key.
         type_ (CreateIngestionKeyRequestType): The type of the ingestion key.
+        cluster (str | Unset): Limits the key to the remote configuration of this cluster, as the sensor reports its
+            name. A client that uses
+            the key for another cluster is refused. Leave it out to allow every cluster. Only for keys with remote
+            configuration.
+        env (None | str | Unset): Limits the key to the remote configuration of this env, as the sensor reports its
+            name. An empty env is the env
+            of a cluster installed without one. A client that uses the key for another env is refused. Leave it out to allow
+            every env, including other envs whose clusters have the same name. Only for keys with remote configuration.
         remote_config (bool | Unset): Indicates whether the key is explicitly for remote configuration or not.
         tags (list[str] | Unset): A list of tags to associate with the key.
     """
 
     name: str
     type_: CreateIngestionKeyRequestType
+    cluster: str | Unset = UNSET
+    env: None | str | Unset = UNSET
     remote_config: bool | Unset = UNSET
     tags: list[str] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -32,6 +42,14 @@ class CreateIngestionKeyRequest:
         name = self.name
 
         type_ = self.type_.value
+
+        cluster = self.cluster
+
+        env: None | str | Unset
+        if isinstance(self.env, Unset):
+            env = UNSET
+        else:
+            env = self.env
 
         remote_config = self.remote_config
 
@@ -47,6 +65,10 @@ class CreateIngestionKeyRequest:
                 "type": type_,
             }
         )
+        if cluster is not UNSET:
+            field_dict["cluster"] = cluster
+        if env is not UNSET:
+            field_dict["env"] = env
         if remote_config is not UNSET:
             field_dict["remoteConfig"] = remote_config
         if tags is not UNSET:
@@ -68,6 +90,17 @@ class CreateIngestionKeyRequest:
 
         type_ = CreateIngestionKeyRequestType(d.pop("type"))
 
+        cluster = d.pop("cluster", UNSET)
+
+        def _parse_env(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        env = _parse_env(d.pop("env", UNSET))
+
         remote_config = d.pop("remoteConfig", UNSET)
 
         tags = cast(list[str], d.pop("tags", UNSET))
@@ -75,6 +108,8 @@ class CreateIngestionKeyRequest:
         create_ingestion_key_request = cls(
             name=name,
             type_=type_,
+            cluster=cluster,
+            env=env,
             remote_config=remote_config,
             tags=tags,
         )
