@@ -33,6 +33,7 @@ class SpanRecord:
         end_time (datetime.datetime | Unset):
         env (str | Unset):
         gc_metadata (SpanRecordGcMetadata | Unset):
+        http_path (str | Unset):
         is_pii (bool | Unset):
         kind (str | Unset):
         namespace (str | Unset):
@@ -41,6 +42,8 @@ class SpanRecord:
         query_parameters (SpanRecordQueryParameters | Unset):
         request_body (str | Unset):
         request_headers (SpanRecordRequestHeaders | Unset):
+        resource (str | Unset):
+        resource_name (str | Unset):
         response_body (str | Unset):
         response_headers (SpanRecordResponseHeaders | Unset):
         server (str | Unset):
@@ -60,6 +63,7 @@ class SpanRecord:
     end_time: datetime.datetime | Unset = UNSET
     env: str | Unset = UNSET
     gc_metadata: SpanRecordGcMetadata | Unset = UNSET
+    http_path: str | Unset = UNSET
     is_pii: bool | Unset = UNSET
     kind: str | Unset = UNSET
     namespace: str | Unset = UNSET
@@ -68,6 +72,8 @@ class SpanRecord:
     query_parameters: SpanRecordQueryParameters | Unset = UNSET
     request_body: str | Unset = UNSET
     request_headers: SpanRecordRequestHeaders | Unset = UNSET
+    resource: str | Unset = UNSET
+    resource_name: str | Unset = UNSET
     response_body: str | Unset = UNSET
     response_headers: SpanRecordResponseHeaders | Unset = UNSET
     server: str | Unset = UNSET
@@ -100,6 +106,8 @@ class SpanRecord:
         if not isinstance(self.gc_metadata, Unset):
             gc_metadata = self.gc_metadata.to_dict()
 
+        http_path = self.http_path
+
         is_pii = self.is_pii
 
         kind = self.kind
@@ -119,6 +127,10 @@ class SpanRecord:
         request_headers: dict[str, Any] | Unset = UNSET
         if not isinstance(self.request_headers, Unset):
             request_headers = self.request_headers.to_dict()
+
+        resource = self.resource
+
+        resource_name = self.resource_name
 
         response_body = self.response_body
 
@@ -163,6 +175,8 @@ class SpanRecord:
             field_dict["env"] = env
         if gc_metadata is not UNSET:
             field_dict["gc_metadata"] = gc_metadata
+        if http_path is not UNSET:
+            field_dict["http_path"] = http_path
         if is_pii is not UNSET:
             field_dict["is_pii"] = is_pii
         if kind is not UNSET:
@@ -179,6 +193,10 @@ class SpanRecord:
             field_dict["request_body"] = request_body
         if request_headers is not UNSET:
             field_dict["request_headers"] = request_headers
+        if resource is not UNSET:
+            field_dict["resource"] = resource
+        if resource_name is not UNSET:
+            field_dict["resource_name"] = resource_name
         if response_body is not UNSET:
             field_dict["response_body"] = response_body
         if response_headers is not UNSET:
@@ -241,6 +259,8 @@ class SpanRecord:
         else:
             gc_metadata = SpanRecordGcMetadata.from_dict(_gc_metadata)
 
+        http_path = d.pop("http_path", UNSET)
+
         is_pii = d.pop("is_pii", UNSET)
 
         kind = d.pop("kind", UNSET)
@@ -266,6 +286,10 @@ class SpanRecord:
             request_headers = UNSET
         else:
             request_headers = SpanRecordRequestHeaders.from_dict(_request_headers)
+
+        resource = d.pop("resource", UNSET)
+
+        resource_name = d.pop("resource_name", UNSET)
 
         response_body = d.pop("response_body", UNSET)
 
@@ -311,6 +335,7 @@ class SpanRecord:
             end_time=end_time,
             env=env,
             gc_metadata=gc_metadata,
+            http_path=http_path,
             is_pii=is_pii,
             kind=kind,
             namespace=namespace,
@@ -319,6 +344,8 @@ class SpanRecord:
             query_parameters=query_parameters,
             request_body=request_body,
             request_headers=request_headers,
+            resource=resource,
+            resource_name=resource_name,
             response_body=response_body,
             response_headers=response_headers,
             server=server,

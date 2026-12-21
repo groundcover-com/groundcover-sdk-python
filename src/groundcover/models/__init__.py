@@ -1710,6 +1710,12 @@ from .provider import Provider
 from .provider_state_response_is_returned_after_changing_deployment_global_provider_availability import (
     ProviderStateResponseIsReturnedAfterChangingDeploymentGlobalProviderAvailability,
 )
+from .put_workloads_config_by_query_request_sets_auto_infra_on_every_workload_a_filter_matches_now import (
+    PutWorkloadsConfigByQueryRequestSetsAutoInfraOnEveryWorkloadAFilterMatchesNow,
+)
+from .put_workloads_config_by_query_response_counts_the_workloads_the_filter_matched_by_what_happened_to_each import (
+    PutWorkloadsConfigByQueryResponseCountsTheWorkloadsTheFilterMatchedByWhatHappenedToEach,
+)
 from .put_workloads_config_request_sets_auto_infra_on_a_batch_of_workloads import (
     PutWorkloadsConfigRequestSetsAutoInfraOnABatchOfWorkloads,
 )
@@ -3567,6 +3573,8 @@ __all__ = (
     "ProposalIsAnImmutableRequestForADecisionOnOneInvestigationNodeType",
     "Provider",
     "ProviderStateResponseIsReturnedAfterChangingDeploymentGlobalProviderAvailability",
+    "PutWorkloadsConfigByQueryRequestSetsAutoInfraOnEveryWorkloadAFilterMatchesNow",
+    "PutWorkloadsConfigByQueryResponseCountsTheWorkloadsTheFilterMatchedByWhatHappenedToEach",
     "PutWorkloadsConfigRequestSetsAutoInfraOnABatchOfWorkloads",
     "PVCLatencyRequestParams",
     "PVCLatencyResponse",
