@@ -35,7 +35,8 @@ class EvalCatalogFieldIsOneFieldOfOneEvalInTheBackendsEvalCatalog:
             integer EvalInteger
             float EvalFloat
             enum EvalEnum
-        configuration_epoch (int | Unset): ConfigurationEpoch changes each time the Eval's configuration changes.
+        configuration_epoch (int | Unset): ConfigurationEpoch changes when the Eval is enabled or disabled. Sampling
+            changes preserve it.
         definition_version (str | Unset): DefinitionVersion is the version of a built-in Eval definition.
         maximum (float | Unset): Maximum bounds an integer or float field.
         minimum (float | Unset): Minimum bounds an integer or float field.

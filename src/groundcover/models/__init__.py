@@ -170,6 +170,12 @@ from .agent_validate_model_request import AgentValidateModelRequest
 from .ai_category import AICategory
 from .ai_category_catalog import AICategoryCatalog
 from .ai_category_command import AICategoryCommand
+from .ai_observability_sampling_controls_new_conversations_in_basis_points_10000100 import (
+    AIObservabilitySamplingControlsNewConversationsInBasisPoints10000100,
+)
+from .ai_observability_sampling_update_requires_a_rate_so_an_empty_object_cannot_silently_disable_sampling import (
+    AIObservabilitySamplingUpdateRequiresARateSoAnEmptyObjectCannotSilentlyDisableSampling,
+)
 from .api_entity import ApiEntity
 from .api_key_policy_ref import ApiKeyPolicyRef
 from .api_key_response import APIKeyResponse
@@ -809,6 +815,9 @@ from .eval_catalog_field_is_one_field_of_one_eval_in_the_backends_eval_catalog_t
 )
 from .eval_catalog_lists_the_eval_fields_of_a_backend_sorted_by_eval_id import (
     EvalCatalogListsTheEvalFieldsOfABackendSortedByEvalID,
+)
+from .eval_sampling_is_the_automatic_eval_rate_in_basis_points_10000100 import (
+    EvalSamplingIsTheAutomaticEvalRateInBasisPoints10000100,
 )
 from .evaluate_assets_request_defines_the_request_body_for_asset_readiness_evaluation import (
     EvaluateAssetsRequestDefinesTheRequestBodyForAssetReadinessEvaluation,
@@ -2515,6 +2524,8 @@ __all__ = (
     "AICategory",
     "AICategoryCatalog",
     "AICategoryCommand",
+    "AIObservabilitySamplingControlsNewConversationsInBasisPoints10000100",
+    "AIObservabilitySamplingUpdateRequiresARateSoAnEmptyObjectCannotSilentlyDisableSampling",
     "ApiEntity",
     "ApiKeyPolicyRef",
     "APIKeyResponse",
@@ -2931,6 +2942,7 @@ __all__ = (
     "EvalCatalogFieldIsOneFieldOfOneEvalInTheBackendsEvalCatalogOrigin",
     "EvalCatalogFieldIsOneFieldOfOneEvalInTheBackendsEvalCatalogType",
     "EvalCatalogListsTheEvalFieldsOfABackendSortedByEvalID",
+    "EvalSamplingIsTheAutomaticEvalRateInBasisPoints10000100",
     "EvaluateAssetsRequestDefinesTheRequestBodyForAssetReadinessEvaluation",
     "EvaluateAssetsResponseIsTheFullResponseOfTheEvaluateAssetsEndpoint",
     "EvaluateAssetsSummaryIsTheResponsesTopLevelRollup",

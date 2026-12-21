@@ -1,12 +1,18 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from .._generated_types import UNSET, Unset
+
+if TYPE_CHECKING:
+    from ..models.ai_observability_sampling_update_requires_a_rate_so_an_empty_object_cannot_silently_disable_sampling import (
+        AIObservabilitySamplingUpdateRequiresARateSoAnEmptyObjectCannotSilentlyDisableSampling,
+    )
+
 
 T = TypeVar(
     "T",
@@ -18,17 +24,26 @@ T = TypeVar(
 class UpdateTenantAISettingsRequestChangesTheBackendsAISettingsAtLeastOneFieldMustBeSetAnOmittedFieldKeepsTheStoredValue:
     """
     Attributes:
+        ai_observability_sampling
+            (AIObservabilitySamplingUpdateRequiresARateSoAnEmptyObjectCannotSilentlyDisableSampling | Unset):
         customer_ai_features_opt_out (bool | None | Unset): Opts the backend out of AI features; omitted keeps the
             stored value.
         semantic_intelligence_enabled (bool | None | Unset): Turns background analysis of AI conversations on or off;
             omitted keeps the stored value.
     """
 
+    ai_observability_sampling: (
+        AIObservabilitySamplingUpdateRequiresARateSoAnEmptyObjectCannotSilentlyDisableSampling | Unset
+    ) = UNSET
     customer_ai_features_opt_out: bool | None | Unset = UNSET
     semantic_intelligence_enabled: bool | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        ai_observability_sampling: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.ai_observability_sampling, Unset):
+            ai_observability_sampling = self.ai_observability_sampling.to_dict()
+
         customer_ai_features_opt_out: bool | None | Unset
         if isinstance(self.customer_ai_features_opt_out, Unset):
             customer_ai_features_opt_out = UNSET
@@ -44,6 +59,8 @@ class UpdateTenantAISettingsRequestChangesTheBackendsAISettingsAtLeastOneFieldMu
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
+        if ai_observability_sampling is not UNSET:
+            field_dict["aiObservabilitySampling"] = ai_observability_sampling
         if customer_ai_features_opt_out is not UNSET:
             field_dict["customerAIFeaturesOptOut"] = customer_ai_features_opt_out
         if semantic_intelligence_enabled is not UNSET:
@@ -53,14 +70,23 @@ class UpdateTenantAISettingsRequestChangesTheBackendsAISettingsAtLeastOneFieldMu
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        if isinstance(src_dict, str):
-            if not src_dict.strip():
-                src_dict = {}
-            else:
-                import json
+        from ..models.ai_observability_sampling_update_requires_a_rate_so_an_empty_object_cannot_silently_disable_sampling import (
+            AIObservabilitySamplingUpdateRequiresARateSoAnEmptyObjectCannotSilentlyDisableSampling,
+        )
 
-                src_dict = json.loads(src_dict)
         d = dict(src_dict)
+        _ai_observability_sampling = d.pop("aiObservabilitySampling", UNSET)
+        ai_observability_sampling: (
+            AIObservabilitySamplingUpdateRequiresARateSoAnEmptyObjectCannotSilentlyDisableSampling | Unset
+        )
+        if isinstance(_ai_observability_sampling, Unset) or _ai_observability_sampling is None:
+            ai_observability_sampling = UNSET
+        else:
+            ai_observability_sampling = (
+                AIObservabilitySamplingUpdateRequiresARateSoAnEmptyObjectCannotSilentlyDisableSampling.from_dict(
+                    _ai_observability_sampling
+                )
+            )
 
         def _parse_customer_ai_features_opt_out(data: object) -> bool | None | Unset:
             if data is None:
@@ -83,6 +109,7 @@ class UpdateTenantAISettingsRequestChangesTheBackendsAISettingsAtLeastOneFieldMu
         )
 
         update_tenant_ai_settings_request_changes_the_backends_ai_settings_at_least_one_field_must_be_set_an_omitted_field_keeps_the_stored_value = cls(
+            ai_observability_sampling=ai_observability_sampling,
             customer_ai_features_opt_out=customer_ai_features_opt_out,
             semantic_intelligence_enabled=semantic_intelligence_enabled,
         )

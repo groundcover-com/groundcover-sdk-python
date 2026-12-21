@@ -1,12 +1,18 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from .._generated_types import UNSET, Unset
+
+if TYPE_CHECKING:
+    from ..models.ai_observability_sampling_controls_new_conversations_in_basis_points_10000100 import (
+        AIObservabilitySamplingControlsNewConversationsInBasisPoints10000100,
+    )
+
 
 T = TypeVar("T", bound="TenantAISettingsResponse")
 
@@ -15,6 +21,7 @@ T = TypeVar("T", bound="TenantAISettingsResponse")
 class TenantAISettingsResponse:
     """
     Attributes:
+        ai_observability_sampling (AIObservabilitySamplingControlsNewConversationsInBasisPoints10000100 | Unset):
         allow_ai_features (bool | Unset):
         backend_name (str | Unset):
         customer_ai_features_opt_out (bool | Unset):
@@ -24,6 +31,7 @@ class TenantAISettingsResponse:
             semantic-intelligence feature; backend/list reports effectiveSemanticIntelligenceEnabled.
     """
 
+    ai_observability_sampling: AIObservabilitySamplingControlsNewConversationsInBasisPoints10000100 | Unset = UNSET
     allow_ai_features: bool | Unset = UNSET
     backend_name: str | Unset = UNSET
     customer_ai_features_opt_out: bool | Unset = UNSET
@@ -32,6 +40,10 @@ class TenantAISettingsResponse:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        ai_observability_sampling: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.ai_observability_sampling, Unset):
+            ai_observability_sampling = self.ai_observability_sampling.to_dict()
+
         allow_ai_features = self.allow_ai_features
 
         backend_name = self.backend_name
@@ -45,6 +57,8 @@ class TenantAISettingsResponse:
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
+        if ai_observability_sampling is not UNSET:
+            field_dict["aiObservabilitySampling"] = ai_observability_sampling
         if allow_ai_features is not UNSET:
             field_dict["allowAIFeatures"] = allow_ai_features
         if backend_name is not UNSET:
@@ -60,14 +74,20 @@ class TenantAISettingsResponse:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        if isinstance(src_dict, str):
-            if not src_dict.strip():
-                src_dict = {}
-            else:
-                import json
+        from ..models.ai_observability_sampling_controls_new_conversations_in_basis_points_10000100 import (
+            AIObservabilitySamplingControlsNewConversationsInBasisPoints10000100,
+        )
 
-                src_dict = json.loads(src_dict)
         d = dict(src_dict)
+        _ai_observability_sampling = d.pop("aiObservabilitySampling", UNSET)
+        ai_observability_sampling: AIObservabilitySamplingControlsNewConversationsInBasisPoints10000100 | Unset
+        if isinstance(_ai_observability_sampling, Unset) or _ai_observability_sampling is None:
+            ai_observability_sampling = UNSET
+        else:
+            ai_observability_sampling = AIObservabilitySamplingControlsNewConversationsInBasisPoints10000100.from_dict(
+                _ai_observability_sampling
+            )
+
         allow_ai_features = d.pop("allowAIFeatures", UNSET)
 
         backend_name = d.pop("backendName", UNSET)
@@ -79,6 +99,7 @@ class TenantAISettingsResponse:
         semantic_intelligence_enabled = d.pop("semanticIntelligenceEnabled", UNSET)
 
         tenant_ai_settings_response = cls(
+            ai_observability_sampling=ai_observability_sampling,
             allow_ai_features=allow_ai_features,
             backend_name=backend_name,
             customer_ai_features_opt_out=customer_ai_features_opt_out,
