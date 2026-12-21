@@ -52,6 +52,10 @@ from .agent_create_skill_response_502 import AgentCreateSkillResponse502
 from .agent_create_skill_response_503 import AgentCreateSkillResponse503
 from .agent_custom_instructions import AgentCustomInstructions
 from .agent_custom_instructions_request import AgentCustomInstructionsRequest
+from .agent_decision_model_provider_config import AgentDecisionModelProviderConfig
+from .agent_decision_model_provider_config_provider import AgentDecisionModelProviderConfigProvider
+from .agent_decision_model_provider_config_request import AgentDecisionModelProviderConfigRequest
+from .agent_decision_model_provider_config_request_provider import AgentDecisionModelProviderConfigRequestProvider
 from .agent_delete_org_skill_response_200 import AgentDeleteOrgSkillResponse200
 from .agent_delete_org_skill_response_400 import AgentDeleteOrgSkillResponse400
 from .agent_delete_org_skill_response_401 import AgentDeleteOrgSkillResponse401
@@ -1064,6 +1068,16 @@ from .get_traces_pipeline_config_response_204 import GetTracesPipelineConfigResp
 from .get_values_response_400 import GetValuesResponse400
 from .get_values_response_500 import GetValuesResponse500
 from .goal_agent_is_one_participant_attributed_to_the_goal import GoalAgentIsOneParticipantAttributedToTheGoal
+from .goal_assigned_activity_is_one_activity_segment_that_belongs_to_the_goal import (
+    GoalAssignedActivityIsOneActivitySegmentThatBelongsToTheGoal,
+)
+from .goal_assigned_turn_is_one_message_of_the_conversation_that_belongs_to_the_goal import (
+    GoalAssignedTurnIsOneMessageOfTheConversationThatBelongsToTheGoal,
+)
+from .goal_assignment_page import GoalAssignmentPage
+from .goal_assignments_is_a_goals_assignment_pages_in_page_order import (
+    GoalAssignmentsIsAGoalsAssignmentPagesInPageOrder,
+)
 from .goal_drilldown import GoalDrilldown
 from .goal_eval_result import GoalEvalResult
 from .goal_eval_result_state import GoalEvalResultState
@@ -1078,6 +1092,9 @@ from .goal_list_page_is_one_page_and_the_cursor_for_the_page_after_it import (
 from .goal_row_is_one_published_goal_on_the_list import GoalRowIsOnePublishedGoalOnTheList
 from .goal_row_is_one_published_goal_on_the_list_evals import GoalRowIsOnePublishedGoalOnTheListEvals
 from .goal_row_is_one_published_goal_on_the_list_goal_state import GoalRowIsOnePublishedGoalOnTheListGoalState
+from .goal_source_ref_is_one_recorded_position_that_supports_an_assigned_item import (
+    GoalSourceRefIsOneRecordedPositionThatSupportsAnAssignedItem,
+)
 from .goal_span_is_the_first_span_the_goal_was_found_in import GoalSpanIsTheFirstSpanTheGoalWasFoundIn
 from .goal_suggestion import GoalSuggestion
 from .goal_suggestions_has_the_shape_of_the_search_values_response import (
@@ -2428,6 +2445,10 @@ __all__ = (
     "AgentCreateSkillResponse503",
     "AgentCustomInstructions",
     "AgentCustomInstructionsRequest",
+    "AgentDecisionModelProviderConfig",
+    "AgentDecisionModelProviderConfigProvider",
+    "AgentDecisionModelProviderConfigRequest",
+    "AgentDecisionModelProviderConfigRequestProvider",
     "AgentDeleteOrgSkillResponse200",
     "AgentDeleteOrgSkillResponse400",
     "AgentDeleteOrgSkillResponse401",
@@ -3126,6 +3147,10 @@ __all__ = (
     "GetValuesResponse400",
     "GetValuesResponse500",
     "GoalAgentIsOneParticipantAttributedToTheGoal",
+    "GoalAssignedActivityIsOneActivitySegmentThatBelongsToTheGoal",
+    "GoalAssignedTurnIsOneMessageOfTheConversationThatBelongsToTheGoal",
+    "GoalAssignmentPage",
+    "GoalAssignmentsIsAGoalsAssignmentPagesInPageOrder",
     "GoalDrilldown",
     "GoalEvalResult",
     "GoalEvalResultState",
@@ -3141,6 +3166,7 @@ __all__ = (
     "GoalsErrorBodyIsTheGinInternalErrorResponseTheGoalsRoutesWriteWithTypeNarrowedToGoalErrorTypeCode",
     "GoalsErrorBodyIsTheGinInternalErrorResponseTheGoalsRoutesWriteWithTypeNarrowedToGoalErrorTypeType",
     "GoalsFiltersRequest",
+    "GoalSourceRefIsOneRecordedPositionThatSupportsAnAssignedItem",
     "GoalSpanIsTheFirstSpanTheGoalWasFoundIn",
     "GoalsSearchRequestIsOnePageOfTheGoalsTab",
     "GoalsSearchRequestIsOnePageOfTheGoalsTabSort",
