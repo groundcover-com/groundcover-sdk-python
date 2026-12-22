@@ -9,6 +9,9 @@ from attrs import field as _attrs_field
 from .._generated_types import UNSET, Unset
 
 if TYPE_CHECKING:
+    from ..models.ai_observability_model_update_requires_both_i_ds_send_two_empty_strings_to_restore_automatic_selection import (
+        AIObservabilityModelUpdateRequiresBothIDsSendTwoEmptyStringsToRestoreAutomaticSelection,
+    )
     from ..models.ai_observability_sampling_update_requires_a_rate_so_an_empty_object_cannot_silently_disable_sampling import (
         AIObservabilitySamplingUpdateRequiresARateSoAnEmptyObjectCannotSilentlyDisableSampling,
     )
@@ -24,6 +27,8 @@ T = TypeVar(
 class UpdateTenantAISettingsRequestChangesTheBackendsAISettingsAtLeastOneFieldMustBeSetAnOmittedFieldKeepsTheStoredValue:
     """
     Attributes:
+        ai_observability_model (AIObservabilityModelUpdateRequiresBothIDsSendTwoEmptyStringsToRestoreAutomaticSelection
+            | Unset):
         ai_observability_sampling
             (AIObservabilitySamplingUpdateRequiresARateSoAnEmptyObjectCannotSilentlyDisableSampling | Unset):
         customer_ai_features_opt_out (bool | None | Unset): Opts the backend out of AI features; omitted keeps the
@@ -32,6 +37,9 @@ class UpdateTenantAISettingsRequestChangesTheBackendsAISettingsAtLeastOneFieldMu
             omitted keeps the stored value.
     """
 
+    ai_observability_model: (
+        AIObservabilityModelUpdateRequiresBothIDsSendTwoEmptyStringsToRestoreAutomaticSelection | Unset
+    ) = UNSET
     ai_observability_sampling: (
         AIObservabilitySamplingUpdateRequiresARateSoAnEmptyObjectCannotSilentlyDisableSampling | Unset
     ) = UNSET
@@ -40,6 +48,10 @@ class UpdateTenantAISettingsRequestChangesTheBackendsAISettingsAtLeastOneFieldMu
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        ai_observability_model: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.ai_observability_model, Unset):
+            ai_observability_model = self.ai_observability_model.to_dict()
+
         ai_observability_sampling: dict[str, Any] | Unset = UNSET
         if not isinstance(self.ai_observability_sampling, Unset):
             ai_observability_sampling = self.ai_observability_sampling.to_dict()
@@ -59,6 +71,8 @@ class UpdateTenantAISettingsRequestChangesTheBackendsAISettingsAtLeastOneFieldMu
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
+        if ai_observability_model is not UNSET:
+            field_dict["aiObservabilityModel"] = ai_observability_model
         if ai_observability_sampling is not UNSET:
             field_dict["aiObservabilitySampling"] = ai_observability_sampling
         if customer_ai_features_opt_out is not UNSET:
@@ -70,11 +84,27 @@ class UpdateTenantAISettingsRequestChangesTheBackendsAISettingsAtLeastOneFieldMu
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.ai_observability_model_update_requires_both_i_ds_send_two_empty_strings_to_restore_automatic_selection import (
+            AIObservabilityModelUpdateRequiresBothIDsSendTwoEmptyStringsToRestoreAutomaticSelection,
+        )
         from ..models.ai_observability_sampling_update_requires_a_rate_so_an_empty_object_cannot_silently_disable_sampling import (
             AIObservabilitySamplingUpdateRequiresARateSoAnEmptyObjectCannotSilentlyDisableSampling,
         )
 
         d = dict(src_dict)
+        _ai_observability_model = d.pop("aiObservabilityModel", UNSET)
+        ai_observability_model: (
+            AIObservabilityModelUpdateRequiresBothIDsSendTwoEmptyStringsToRestoreAutomaticSelection | Unset
+        )
+        if isinstance(_ai_observability_model, Unset) or _ai_observability_model is None:
+            ai_observability_model = UNSET
+        else:
+            ai_observability_model = (
+                AIObservabilityModelUpdateRequiresBothIDsSendTwoEmptyStringsToRestoreAutomaticSelection.from_dict(
+                    _ai_observability_model
+                )
+            )
+
         _ai_observability_sampling = d.pop("aiObservabilitySampling", UNSET)
         ai_observability_sampling: (
             AIObservabilitySamplingUpdateRequiresARateSoAnEmptyObjectCannotSilentlyDisableSampling | Unset
@@ -109,6 +139,7 @@ class UpdateTenantAISettingsRequestChangesTheBackendsAISettingsAtLeastOneFieldMu
         )
 
         update_tenant_ai_settings_request_changes_the_backends_ai_settings_at_least_one_field_must_be_set_an_omitted_field_keeps_the_stored_value = cls(
+            ai_observability_model=ai_observability_model,
             ai_observability_sampling=ai_observability_sampling,
             customer_ai_features_opt_out=customer_ai_features_opt_out,
             semantic_intelligence_enabled=semantic_intelligence_enabled,

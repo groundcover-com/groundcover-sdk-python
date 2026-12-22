@@ -21,6 +21,8 @@ class AgentLLMProviderConfig:
     endpoints. It never exposes the secret ref or the key.
 
         Attributes:
+            background_model_id (str | Unset): Enabled small model on the primary connection for automatic background
+                inference.
             base_url (str | Unset): Provider-compatible endpoint base URL, if configured.
             default_provider (None | str | Unset): Static provider configured by LLM_PROVIDER. Null when dummy_provider
                 marks
@@ -37,6 +39,7 @@ class AgentLLMProviderConfig:
             version (int | Unset): Monotonic version, bumped on every write.
     """
 
+    background_model_id: str | Unset = UNSET
     base_url: str | Unset = UNSET
     default_provider: None | str | Unset = UNSET
     is_secret_ref_set: bool | Unset = UNSET
@@ -50,6 +53,8 @@ class AgentLLMProviderConfig:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        background_model_id = self.background_model_id
+
         base_url = self.base_url
 
         default_provider: None | str | Unset
@@ -82,6 +87,8 @@ class AgentLLMProviderConfig:
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
+        if background_model_id is not UNSET:
+            field_dict["backgroundModelId"] = background_model_id
         if base_url is not UNSET:
             field_dict["baseUrl"] = base_url
         if default_provider is not UNSET:
@@ -110,6 +117,8 @@ class AgentLLMProviderConfig:
         from ..models.agent_llm_provider_entry import AgentLLMProviderEntry
 
         d = dict(src_dict)
+        background_model_id = d.pop("backgroundModelId", UNSET)
+
         base_url = d.pop("baseUrl", UNSET)
 
         def _parse_default_provider(data: object) -> None | str | Unset:
@@ -145,6 +154,7 @@ class AgentLLMProviderConfig:
         version = d.pop("version", UNSET)
 
         agent_llm_provider_config = cls(
+            background_model_id=background_model_id,
             base_url=base_url,
             default_provider=default_provider,
             is_secret_ref_set=is_secret_ref_set,

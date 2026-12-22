@@ -9,6 +9,9 @@ from attrs import field as _attrs_field
 from .._generated_types import UNSET, Unset
 
 if TYPE_CHECKING:
+    from ..models.ai_observability_model_selects_a_provider_and_model_for_background_inference_two_empty_i_ds_enable_automatic_selection import (
+        AIObservabilityModelSelectsAProviderAndModelForBackgroundInferenceTwoEmptyIDsEnableAutomaticSelection,
+    )
     from ..models.ai_observability_sampling_controls_new_conversations_in_basis_points_10000100 import (
         AIObservabilitySamplingControlsNewConversationsInBasisPoints10000100,
     )
@@ -21,6 +24,8 @@ T = TypeVar("T", bound="TenantAISettingsResponse")
 class TenantAISettingsResponse:
     """
     Attributes:
+        ai_observability_model
+            (AIObservabilityModelSelectsAProviderAndModelForBackgroundInferenceTwoEmptyIDsEnableAutomaticSelection | Unset):
         ai_observability_sampling (AIObservabilitySamplingControlsNewConversationsInBasisPoints10000100 | Unset):
         allow_ai_features (bool | Unset):
         backend_name (str | Unset):
@@ -31,6 +36,9 @@ class TenantAISettingsResponse:
             semantic-intelligence feature; backend/list reports effectiveSemanticIntelligenceEnabled.
     """
 
+    ai_observability_model: (
+        AIObservabilityModelSelectsAProviderAndModelForBackgroundInferenceTwoEmptyIDsEnableAutomaticSelection | Unset
+    ) = UNSET
     ai_observability_sampling: AIObservabilitySamplingControlsNewConversationsInBasisPoints10000100 | Unset = UNSET
     allow_ai_features: bool | Unset = UNSET
     backend_name: str | Unset = UNSET
@@ -40,6 +48,10 @@ class TenantAISettingsResponse:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        ai_observability_model: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.ai_observability_model, Unset):
+            ai_observability_model = self.ai_observability_model.to_dict()
+
         ai_observability_sampling: dict[str, Any] | Unset = UNSET
         if not isinstance(self.ai_observability_sampling, Unset):
             ai_observability_sampling = self.ai_observability_sampling.to_dict()
@@ -57,6 +69,8 @@ class TenantAISettingsResponse:
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
+        if ai_observability_model is not UNSET:
+            field_dict["aiObservabilityModel"] = ai_observability_model
         if ai_observability_sampling is not UNSET:
             field_dict["aiObservabilitySampling"] = ai_observability_sampling
         if allow_ai_features is not UNSET:
@@ -74,11 +88,26 @@ class TenantAISettingsResponse:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.ai_observability_model_selects_a_provider_and_model_for_background_inference_two_empty_i_ds_enable_automatic_selection import (
+            AIObservabilityModelSelectsAProviderAndModelForBackgroundInferenceTwoEmptyIDsEnableAutomaticSelection,
+        )
         from ..models.ai_observability_sampling_controls_new_conversations_in_basis_points_10000100 import (
             AIObservabilitySamplingControlsNewConversationsInBasisPoints10000100,
         )
 
         d = dict(src_dict)
+        _ai_observability_model = d.pop("aiObservabilityModel", UNSET)
+        ai_observability_model: (
+            AIObservabilityModelSelectsAProviderAndModelForBackgroundInferenceTwoEmptyIDsEnableAutomaticSelection
+            | Unset
+        )
+        if isinstance(_ai_observability_model, Unset) or _ai_observability_model is None:
+            ai_observability_model = UNSET
+        else:
+            ai_observability_model = AIObservabilityModelSelectsAProviderAndModelForBackgroundInferenceTwoEmptyIDsEnableAutomaticSelection.from_dict(
+                _ai_observability_model
+            )
+
         _ai_observability_sampling = d.pop("aiObservabilitySampling", UNSET)
         ai_observability_sampling: AIObservabilitySamplingControlsNewConversationsInBasisPoints10000100 | Unset
         if isinstance(_ai_observability_sampling, Unset) or _ai_observability_sampling is None:
@@ -99,6 +128,7 @@ class TenantAISettingsResponse:
         semantic_intelligence_enabled = d.pop("semanticIntelligenceEnabled", UNSET)
 
         tenant_ai_settings_response = cls(
+            ai_observability_model=ai_observability_model,
             ai_observability_sampling=ai_observability_sampling,
             allow_ai_features=allow_ai_features,
             backend_name=backend_name,

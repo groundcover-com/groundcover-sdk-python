@@ -174,6 +174,12 @@ from .agent_validate_model_request import AgentValidateModelRequest
 from .ai_category import AICategory
 from .ai_category_catalog import AICategoryCatalog
 from .ai_category_command import AICategoryCommand
+from .ai_observability_model_selects_a_provider_and_model_for_background_inference_two_empty_i_ds_enable_automatic_selection import (
+    AIObservabilityModelSelectsAProviderAndModelForBackgroundInferenceTwoEmptyIDsEnableAutomaticSelection,
+)
+from .ai_observability_model_update_requires_both_i_ds_send_two_empty_strings_to_restore_automatic_selection import (
+    AIObservabilityModelUpdateRequiresBothIDsSendTwoEmptyStringsToRestoreAutomaticSelection,
+)
 from .ai_observability_sampling_controls_new_conversations_in_basis_points_10000100 import (
     AIObservabilitySamplingControlsNewConversationsInBasisPoints10000100,
 )
@@ -2545,6 +2551,8 @@ __all__ = (
     "AICategory",
     "AICategoryCatalog",
     "AICategoryCommand",
+    "AIObservabilityModelSelectsAProviderAndModelForBackgroundInferenceTwoEmptyIDsEnableAutomaticSelection",
+    "AIObservabilityModelUpdateRequiresBothIDsSendTwoEmptyStringsToRestoreAutomaticSelection",
     "AIObservabilitySamplingControlsNewConversationsInBasisPoints10000100",
     "AIObservabilitySamplingUpdateRequiresARateSoAnEmptyObjectCannotSilentlyDisableSampling",
     "ApiEntity",
