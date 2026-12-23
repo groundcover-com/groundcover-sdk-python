@@ -1,6 +1,6 @@
 """Synchronous groundcover SDK client.
 
-Wraps the generated AuthenticatedClient so that our Client can be passed
+Wraps the generated client so that our Client can be passed
 directly to generated API functions (duck-typing) while also providing
 convenience helpers for endpoints that use non-JSON content types.
 """
@@ -12,7 +12,7 @@ from typing import Any, Dict, Optional, Union
 import httpx
 import yaml
 
-from groundcover._generated_client import AuthenticatedClient
+from groundcover._generated_client import Client as GeneratedClient
 from groundcover.config import ClientConfig
 from groundcover.exceptions import error_response_hook
 from groundcover.transport import GroundcoverTransport
@@ -40,9 +40,9 @@ class Client:
         self._config.validate()
 
         self._transport = GroundcoverTransport(self._config)
-        self._auth_client = AuthenticatedClient(
+        # Only the transport may attach credentials, after checking the destination.
+        self._auth_client = GeneratedClient(
             base_url=self._config.effective_base_url,
-            token=self._config.api_key or "",
             httpx_args={
                 "transport": self._transport,
                 "event_hooks": {"response": [error_response_hook]},
@@ -107,9 +107,11 @@ class Client:
         if traceparent is not None:
             extensions["traceparent"] = traceparent
 
-        return self.get_httpx_client().request(
+        client = self.get_httpx_client()
+        # HTTPX would otherwise drop the host from //host/path before the origin check.
+        return client.request(
             method,
-            path,
+            client.base_url.join(path) if str(path).startswith("//") else path,
             json=json,
             content=content,
             params=params,

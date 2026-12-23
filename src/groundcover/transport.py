@@ -32,6 +32,11 @@ _GET_MONITOR_PATH_RE = re.compile(r"^/api/monitors/[^/]+/?$")
 _MONITOR_NON_ID_SEGMENTS = {"silences", "list", "recurring-silences"}
 
 
+def _validate_origin(url: httpx.URL, base_url: httpx.URL) -> None:
+    if not base_url.host or (url.scheme, url.netloc) != (base_url.scheme, base_url.netloc):
+        raise ValueError("Refusing cross-origin request")
+
+
 def _is_monitor_get_path(path: str) -> bool:
     """Check if path is a single-monitor GET (not list/silences)."""
     if not _GET_MONITOR_PATH_RE.match(path):
@@ -73,6 +78,7 @@ class GroundcoverTransport(httpx.BaseTransport):
 
     def __init__(self, config: ClientConfig) -> None:
         self._config = config
+        self._base_url = httpx.URL(config.effective_base_url)
         self._inner = config.http_transport or httpx.HTTPTransport()
 
     def handle_request(self, request: httpx.Request) -> httpx.Response:
@@ -87,6 +93,7 @@ class GroundcoverTransport(httpx.BaseTransport):
         self._inner.close()
 
     def _inject_headers(self, request: httpx.Request) -> None:
+        _validate_origin(request.url, self._base_url)
         request.headers[HEADER_AUTHORIZATION] = f"Bearer {self._config.api_key}"
         request.headers[HEADER_BACKEND_ID] = self._config.backend_id or ""
         request.headers[HEADER_USER_AGENT] = USER_AGENT
@@ -134,6 +141,7 @@ class AsyncGroundcoverTransport(httpx.AsyncBaseTransport):
 
     def __init__(self, config: ClientConfig) -> None:
         self._config = config
+        self._base_url = httpx.URL(config.effective_base_url)
         self._inner = config.async_http_transport or httpx.AsyncHTTPTransport()
 
     async def handle_async_request(self, request: httpx.Request) -> httpx.Response:
@@ -148,6 +156,7 @@ class AsyncGroundcoverTransport(httpx.AsyncBaseTransport):
         await self._inner.aclose()
 
     def _inject_headers(self, request: httpx.Request) -> None:
+        _validate_origin(request.url, self._base_url)
         request.headers[HEADER_AUTHORIZATION] = f"Bearer {self._config.api_key}"
         request.headers[HEADER_BACKEND_ID] = self._config.backend_id or ""
         request.headers[HEADER_USER_AGENT] = USER_AGENT

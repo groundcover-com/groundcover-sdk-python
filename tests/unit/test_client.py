@@ -48,6 +48,36 @@ class TestClientInit:
         client.close()
 
 
+class TestRequestDestination:
+    config = dict(api_key="key", backend_id="id", base_url="api.example/api")
+    origins = ["https://other.example", "http://api.example", "https://api.example:8443", "//other.example/data"]
+
+    @pytest.fixture
+    def transport(self) -> httpx.MockTransport:
+        return httpx.MockTransport(lambda request: pytest.fail("unexpected outbound request"))
+
+    @pytest.mark.parametrize("url", ["https://api.example/data", "//api.example/data"])
+    def test_allows_same_origin_urls(self, url: str) -> None:
+        transport = httpx.MockTransport(lambda request: httpx.Response(200))
+        with Client(**self.config, http_transport=transport) as client:
+            request = client.get(url).request
+            assert request.url == "https://api.example/data"
+            assert request.headers["Authorization"] == "Bearer key"
+            assert request.headers["X-Backend-Id"] == "id"
+
+    @pytest.mark.parametrize("url", origins)
+    def test_transport_rejects_cross_origin(self, url: str, transport: httpx.MockTransport) -> None:
+        with Client(**self.config, http_transport=transport) as client:
+            with pytest.raises(ValueError, match="origin"):
+                client.get(url)
+
+    @pytest.mark.parametrize("url", origins)
+    async def test_async_transport_rejects_cross_origin(self, url: str, transport: httpx.MockTransport) -> None:
+        async with AsyncClient(**self.config, async_http_transport=transport) as client:
+            with pytest.raises(ValueError, match="origin"):
+                await client.get(url)
+
+
 class TestClientErrorHandling:
     """Test that HTTP error responses raise the correct exceptions."""
 
@@ -120,6 +150,7 @@ class TestDuckTyping:
         client = Client(api_key="test-key", backend_id="test-backend")
         httpx_client = client.get_httpx_client()
         assert isinstance(httpx_client, httpx.Client)
+        assert "Authorization" not in httpx_client.headers
         client.close()
 
     def test_raise_on_unexpected_status_property(self) -> None:
@@ -133,6 +164,7 @@ class TestDuckTyping:
         client = AsyncClient(api_key="test-key", backend_id="test-backend")
         httpx_client = client.get_async_httpx_client()
         assert isinstance(httpx_client, httpx.AsyncClient)
+        assert "Authorization" not in httpx_client.headers
         asyncio.run(client.aclose())
 
     def test_async_raise_on_unexpected_status_property(self) -> None:
@@ -147,6 +179,8 @@ class TestDuckTyping:
 
         class MockTransport(httpx.BaseTransport):
             def handle_request(self, request: httpx.Request) -> httpx.Response:
+                assert request.headers["Authorization"] == "Bearer test-key"
+                assert request.headers["X-Backend-Id"] == "test-backend"
                 return httpx.Response(200, json={"status": "success", "data": None})
 
         client = Client(

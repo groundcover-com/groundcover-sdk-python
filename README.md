@@ -59,6 +59,9 @@ result = search_logs.sync_detailed(
 
 Raw HTTP methods (`client.get()`, `client.post()`, etc.) remain available for
 advanced use cases or endpoints not yet available as typed functions.
+Pass a path such as `/api/dashboards` or a URL with the same scheme, host and
+port as the configured API server. If your server redirects HTTP to HTTPS,
+set `GC_BASE_URL` to the HTTPS URL directly.
 
 ## Configuration
 
