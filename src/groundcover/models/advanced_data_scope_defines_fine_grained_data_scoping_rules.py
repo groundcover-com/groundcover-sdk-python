@@ -19,23 +19,37 @@ T = TypeVar("T", bound="AdvancedDataScopeDefinesFineGrainedDataScopingRules")
 class AdvancedDataScopeDefinesFineGrainedDataScopingRules:
     """
     Attributes:
+        cloud_cost (Group | Unset):
+        dbm (Group | Unset):
         events (Group | Unset):
         logs (Group | Unset):
         metrics (Group | Unset):
+        monitors (Group | Unset):
         rum (Group | Unset):
         traces (Group | Unset):
         workloads (Group | Unset):
     """
 
+    cloud_cost: Group | Unset = UNSET
+    dbm: Group | Unset = UNSET
     events: Group | Unset = UNSET
     logs: Group | Unset = UNSET
     metrics: Group | Unset = UNSET
+    monitors: Group | Unset = UNSET
     rum: Group | Unset = UNSET
     traces: Group | Unset = UNSET
     workloads: Group | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        cloud_cost: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.cloud_cost, Unset):
+            cloud_cost = self.cloud_cost.to_dict()
+
+        dbm: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.dbm, Unset):
+            dbm = self.dbm.to_dict()
+
         events: dict[str, Any] | Unset = UNSET
         if not isinstance(self.events, Unset):
             events = self.events.to_dict()
@@ -47,6 +61,10 @@ class AdvancedDataScopeDefinesFineGrainedDataScopingRules:
         metrics: dict[str, Any] | Unset = UNSET
         if not isinstance(self.metrics, Unset):
             metrics = self.metrics.to_dict()
+
+        monitors: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.monitors, Unset):
+            monitors = self.monitors.to_dict()
 
         rum: dict[str, Any] | Unset = UNSET
         if not isinstance(self.rum, Unset):
@@ -63,12 +81,18 @@ class AdvancedDataScopeDefinesFineGrainedDataScopingRules:
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
+        if cloud_cost is not UNSET:
+            field_dict["cloudCost"] = cloud_cost
+        if dbm is not UNSET:
+            field_dict["dbm"] = dbm
         if events is not UNSET:
             field_dict["events"] = events
         if logs is not UNSET:
             field_dict["logs"] = logs
         if metrics is not UNSET:
             field_dict["metrics"] = metrics
+        if monitors is not UNSET:
+            field_dict["monitors"] = monitors
         if rum is not UNSET:
             field_dict["rum"] = rum
         if traces is not UNSET:
@@ -83,6 +107,20 @@ class AdvancedDataScopeDefinesFineGrainedDataScopingRules:
         from ..models.group import Group
 
         d = dict(src_dict)
+        _cloud_cost = d.pop("cloudCost", UNSET)
+        cloud_cost: Group | Unset
+        if isinstance(_cloud_cost, Unset) or _cloud_cost is None:
+            cloud_cost = UNSET
+        else:
+            cloud_cost = Group.from_dict(_cloud_cost)
+
+        _dbm = d.pop("dbm", UNSET)
+        dbm: Group | Unset
+        if isinstance(_dbm, Unset) or _dbm is None:
+            dbm = UNSET
+        else:
+            dbm = Group.from_dict(_dbm)
+
         _events = d.pop("events", UNSET)
         events: Group | Unset
         if isinstance(_events, Unset) or _events is None:
@@ -103,6 +141,13 @@ class AdvancedDataScopeDefinesFineGrainedDataScopingRules:
             metrics = UNSET
         else:
             metrics = Group.from_dict(_metrics)
+
+        _monitors = d.pop("monitors", UNSET)
+        monitors: Group | Unset
+        if isinstance(_monitors, Unset) or _monitors is None:
+            monitors = UNSET
+        else:
+            monitors = Group.from_dict(_monitors)
 
         _rum = d.pop("rum", UNSET)
         rum: Group | Unset
@@ -126,9 +171,12 @@ class AdvancedDataScopeDefinesFineGrainedDataScopingRules:
             workloads = Group.from_dict(_workloads)
 
         advanced_data_scope_defines_fine_grained_data_scoping_rules = cls(
+            cloud_cost=cloud_cost,
+            dbm=dbm,
             events=events,
             logs=logs,
             metrics=metrics,
+            monitors=monitors,
             rum=rum,
             traces=traces,
             workloads=workloads,
