@@ -330,8 +330,12 @@ from .ci_span import CISpan
 from .ci_step_is_a_step_span_whose_parent_is_the_job_that_executed_it import (
     CIStepIsAStepSpanWhoseParentIsTheJobThatExecutedIt,
 )
+from .ci_test_is_a_test_case_span_from_a_jobs_test_report import CITestIsATestCaseSpanFromAJobsTestReport
 from .ci_test_report_contains_the_test_counts_exported_for_one_report_within_a_job import (
     CITestReportContainsTheTestCountsExportedForOneReportWithinAJob,
+)
+from .ci_test_stats_is_one_tests_executions_in_one_job_over_a_time_range import (
+    CITestStatsIsOneTestsExecutionsInOneJobOverATimeRange,
 )
 from .claude_create_session_request import ClaudeCreateSessionRequest
 from .claude_create_session_response import ClaudeCreateSessionResponse
@@ -2661,7 +2665,9 @@ __all__ = (
     "CIRunIsTheRootSpanOfOneWorkflowRunAttempt",
     "CISpan",
     "CIStepIsAStepSpanWhoseParentIsTheJobThatExecutedIt",
+    "CITestIsATestCaseSpanFromAJobsTestReport",
     "CITestReportContainsTheTestCountsExportedForOneReportWithinAJob",
+    "CITestStatsIsOneTestsExecutionsInOneJobOverATimeRange",
     "ClaudeCreateSessionRequest",
     "ClaudeCreateSessionResponse",
     "ClaudeEventContent",

@@ -27,6 +27,7 @@ class CIRunIsTheRootSpanOfOneWorkflowRunAttempt:
         trace_id (str):
         vcs_ref_head_name (str):
         workload (str):
+        cicd_commit_author_name (str | Unset):
         cicd_level (str | Unset):
         cicd_pipeline_run_created_at (str | Unset):
         cicd_pipeline_run_triggering_actor (str | Unset):
@@ -34,7 +35,9 @@ class CIRunIsTheRootSpanOfOneWorkflowRunAttempt:
         cicd_tests_total (str | Unset):
         parent_id (str | Unset):
         span_name (str | Unset):
+        vcs_change_id (str | Unset):
         vcs_ref_base_name (str | Unset):
+        vcs_ref_head_revision (str | Unset):
     """
 
     field_time: str
@@ -49,6 +52,7 @@ class CIRunIsTheRootSpanOfOneWorkflowRunAttempt:
     trace_id: str
     vcs_ref_head_name: str
     workload: str
+    cicd_commit_author_name: str | Unset = UNSET
     cicd_level: str | Unset = UNSET
     cicd_pipeline_run_created_at: str | Unset = UNSET
     cicd_pipeline_run_triggering_actor: str | Unset = UNSET
@@ -56,7 +60,9 @@ class CIRunIsTheRootSpanOfOneWorkflowRunAttempt:
     cicd_tests_total: str | Unset = UNSET
     parent_id: str | Unset = UNSET
     span_name: str | Unset = UNSET
+    vcs_change_id: str | Unset = UNSET
     vcs_ref_base_name: str | Unset = UNSET
+    vcs_ref_head_revision: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -84,6 +90,8 @@ class CIRunIsTheRootSpanOfOneWorkflowRunAttempt:
 
         workload = self.workload
 
+        cicd_commit_author_name = self.cicd_commit_author_name
+
         cicd_level = self.cicd_level
 
         cicd_pipeline_run_created_at = self.cicd_pipeline_run_created_at
@@ -98,7 +106,11 @@ class CIRunIsTheRootSpanOfOneWorkflowRunAttempt:
 
         span_name = self.span_name
 
+        vcs_change_id = self.vcs_change_id
+
         vcs_ref_base_name = self.vcs_ref_base_name
+
+        vcs_ref_head_revision = self.vcs_ref_head_revision
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -118,6 +130,8 @@ class CIRunIsTheRootSpanOfOneWorkflowRunAttempt:
                 "workload": workload,
             }
         )
+        if cicd_commit_author_name is not UNSET:
+            field_dict["cicd.commit.author.name"] = cicd_commit_author_name
         if cicd_level is not UNSET:
             field_dict["cicd.level"] = cicd_level
         if cicd_pipeline_run_created_at is not UNSET:
@@ -132,8 +146,12 @@ class CIRunIsTheRootSpanOfOneWorkflowRunAttempt:
             field_dict["parent_id"] = parent_id
         if span_name is not UNSET:
             field_dict["span_name"] = span_name
+        if vcs_change_id is not UNSET:
+            field_dict["vcs.change.id"] = vcs_change_id
         if vcs_ref_base_name is not UNSET:
             field_dict["vcs.ref.base.name"] = vcs_ref_base_name
+        if vcs_ref_head_revision is not UNSET:
+            field_dict["vcs.ref.head.revision"] = vcs_ref_head_revision
 
         return field_dict
 
@@ -171,6 +189,8 @@ class CIRunIsTheRootSpanOfOneWorkflowRunAttempt:
 
         workload = d.pop("workload")
 
+        cicd_commit_author_name = d.pop("cicd.commit.author.name", UNSET)
+
         cicd_level = d.pop("cicd.level", UNSET)
 
         cicd_pipeline_run_created_at = d.pop("cicd.pipeline.run.created_at", UNSET)
@@ -185,7 +205,11 @@ class CIRunIsTheRootSpanOfOneWorkflowRunAttempt:
 
         span_name = d.pop("span_name", UNSET)
 
+        vcs_change_id = d.pop("vcs.change.id", UNSET)
+
         vcs_ref_base_name = d.pop("vcs.ref.base.name", UNSET)
+
+        vcs_ref_head_revision = d.pop("vcs.ref.head.revision", UNSET)
 
         ci_run_is_the_root_span_of_one_workflow_run_attempt = cls(
             field_time=field_time,
@@ -200,6 +224,7 @@ class CIRunIsTheRootSpanOfOneWorkflowRunAttempt:
             trace_id=trace_id,
             vcs_ref_head_name=vcs_ref_head_name,
             workload=workload,
+            cicd_commit_author_name=cicd_commit_author_name,
             cicd_level=cicd_level,
             cicd_pipeline_run_created_at=cicd_pipeline_run_created_at,
             cicd_pipeline_run_triggering_actor=cicd_pipeline_run_triggering_actor,
@@ -207,7 +232,9 @@ class CIRunIsTheRootSpanOfOneWorkflowRunAttempt:
             cicd_tests_total=cicd_tests_total,
             parent_id=parent_id,
             span_name=span_name,
+            vcs_change_id=vcs_change_id,
             vcs_ref_base_name=vcs_ref_base_name,
+            vcs_ref_head_revision=vcs_ref_head_revision,
         )
 
         ci_run_is_the_root_span_of_one_workflow_run_attempt.additional_properties = d
