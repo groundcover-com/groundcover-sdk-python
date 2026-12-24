@@ -1455,6 +1455,7 @@ from .member_tenants import MemberTenants
 from .member_view import MemberView
 from .member_views_request import MemberViewsRequest
 from .member_with_role_response import MemberWithRoleResponse
+from .message_response import MessageResponse
 from .messaging_api_entity import MessagingApiEntity
 from .messaging_apis_response_item import MessagingApisResponseItem
 from .metadata_defines_model_for_metadata import MetadataDefinesModelForMetadata
@@ -3427,6 +3428,7 @@ __all__ = (
     "MemberView",
     "MemberViewsRequest",
     "MemberWithRoleResponse",
+    "MessageResponse",
     "MessagingApiEntity",
     "MessagingApisResponseItem",
     "MetadataDefinesModelForMetadata",

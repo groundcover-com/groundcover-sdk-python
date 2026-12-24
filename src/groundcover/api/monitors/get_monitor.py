@@ -30,10 +30,9 @@ def _get_kwargs(
 
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> GetMonitorResponse400 | GetMonitorResponse404 | GetMonitorResponse500 | list[int] | None:
+) -> GetMonitorResponse400 | GetMonitorResponse404 | GetMonitorResponse500 | str | None:
     if response.status_code == 200:
-        response_200 = cast(list[int], response.json())
-
+        response_200 = cast(str, response.json())
         return response_200
 
     if response.status_code == 400:
@@ -59,7 +58,7 @@ def _parse_response(
 
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[GetMonitorResponse400 | GetMonitorResponse404 | GetMonitorResponse500 | list[int]]:
+) -> Response[GetMonitorResponse400 | GetMonitorResponse404 | GetMonitorResponse500 | str]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -72,7 +71,7 @@ def sync_detailed(
     id: str,
     *,
     client: AuthenticatedClient | Client,
-) -> Response[GetMonitorResponse400 | GetMonitorResponse404 | GetMonitorResponse500 | list[int]]:
+) -> Response[GetMonitorResponse400 | GetMonitorResponse404 | GetMonitorResponse500 | str]:
     """Get Monitor Definition (YAML)
 
     Args:
@@ -83,7 +82,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[GetMonitorResponse400 | GetMonitorResponse404 | GetMonitorResponse500 | list[int]]
+        Response[GetMonitorResponse400 | GetMonitorResponse404 | GetMonitorResponse500 | str]
     """
 
     kwargs = _get_kwargs(
@@ -101,7 +100,7 @@ def sync(
     id: str,
     *,
     client: AuthenticatedClient | Client,
-) -> GetMonitorResponse400 | GetMonitorResponse404 | GetMonitorResponse500 | list[int] | None:
+) -> GetMonitorResponse400 | GetMonitorResponse404 | GetMonitorResponse500 | str | None:
     """Get Monitor Definition (YAML)
 
     Args:
@@ -112,7 +111,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        GetMonitorResponse400 | GetMonitorResponse404 | GetMonitorResponse500 | list[int]
+        GetMonitorResponse400 | GetMonitorResponse404 | GetMonitorResponse500 | str
     """
 
     return sync_detailed(
@@ -125,7 +124,7 @@ async def asyncio_detailed(
     id: str,
     *,
     client: AuthenticatedClient | Client,
-) -> Response[GetMonitorResponse400 | GetMonitorResponse404 | GetMonitorResponse500 | list[int]]:
+) -> Response[GetMonitorResponse400 | GetMonitorResponse404 | GetMonitorResponse500 | str]:
     """Get Monitor Definition (YAML)
 
     Args:
@@ -136,7 +135,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[GetMonitorResponse400 | GetMonitorResponse404 | GetMonitorResponse500 | list[int]]
+        Response[GetMonitorResponse400 | GetMonitorResponse404 | GetMonitorResponse500 | str]
     """
 
     kwargs = _get_kwargs(
@@ -152,7 +151,7 @@ async def asyncio(
     id: str,
     *,
     client: AuthenticatedClient | Client,
-) -> GetMonitorResponse400 | GetMonitorResponse404 | GetMonitorResponse500 | list[int] | None:
+) -> GetMonitorResponse400 | GetMonitorResponse404 | GetMonitorResponse500 | str | None:
     """Get Monitor Definition (YAML)
 
     Args:
@@ -163,7 +162,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        GetMonitorResponse400 | GetMonitorResponse404 | GetMonitorResponse500 | list[int]
+        GetMonitorResponse400 | GetMonitorResponse404 | GetMonitorResponse500 | str
     """
 
     return (
