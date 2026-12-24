@@ -21,7 +21,8 @@ T = TypeVar("T", bound="OrgConnectorUpdateRequestWrapsMutableOrgConnectorFields"
 class OrgConnectorUpdateRequestWrapsMutableOrgConnectorFields:
     """For Slack, `name` may be set at the top level and `data` may include
     `client_secret`, `app_token` and/or `manifest_json` (the Slack app manifest
-    to save; omit it to keep the saved one). For MCP, `data` carries OAuth client
+    to save; omit it to keep the saved one). The Slack `variant` is fixed at install
+    and rejected here. For MCP, `data` carries OAuth client
     fields only. Omitted `data` is treated as an empty object.
 
         Attributes:

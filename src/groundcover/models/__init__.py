@@ -333,8 +333,8 @@ from .ci_test_is_a_test_case_span_from_a_jobs_test_report import CITestIsATestCa
 from .ci_test_report_contains_the_test_counts_exported_for_one_report_within_a_job import (
     CITestReportContainsTheTestCountsExportedForOneReportWithinAJob,
 )
-from .ci_test_stats_is_one_tests_executions_in_one_job_over_a_time_range import (
-    CITestStatsIsOneTestsExecutionsInOneJobOverATimeRange,
+from .ci_test_stats_is_one_tests_executions_in_one_job_of_one_repository_over_a_time_range import (
+    CITestStatsIsOneTestsExecutionsInOneJobOfOneRepositoryOverATimeRange,
 )
 from .claude_create_session_request import ClaudeCreateSessionRequest
 from .claude_create_session_response import ClaudeCreateSessionResponse
@@ -441,6 +441,9 @@ from .connector_list_response_is_the_list_response_keyed_by_provider_name import
 )
 from .connector_manifest_response_contains_a_provider_app_manifest_and_creation_url import (
     ConnectorManifestResponseContainsAProviderAppManifestAndCreationURL,
+)
+from .connector_manifest_response_contains_a_provider_app_manifest_and_creation_url_variant import (
+    ConnectorManifestResponseContainsAProviderAppManifestAndCreationURLVariant,
 )
 from .connector_mcp_capability_describes_an_mcp_source_exposed_by_a_first_class_connector import (
     ConnectorMCPCapabilityDescribesAnMCPSourceExposedByAFirstClassConnector,
@@ -2666,7 +2669,7 @@ __all__ = (
     "CIStepIsAStepSpanWhoseParentIsTheJobThatExecutedIt",
     "CITestIsATestCaseSpanFromAJobsTestReport",
     "CITestReportContainsTheTestCountsExportedForOneReportWithinAJob",
-    "CITestStatsIsOneTestsExecutionsInOneJobOverATimeRange",
+    "CITestStatsIsOneTestsExecutionsInOneJobOfOneRepositoryOverATimeRange",
     "ClaudeCreateSessionRequest",
     "ClaudeCreateSessionResponse",
     "ClaudeEventContent",
@@ -2720,6 +2723,7 @@ __all__ = (
     "ConnectorEnableResponseIsTheResponseAfterEnablingAConnectorData",
     "ConnectorListResponseIsTheListResponseKeyedByProviderName",
     "ConnectorManifestResponseContainsAProviderAppManifestAndCreationURL",
+    "ConnectorManifestResponseContainsAProviderAppManifestAndCreationURLVariant",
     "ConnectorMCPCapabilityDescribesAnMCPSourceExposedByAFirstClassConnector",
     "ConnectorMCPCapabilityDescribesAnMCPSourceExposedByAFirstClassConnectorAuthState",
     "ConnectorMCPCapabilityDescribesAnMCPSourceExposedByAFirstClassConnectorScopeStatus",
