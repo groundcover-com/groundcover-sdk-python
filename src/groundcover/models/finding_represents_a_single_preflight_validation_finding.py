@@ -54,6 +54,7 @@ class FindingRepresentsASinglePreflightValidationFinding:
         subject (SubjectHoldsBothDatadogAndGCNamesForExplainability | Unset):
         suggestions (list[SuggestionProposesAnAlternativeForAMissingResource] | Unset):
         values_used (list[str] | Unset):
+        via_variable (str | Unset):
         widget_id (str | Unset):
         widget_title (str | Unset):
     """
@@ -78,6 +79,7 @@ class FindingRepresentsASinglePreflightValidationFinding:
     subject: SubjectHoldsBothDatadogAndGCNamesForExplainability | Unset = UNSET
     suggestions: list[SuggestionProposesAnAlternativeForAMissingResource] | Unset = UNSET
     values_used: list[str] | Unset = UNSET
+    via_variable: str | Unset = UNSET
     widget_id: str | Unset = UNSET
     widget_title: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -138,6 +140,8 @@ class FindingRepresentsASinglePreflightValidationFinding:
         if not isinstance(self.values_used, Unset):
             values_used = self.values_used
 
+        via_variable = self.via_variable
+
         widget_id = self.widget_id
 
         widget_title = self.widget_title
@@ -185,6 +189,8 @@ class FindingRepresentsASinglePreflightValidationFinding:
             field_dict["suggestions"] = suggestions
         if values_used is not UNSET:
             field_dict["values_used"] = values_used
+        if via_variable is not UNSET:
+            field_dict["via_variable"] = via_variable
         if widget_id is not UNSET:
             field_dict["widget_id"] = widget_id
         if widget_title is not UNSET:
@@ -270,6 +276,8 @@ class FindingRepresentsASinglePreflightValidationFinding:
 
         values_used = cast(list[str], d.pop("values_used", UNSET))
 
+        via_variable = d.pop("via_variable", UNSET)
+
         widget_id = d.pop("widget_id", UNSET)
 
         widget_title = d.pop("widget_title", UNSET)
@@ -295,6 +303,7 @@ class FindingRepresentsASinglePreflightValidationFinding:
             subject=subject,
             suggestions=suggestions,
             values_used=values_used,
+            via_variable=via_variable,
             widget_id=widget_id,
             widget_title=widget_title,
         )
