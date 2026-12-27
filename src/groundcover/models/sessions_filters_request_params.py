@@ -28,25 +28,30 @@ T = TypeVar("T", bound="SessionsFiltersRequestParams")
 class SessionsFiltersRequestParams:
     """
     Attributes:
+        required (list[ColumnDefinesASearchableColumnAndItsProperties]): The columns to list values for, at least one.
         category (SessionsFiltersRequestParamsCategory | Unset): Category selects the platform to query: 'rum' for web
             RUM, 'mobile-rum' for
             React Native. Defaults to 'rum' when omitted.
         conditions (list[ConditionSpecifiesASearchConditionBasedOnAColumnAndFilters] | Unset):
         end (datetime.datetime | Unset):
-        required (list[ColumnDefinesASearchableColumnAndItsProperties] | Unset):
         sources (list[ConditionSpecifiesASearchConditionBasedOnAColumnAndFilters] | Unset):
         start (datetime.datetime | Unset):
     """
 
+    required: list[ColumnDefinesASearchableColumnAndItsProperties]
     category: SessionsFiltersRequestParamsCategory | Unset = UNSET
     conditions: list[ConditionSpecifiesASearchConditionBasedOnAColumnAndFilters] | Unset = UNSET
     end: datetime.datetime | Unset = UNSET
-    required: list[ColumnDefinesASearchableColumnAndItsProperties] | Unset = UNSET
     sources: list[ConditionSpecifiesASearchConditionBasedOnAColumnAndFilters] | Unset = UNSET
     start: datetime.datetime | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        required = []
+        for required_item_data in self.required:
+            required_item = required_item_data.to_dict()
+            required.append(required_item)
+
         category: str | Unset = UNSET
         if not isinstance(self.category, Unset):
             category = self.category.value
@@ -62,13 +67,6 @@ class SessionsFiltersRequestParams:
         if not isinstance(self.end, Unset):
             end = self.end.isoformat()
 
-        required: list[dict[str, Any]] | Unset = UNSET
-        if not isinstance(self.required, Unset):
-            required = []
-            for required_item_data in self.required:
-                required_item = required_item_data.to_dict()
-                required.append(required_item)
-
         sources: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.sources, Unset):
             sources = []
@@ -82,15 +80,17 @@ class SessionsFiltersRequestParams:
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
+        field_dict.update(
+            {
+                "required": required,
+            }
+        )
         if category is not UNSET:
             field_dict["category"] = category
         if conditions is not UNSET:
             field_dict["conditions"] = conditions
         if end is not UNSET:
             field_dict["end"] = end
-        if required is not UNSET:
-            field_dict["required"] = required
         if sources is not UNSET:
             field_dict["sources"] = sources
         if start is not UNSET:
@@ -108,6 +108,13 @@ class SessionsFiltersRequestParams:
         )
 
         d = dict(src_dict)
+        required = []
+        _required = d.pop("required")
+        for required_item_data in _required:
+            required_item = ColumnDefinesASearchableColumnAndItsProperties.from_dict(required_item_data)
+
+            required.append(required_item)
+
         _category = d.pop("category", UNSET)
         category: SessionsFiltersRequestParamsCategory | Unset
         if isinstance(_category, Unset) or _category is None:
@@ -133,15 +140,6 @@ class SessionsFiltersRequestParams:
         else:
             end = parse_datetime(_end)
 
-        _required = d.pop("required", UNSET)
-        required: list[ColumnDefinesASearchableColumnAndItsProperties] | Unset = UNSET
-        if _required is not UNSET:
-            required = []
-            for required_item_data in _required:
-                required_item = ColumnDefinesASearchableColumnAndItsProperties.from_dict(required_item_data)
-
-                required.append(required_item)
-
         _sources = d.pop("sources", UNSET)
         sources: list[ConditionSpecifiesASearchConditionBasedOnAColumnAndFilters] | Unset = UNSET
         if _sources is not UNSET:
@@ -159,10 +157,10 @@ class SessionsFiltersRequestParams:
             start = parse_datetime(_start)
 
         sessions_filters_request_params = cls(
+            required=required,
             category=category,
             conditions=conditions,
             end=end,
-            required=required,
             sources=sources,
             start=start,
         )

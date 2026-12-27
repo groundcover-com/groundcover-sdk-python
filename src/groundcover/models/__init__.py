@@ -304,6 +304,8 @@ from .batch_update_paused_state_monitors_request import BatchUpdatePausedStateMo
 from .billing_method_response import BillingMethodResponse
 from .blocker_count import BlockerCount
 from .cardinality_enriched import CardinalityEnriched
+from .cardinality_graph_request import CardinalityGraphRequest
+from .cardinality_graph_response import CardinalityGraphResponse
 from .cardinality_request import CardinalityRequest
 from .cardinality_response import CardinalityResponse
 from .catalog import Catalog
@@ -1280,6 +1282,9 @@ from .keys_response_item import KeysResponseItem
 from .known_pipelines import KnownPipelines
 from .label_settings import LabelSettings
 from .label_settings_extra_labels import LabelSettingsExtraLabels
+from .labels_cardinality_request import LabelsCardinalityRequest
+from .labels_cardinality_response import LabelsCardinalityResponse
+from .labels_cardinality_result_processed import LabelsCardinalityResultProcessed
 from .latency_metrics_request import LatencyMetricsRequest
 from .limit_by_defines_per_group_limiting_for_sql_queries_eglimitby import (
     LimitByDefinesPerGroupLimitingForSQLQueriesEGLIMITBY,
@@ -2652,6 +2657,8 @@ __all__ = (
     "BillingMethodResponse",
     "BlockerCount",
     "CardinalityEnriched",
+    "CardinalityGraphRequest",
+    "CardinalityGraphResponse",
     "CardinalityRequest",
     "CardinalityResponse",
     "Catalog",
@@ -3292,6 +3299,9 @@ __all__ = (
     "KeysResponse",
     "KeysResponseItem",
     "KnownPipelines",
+    "LabelsCardinalityRequest",
+    "LabelsCardinalityResponse",
+    "LabelsCardinalityResultProcessed",
     "LabelSettings",
     "LabelSettingsExtraLabels",
     "LatencyMetricsRequest",

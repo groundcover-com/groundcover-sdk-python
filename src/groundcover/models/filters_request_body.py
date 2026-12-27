@@ -21,6 +21,13 @@ T = TypeVar("T", bound="FiltersRequestBody")
 class FiltersRequestBody:
     """
     Attributes:
+        required (list[ColumnDefinesASearchableColumnAndItsProperties]): Facet keys (owner, tags, source, favorites), at
+            least one, that must
+            appear in the response even when the filtered set produces no values for them — each such
+            key comes back as an empty list instead of being omitted from the map. This
+            only guarantees presence: every facet is computed regardless of what is listed
+            here. Keys outside the supported facet set are rejected with a 400 rather than
+            ignored.
         query (str | Unset): Optional gcQL query narrowing the faceted set (e.g. free text, owner:x,
             tags:y, source:z, status:active).
             Empty means no query filter — including no status filter, so callers wanting
@@ -28,42 +35,35 @@ class FiltersRequestBody:
             a facet's own keyed conditions don't narrow that facet's value list, so a
             selected value's siblings stay listed and multi-select works (parity with
             monitors instances/filters).
-        required (list[ColumnDefinesASearchableColumnAndItsProperties] | Unset): Optional list of facet keys (owner,
-            tags, source, favorites) that must
-            appear in the response even when the filtered set produces no values for them — each such
-            key comes back as an empty list instead of being omitted from the map. This
-            only guarantees presence: every facet is computed regardless of what is listed
-            here. Keys outside the supported facet set are rejected with a 400 rather than
-            ignored.
         source (str | Unset): Deprecated: accepted (any value, unvalidated) and ignored — same contract as
             req.Sources on the type=monitors search path. Filter by source with the gcQL
             `source:` key in query, which is disjunctive where this field was not.
     """
 
+    required: list[ColumnDefinesASearchableColumnAndItsProperties]
     query: str | Unset = UNSET
-    required: list[ColumnDefinesASearchableColumnAndItsProperties] | Unset = UNSET
     source: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        query = self.query
+        required = []
+        for required_item_data in self.required:
+            required_item = required_item_data.to_dict()
+            required.append(required_item)
 
-        required: list[dict[str, Any]] | Unset = UNSET
-        if not isinstance(self.required, Unset):
-            required = []
-            for required_item_data in self.required:
-                required_item = required_item_data.to_dict()
-                required.append(required_item)
+        query = self.query
 
         source = self.source
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
+        field_dict.update(
+            {
+                "required": required,
+            }
+        )
         if query is not UNSET:
             field_dict["query"] = query
-        if required is not UNSET:
-            field_dict["required"] = required
         if source is not UNSET:
             field_dict["source"] = source
 
@@ -76,22 +76,20 @@ class FiltersRequestBody:
         )
 
         d = dict(src_dict)
+        required = []
+        _required = d.pop("required")
+        for required_item_data in _required:
+            required_item = ColumnDefinesASearchableColumnAndItsProperties.from_dict(required_item_data)
+
+            required.append(required_item)
+
         query = d.pop("query", UNSET)
-
-        _required = d.pop("required", UNSET)
-        required: list[ColumnDefinesASearchableColumnAndItsProperties] | Unset = UNSET
-        if _required is not UNSET:
-            required = []
-            for required_item_data in _required:
-                required_item = ColumnDefinesASearchableColumnAndItsProperties.from_dict(required_item_data)
-
-                required.append(required_item)
 
         source = d.pop("source", UNSET)
 
         filters_request_body = cls(
-            query=query,
             required=required,
+            query=query,
             source=source,
         )
 

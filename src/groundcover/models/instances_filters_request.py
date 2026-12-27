@@ -28,27 +28,32 @@ T = TypeVar("T", bound="InstancesFiltersRequest")
 class InstancesFiltersRequest:
     """
     Attributes:
+        required (list[ColumnDefinesASearchableColumnAndItsProperties]): The columns to list values for, at least one.
         bucket_resolution (str | Unset):
         conditions (list[ConditionSpecifiesASearchConditionBasedOnAColumnAndFilters] | Unset):
         end (datetime.datetime | Unset):
         group (Group | Unset):
         query (str | Unset):
-        required (list[ColumnDefinesASearchableColumnAndItsProperties] | Unset):
         sources (list[ConditionSpecifiesASearchConditionBasedOnAColumnAndFilters] | Unset):
         start (datetime.datetime | Unset):
     """
 
+    required: list[ColumnDefinesASearchableColumnAndItsProperties]
     bucket_resolution: str | Unset = UNSET
     conditions: list[ConditionSpecifiesASearchConditionBasedOnAColumnAndFilters] | Unset = UNSET
     end: datetime.datetime | Unset = UNSET
     group: Group | Unset = UNSET
     query: str | Unset = UNSET
-    required: list[ColumnDefinesASearchableColumnAndItsProperties] | Unset = UNSET
     sources: list[ConditionSpecifiesASearchConditionBasedOnAColumnAndFilters] | Unset = UNSET
     start: datetime.datetime | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        required = []
+        for required_item_data in self.required:
+            required_item = required_item_data.to_dict()
+            required.append(required_item)
+
         bucket_resolution = self.bucket_resolution
 
         conditions: list[dict[str, Any]] | Unset = UNSET
@@ -68,13 +73,6 @@ class InstancesFiltersRequest:
 
         query = self.query
 
-        required: list[dict[str, Any]] | Unset = UNSET
-        if not isinstance(self.required, Unset):
-            required = []
-            for required_item_data in self.required:
-                required_item = required_item_data.to_dict()
-                required.append(required_item)
-
         sources: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.sources, Unset):
             sources = []
@@ -88,7 +86,11 @@ class InstancesFiltersRequest:
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
+        field_dict.update(
+            {
+                "required": required,
+            }
+        )
         if bucket_resolution is not UNSET:
             field_dict["bucketResolution"] = bucket_resolution
         if conditions is not UNSET:
@@ -99,8 +101,6 @@ class InstancesFiltersRequest:
             field_dict["group"] = group
         if query is not UNSET:
             field_dict["query"] = query
-        if required is not UNSET:
-            field_dict["required"] = required
         if sources is not UNSET:
             field_dict["sources"] = sources
         if start is not UNSET:
@@ -119,6 +119,13 @@ class InstancesFiltersRequest:
         from ..models.group import Group
 
         d = dict(src_dict)
+        required = []
+        _required = d.pop("required")
+        for required_item_data in _required:
+            required_item = ColumnDefinesASearchableColumnAndItsProperties.from_dict(required_item_data)
+
+            required.append(required_item)
+
         bucket_resolution = d.pop("bucketResolution", UNSET)
 
         _conditions = d.pop("conditions", UNSET)
@@ -148,15 +155,6 @@ class InstancesFiltersRequest:
 
         query = d.pop("query", UNSET)
 
-        _required = d.pop("required", UNSET)
-        required: list[ColumnDefinesASearchableColumnAndItsProperties] | Unset = UNSET
-        if _required is not UNSET:
-            required = []
-            for required_item_data in _required:
-                required_item = ColumnDefinesASearchableColumnAndItsProperties.from_dict(required_item_data)
-
-                required.append(required_item)
-
         _sources = d.pop("sources", UNSET)
         sources: list[ConditionSpecifiesASearchConditionBasedOnAColumnAndFilters] | Unset = UNSET
         if _sources is not UNSET:
@@ -174,12 +172,12 @@ class InstancesFiltersRequest:
             start = parse_datetime(_start)
 
         instances_filters_request = cls(
+            required=required,
             bucket_resolution=bucket_resolution,
             conditions=conditions,
             end=end,
             group=group,
             query=query,
-            required=required,
             sources=sources,
             start=start,
         )

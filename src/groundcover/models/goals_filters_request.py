@@ -31,6 +31,9 @@ class GoalsFiltersRequest:
 
         Attributes:
             end (datetime.datetime): End time of the request range
+            required (list[ColumnDefinesASearchableColumnAndItsProperties]): Required lists the fields to count, from 1 to
+                20; only key is read. A field
+                is one that goals/autocomplete suggests without a prefix.
             start (datetime.datetime): Start time of the request range
             limit_per_category (int | Unset): LimitPerCategory is the number of values per field: 50 when 0, at most 50.
             query (str | Unset): Query is the goal list's gcQL filter; pipes are not supported yet. Free text searches the
@@ -43,36 +46,31 @@ class GoalsFiltersRequest:
                 The request window is [start, end): end is exclusive.
                 The values of a field are counted without the query's conditions on that field, so an unselected value stays
                 listed.
-            required (list[ColumnDefinesASearchableColumnAndItsProperties] | Unset): Required lists the fields to count, at
-                most 20; only key is read. A field
-                is one that goals/autocomplete suggests without a prefix.
             sources (list[ConditionSpecifiesASearchConditionBasedOnAColumnAndFilters] | Unset): Page-level conditions, ANDed
                 with query; same fields and rules as query.
     """
 
     end: datetime.datetime
+    required: list[ColumnDefinesASearchableColumnAndItsProperties]
     start: datetime.datetime
     limit_per_category: int | Unset = UNSET
     query: str | Unset = UNSET
-    required: list[ColumnDefinesASearchableColumnAndItsProperties] | Unset = UNSET
     sources: list[ConditionSpecifiesASearchConditionBasedOnAColumnAndFilters] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         end = self.end.isoformat()
 
+        required = []
+        for required_item_data in self.required:
+            required_item = required_item_data.to_dict()
+            required.append(required_item)
+
         start = self.start.isoformat()
 
         limit_per_category = self.limit_per_category
 
         query = self.query
-
-        required: list[dict[str, Any]] | Unset = UNSET
-        if not isinstance(self.required, Unset):
-            required = []
-            for required_item_data in self.required:
-                required_item = required_item_data.to_dict()
-                required.append(required_item)
 
         sources: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.sources, Unset):
@@ -86,6 +84,7 @@ class GoalsFiltersRequest:
         field_dict.update(
             {
                 "end": end,
+                "required": required,
                 "start": start,
             }
         )
@@ -93,8 +92,6 @@ class GoalsFiltersRequest:
             field_dict["limitPerCategory"] = limit_per_category
         if query is not UNSET:
             field_dict["query"] = query
-        if required is not UNSET:
-            field_dict["required"] = required
         if sources is not UNSET:
             field_dict["sources"] = sources
 
@@ -112,20 +109,18 @@ class GoalsFiltersRequest:
         d = dict(src_dict)
         end = parse_datetime(d.pop("end"))
 
+        required = []
+        _required = d.pop("required")
+        for required_item_data in _required:
+            required_item = ColumnDefinesASearchableColumnAndItsProperties.from_dict(required_item_data)
+
+            required.append(required_item)
+
         start = parse_datetime(d.pop("start"))
 
         limit_per_category = d.pop("limitPerCategory", UNSET)
 
         query = d.pop("query", UNSET)
-
-        _required = d.pop("required", UNSET)
-        required: list[ColumnDefinesASearchableColumnAndItsProperties] | Unset = UNSET
-        if _required is not UNSET:
-            required = []
-            for required_item_data in _required:
-                required_item = ColumnDefinesASearchableColumnAndItsProperties.from_dict(required_item_data)
-
-                required.append(required_item)
 
         _sources = d.pop("sources", UNSET)
         sources: list[ConditionSpecifiesASearchConditionBasedOnAColumnAndFilters] | Unset = UNSET
@@ -138,10 +133,10 @@ class GoalsFiltersRequest:
 
         goals_filters_request = cls(
             end=end,
+            required=required,
             start=start,
             limit_per_category=limit_per_category,
             query=query,
-            required=required,
             sources=sources,
         )
 

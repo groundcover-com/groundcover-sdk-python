@@ -29,6 +29,7 @@ class LogsFiltersRequestParams:
     """
     Attributes:
         end (datetime.datetime): End time of the request range
+        required (list[ColumnDefinesASearchableColumnAndItsProperties]): The columns to list values for, at least one.
         start (datetime.datetime): Start time of the request range
         conditions (list[ConditionSpecifiesASearchConditionBasedOnAColumnAndFilters] | Unset):
         enable_estimate (bool | Unset):
@@ -36,11 +37,11 @@ class LogsFiltersRequestParams:
         group (Group | Unset):
         limit_per_category (int | Unset):
         query (str | Unset):
-        required (list[ColumnDefinesASearchableColumnAndItsProperties] | Unset):
         sources (list[ConditionSpecifiesASearchConditionBasedOnAColumnAndFilters] | Unset):
     """
 
     end: datetime.datetime
+    required: list[ColumnDefinesASearchableColumnAndItsProperties]
     start: datetime.datetime
     conditions: list[ConditionSpecifiesASearchConditionBasedOnAColumnAndFilters] | Unset = UNSET
     enable_estimate: bool | Unset = UNSET
@@ -48,12 +49,16 @@ class LogsFiltersRequestParams:
     group: Group | Unset = UNSET
     limit_per_category: int | Unset = UNSET
     query: str | Unset = UNSET
-    required: list[ColumnDefinesASearchableColumnAndItsProperties] | Unset = UNSET
     sources: list[ConditionSpecifiesASearchConditionBasedOnAColumnAndFilters] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         end = self.end.isoformat()
+
+        required = []
+        for required_item_data in self.required:
+            required_item = required_item_data.to_dict()
+            required.append(required_item)
 
         start = self.start.isoformat()
 
@@ -76,13 +81,6 @@ class LogsFiltersRequestParams:
 
         query = self.query
 
-        required: list[dict[str, Any]] | Unset = UNSET
-        if not isinstance(self.required, Unset):
-            required = []
-            for required_item_data in self.required:
-                required_item = required_item_data.to_dict()
-                required.append(required_item)
-
         sources: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.sources, Unset):
             sources = []
@@ -95,6 +93,7 @@ class LogsFiltersRequestParams:
         field_dict.update(
             {
                 "end": end,
+                "required": required,
                 "start": start,
             }
         )
@@ -110,8 +109,6 @@ class LogsFiltersRequestParams:
             field_dict["limitPerCategory"] = limit_per_category
         if query is not UNSET:
             field_dict["query"] = query
-        if required is not UNSET:
-            field_dict["required"] = required
         if sources is not UNSET:
             field_dict["sources"] = sources
 
@@ -129,6 +126,13 @@ class LogsFiltersRequestParams:
 
         d = dict(src_dict)
         end = parse_datetime(d.pop("end"))
+
+        required = []
+        _required = d.pop("required")
+        for required_item_data in _required:
+            required_item = ColumnDefinesASearchableColumnAndItsProperties.from_dict(required_item_data)
+
+            required.append(required_item)
 
         start = parse_datetime(d.pop("start"))
 
@@ -158,15 +162,6 @@ class LogsFiltersRequestParams:
 
         query = d.pop("query", UNSET)
 
-        _required = d.pop("required", UNSET)
-        required: list[ColumnDefinesASearchableColumnAndItsProperties] | Unset = UNSET
-        if _required is not UNSET:
-            required = []
-            for required_item_data in _required:
-                required_item = ColumnDefinesASearchableColumnAndItsProperties.from_dict(required_item_data)
-
-                required.append(required_item)
-
         _sources = d.pop("sources", UNSET)
         sources: list[ConditionSpecifiesASearchConditionBasedOnAColumnAndFilters] | Unset = UNSET
         if _sources is not UNSET:
@@ -178,6 +173,7 @@ class LogsFiltersRequestParams:
 
         logs_filters_request_params = cls(
             end=end,
+            required=required,
             start=start,
             conditions=conditions,
             enable_estimate=enable_estimate,
@@ -185,7 +181,6 @@ class LogsFiltersRequestParams:
             group=group,
             limit_per_category=limit_per_category,
             query=query,
-            required=required,
             sources=sources,
         )
 
