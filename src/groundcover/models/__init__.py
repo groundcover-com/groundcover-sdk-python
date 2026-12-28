@@ -955,6 +955,9 @@ from .first_span_request_names_one_goal_from_the_goal_list import FirstSpanReque
 from .flame_node_contains_inclusive_and_self_weight_in_the_selected_sample_unit import (
     FlameNodeContainsInclusiveAndSelfWeightInTheSelectedSampleUnit,
 )
+from .flamegraph_request_selects_one_profile_measurement_through_gcql_pins import (
+    FlamegraphRequestSelectsOneProfileMeasurementThroughGCQLPins,
+)
 from .formatted_evaluation_error import FormattedEvaluationError
 from .funnel_asset_entry import FunnelAssetEntry
 from .funnel_by_asset import FunnelByAsset
@@ -1070,6 +1073,11 @@ from .get_recurring_silence_response_500 import GetRecurringSilenceResponse500
 from .get_secret_hash_response_400 import GetSecretHashResponse400
 from .get_secret_hash_response_404 import GetSecretHashResponse404
 from .get_secret_hash_response_500 import GetSecretHashResponse500
+from .get_selected_profiling_flamegraph_response_400 import GetSelectedProfilingFlamegraphResponse400
+from .get_selected_profiling_flamegraph_response_404 import GetSelectedProfilingFlamegraphResponse404
+from .get_selected_profiling_flamegraph_response_422 import GetSelectedProfilingFlamegraphResponse422
+from .get_selected_profiling_flamegraph_response_500 import GetSelectedProfilingFlamegraphResponse500
+from .get_selected_profiling_flamegraph_response_504 import GetSelectedProfilingFlamegraphResponse504
 from .get_service_account_response_400 import GetServiceAccountResponse400
 from .get_service_account_response_404 import GetServiceAccountResponse404
 from .get_service_account_response_500 import GetServiceAccountResponse500
@@ -1887,6 +1895,9 @@ from .search_values_response_v2 import SearchValuesResponseV2
 from .seats_usage_item import SeatsUsageItem
 from .secret_hash_response import SecretHashResponse
 from .secret_response import SecretResponse
+from .selected_flamegraph_request_selects_exact_timeline_recordings_within_the_usual_scoped_query import (
+    SelectedFlamegraphRequestSelectsExactTimelineRecordingsWithinTheUsualScopedQuery,
+)
 from .selector import Selector
 from .sentiment_point import SentimentPoint
 from .service_account_create_payload import ServiceAccountCreatePayload
@@ -2149,6 +2160,12 @@ from .threshold_spec_is_one_condition_block_firing_is_its_only_arm_today import 
     ThresholdSpecIsOneConditionBlockFiringIsItsOnlyArmToday,
 )
 from .time_range import TimeRange
+from .timeline_capture_describes_one_recording_and_its_summed_sample_value import (
+    TimelineCaptureDescribesOneRecordingAndItsSummedSampleValue,
+)
+from .timeline_response_contains_the_most_recent_recordings_within_the_window import (
+    TimelineResponseContainsTheMostRecentRecordingsWithinTheWindow,
+)
 from .toleration import Toleration
 from .total_stats import TotalStats
 from .trace import Trace
@@ -3057,6 +3074,7 @@ __all__ = (
     "FindingRepresentsASinglePreflightValidationFindingLabelsUsed",
     "FindingRetraction",
     "FirstSpanRequestNamesOneGoalFromTheGoalList",
+    "FlamegraphRequestSelectsOneProfileMeasurementThroughGCQLPins",
     "FlameNodeContainsInclusiveAndSelfWeightInTheSelectedSampleUnit",
     "FormattedEvaluationError",
     "FunnelAssetEntry",
@@ -3159,6 +3177,11 @@ __all__ = (
     "GetSecretHashResponse400",
     "GetSecretHashResponse404",
     "GetSecretHashResponse500",
+    "GetSelectedProfilingFlamegraphResponse400",
+    "GetSelectedProfilingFlamegraphResponse404",
+    "GetSelectedProfilingFlamegraphResponse422",
+    "GetSelectedProfilingFlamegraphResponse500",
+    "GetSelectedProfilingFlamegraphResponse504",
     "GetServiceAccountResponse400",
     "GetServiceAccountResponse404",
     "GetServiceAccountResponse500",
@@ -3732,6 +3755,7 @@ __all__ = (
     "SeatsUsageItem",
     "SecretHashResponse",
     "SecretResponse",
+    "SelectedFlamegraphRequestSelectsExactTimelineRecordingsWithinTheUsualScopedQuery",
     "Selector",
     "SentimentPoint",
     "ServiceAccountCreatePayload",
@@ -3871,6 +3895,8 @@ __all__ = (
     "ThresholdDefinesAConditionToEvaluateAgainstAReducedValueOperator",
     "ThresholdDefinitions",
     "ThresholdSpecIsOneConditionBlockFiringIsItsOnlyArmToday",
+    "TimelineCaptureDescribesOneRecordingAndItsSummedSampleValue",
+    "TimelineResponseContainsTheMostRecentRecordingsWithinTheWindow",
     "TimeRange",
     "Toleration",
     "TotalStats",
