@@ -18,18 +18,20 @@ class Toleration:
 
         Attributes:
             effect (str | Unset): +enum
-            key (str | Unset): Key is the taint key that the toleration applies to. Empty means match all taint keys.
+                +k8s:validation-gen-nolint
+            key (str | Unset): key is the taint key that the toleration applies to. Empty means match all taint keys.
                 If the key is empty, operator must be Exists; this combination means to match all values and all keys.
                 +optional
-                +k8s:alpha(since: "1.37")=+k8s:optional
-                +k8s:alpha(since: "1.37")=+k8s:format=k8s-label-key
+                +k8s:beta(since: "1.38")=+k8s:optional
+                +k8s:beta(since: "1.38")=+k8s:format=k8s-label-key
             operator (str | Unset): +enum
-            toleration_seconds (int | Unset): TolerationSeconds represents the period of time the toleration (which must be
+                +k8s:validation-gen-nolint
+            toleration_seconds (int | Unset): tolerationSeconds represents the period of time the toleration (which must be
                 of effect NoExecute, otherwise this field is ignored) tolerates the taint. By default,
                 it is not set, which means tolerate the taint forever (do not evict). Zero and
                 negative values will be treated as 0 (evict immediately) by the system.
                 +optional
-            value (str | Unset): Value is the taint value the toleration matches to.
+            value (str | Unset): value is the taint value the toleration matches to.
                 If the operator is Exists, the value should be empty, otherwise just a regular string.
                 +optional
     """
