@@ -326,6 +326,9 @@ from .channel_identifies_a_slack_channel import ChannelIdentifiesASlackChannel
 from .checkout_session_request import CheckoutSessionRequest
 from .checkout_session_response import CheckoutSessionResponse
 from .ci_job_is_a_job_span_within_a_workflow_run import CIJobIsAJobSpanWithinAWorkflowRun
+from .ci_job_stats_is_one_jobs_executions_on_one_runner_over_a_time_range_apart_from_skipped_ones import (
+    CIJobStatsIsOneJobsExecutionsOnOneRunnerOverATimeRangeApartFromSkippedOnes,
+)
 from .ci_run_is_the_root_span_of_one_workflow_run_attempt import CIRunIsTheRootSpanOfOneWorkflowRunAttempt
 from .ci_span import CISpan
 from .ci_step_is_a_step_span_whose_parent_is_the_job_that_executed_it import (
@@ -337,6 +340,9 @@ from .ci_test_report_contains_the_test_counts_exported_for_one_report_within_a_j
 )
 from .ci_test_stats_is_one_tests_executions_in_one_job_of_one_repository_over_a_time_range import (
     CITestStatsIsOneTestsExecutionsInOneJobOfOneRepositoryOverATimeRange,
+)
+from .ci_workflow_stats_is_one_workflows_runs_over_a_time_range_apart_from_skipped_ones import (
+    CIWorkflowStatsIsOneWorkflowsRunsOverATimeRangeApartFromSkippedOnes,
 )
 from .claude_create_session_request import ClaudeCreateSessionRequest
 from .claude_create_session_response import ClaudeCreateSessionResponse
@@ -2690,12 +2696,14 @@ __all__ = (
     "CheckoutSessionRequest",
     "CheckoutSessionResponse",
     "CIJobIsAJobSpanWithinAWorkflowRun",
+    "CIJobStatsIsOneJobsExecutionsOnOneRunnerOverATimeRangeApartFromSkippedOnes",
     "CIRunIsTheRootSpanOfOneWorkflowRunAttempt",
     "CISpan",
     "CIStepIsAStepSpanWhoseParentIsTheJobThatExecutedIt",
     "CITestIsATestCaseSpanFromAJobsTestReport",
     "CITestReportContainsTheTestCountsExportedForOneReportWithinAJob",
     "CITestStatsIsOneTestsExecutionsInOneJobOfOneRepositoryOverATimeRange",
+    "CIWorkflowStatsIsOneWorkflowsRunsOverATimeRangeApartFromSkippedOnes",
     "ClaudeCreateSessionRequest",
     "ClaudeCreateSessionResponse",
     "ClaudeEventContent",
