@@ -477,6 +477,8 @@ from .connector_validation_violation_is_one_rule_the_submitted_connector_data_vi
 )
 from .container_info import ContainerInfo
 from .controlled_by import ControlledBy
+from .conversation_analysis_status import ConversationAnalysisStatus
+from .conversation_analysis_status_phase import ConversationAnalysisStatusPhase
 from .conversion_result_item import ConversionResultItem
 from .conversion_warning import ConversionWarning
 from .conversion_warning_context import ConversionWarningContext
@@ -2761,6 +2763,8 @@ __all__ = (
     "ConnMetadata",
     "ContainerInfo",
     "ControlledBy",
+    "ConversationAnalysisStatus",
+    "ConversationAnalysisStatusPhase",
     "ConversionResultItem",
     "ConversionWarning",
     "ConversionWarningContext",
