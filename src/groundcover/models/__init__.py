@@ -1184,6 +1184,9 @@ from .install_assets_response import InstallAssetsResponse
 from .install_catalog_dashboard_request import InstallCatalogDashboardRequest
 from .install_integration_response import InstallIntegrationResponse
 from .installation_id_response import InstallationIdResponse
+from .instance_is_one_place_and_pod_that_sent_matching_profiles_pod_is_empty_outside_kubernetes import (
+    InstanceIsOnePlaceAndPodThatSentMatchingProfilesPodIsEmptyOutsideKubernetes,
+)
 from .instance_result import InstanceResult
 from .instance_result_labels import InstanceResultLabels
 from .instances_filters_request import InstancesFiltersRequest
@@ -1744,6 +1747,7 @@ from .processor import Processor
 from .profiling_diff_flame_node import ProfilingDiffFlameNode
 from .profiling_flamegraph_diff_response import ProfilingFlamegraphDiffResponse
 from .profiling_flamegraph_response import ProfilingFlamegraphResponse
+from .profiling_instances_response import ProfilingInstancesResponse
 from .profiling_period import ProfilingPeriod
 from .profiling_rule_list_response_is_a_list_of_profiling_rules import ProfilingRuleListResponseIsAListOfProfilingRules
 from .profiling_rule_request_creates_or_replaces_a_profiling_rule import (
@@ -3298,6 +3302,7 @@ __all__ = (
     "InstallationIdResponse",
     "InstallCatalogDashboardRequest",
     "InstallIntegrationResponse",
+    "InstanceIsOnePlaceAndPodThatSentMatchingProfilesPodIsEmptyOutsideKubernetes",
     "InstanceResult",
     "InstanceResultLabels",
     "InstancesFiltersRequest",
@@ -3706,6 +3711,7 @@ __all__ = (
     "ProfilingDiffFlameNode",
     "ProfilingFlamegraphDiffResponse",
     "ProfilingFlamegraphResponse",
+    "ProfilingInstancesResponse",
     "ProfilingPeriod",
     "ProfilingRuleListResponseIsAListOfProfilingRules",
     "ProfilingRuleRequestCreatesOrReplacesAProfilingRule",
